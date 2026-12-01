@@ -70,12 +70,31 @@ local function addMark()
     say('Позиция сохранена: {B388FF}' .. name)
 end
 
+local lastBlip
+
 local function setWaypoint(m)
-    local ok = pcall(placeWaypoint, m.x, m.y, m.z)
+    -- 1) обычная метка на карте
+    if type(placeWaypoint) == 'function' then
+        local ok = pcall(placeWaypoint, m.x, m.y, m.z)
+        if ok then
+            say('Метка поставлена на карте: {B388FF}' .. m.name)
+            return
+        end
+    end
+
+    -- 2) запасной вариант: блип на радаре
+    local ok, res = pcall(function()
+        if lastBlip then pcall(removeBlip, lastBlip) lastBlip = nil end
+        local b = addBlipForCoord(m.x, m.y, m.z)
+        pcall(changeBlipColour, b, 5)
+        return b
+    end)
     if ok then
-        say('Метка поставлена на карте: {B388FF}' .. m.name)
+        lastBlip = res
+        say('Метка поставлена на радаре: {B388FF}' .. m.name)
     else
         say('Не удалось поставить метку.')
+        sampAddChatMessage('PosMarks: ' .. tostring(res), -1)
     end
 end
 
@@ -153,8 +172,9 @@ imgui.OnFrame(function() return show[0] end, function()
     imgui.TextColored(V4(0.72, 0.53, 1.0, 1.0), 'МЕТКИ ПОЗИЦИИ')
     imgui.SameLine()
     imgui.TextDisabled('  сохранено: ' .. #marks)
-    imgui.SameLine(imgui.GetWindowWidth() - 130)
-    if imgui.Button('Закрыть', V2(110, 0)) then show[0] = false end
+    local closeW = imgui.CalcTextSize('Закрыть').x + 40
+    imgui.SameLine(imgui.GetWindowWidth() - closeW - 20)
+    if imgui.Button('Закрыть', V2(closeW, 0)) then show[0] = false end
     imgui.Separator()
 
     -- сохранение
@@ -165,7 +185,7 @@ imgui.OnFrame(function() return show[0] end, function()
 
     -- список
     imgui.Spacing()
-    local footer = (#marks > 0) and 56 or 0
+    local footer = (#marks > 0) and 72 or 0
     imgui.BeginChild('##list', V2(0, -footer), true)
 
     if #marks == 0 then
