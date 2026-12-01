@@ -71,31 +71,62 @@ local function addMark()
 end
 
 local lastBlip
+local cpActive = false
+
+local function has(name)
+    return type(_G[name]) == 'function'
+end
+
+-- локальная эмуляция серверного RPC (ничего не отправляется на сервер)
+local function emulRpc(id, writer)
+    local bs = raknetNewBitStream()
+    if writer then writer(bs) end
+    raknetEmulRpcReceiveBitStream(id, bs)
+    raknetDeleteBitStream(bs)
+end
 
 local function setWaypoint(m)
+    local tag = '{B388FF}' .. m.name
+
     -- 1) обычная метка на карте
-    if type(placeWaypoint) == 'function' then
-        local ok = pcall(placeWaypoint, m.x, m.y, m.z)
+    if has('placeWaypoint') and pcall(placeWaypoint, m.x, m.y, m.z) then
+        say('Метка поставлена на карте: ' .. tag)
+        return
+    end
+
+    -- 2) блип на радаре
+    if has('addBlipForCoord') then
+        local ok, res = pcall(function()
+            if lastBlip then pcall(removeBlip, lastBlip) lastBlip = nil end
+            return addBlipForCoord(m.x, m.y, m.z)
+        end)
         if ok then
-            say('Метка поставлена на карте: {B388FF}' .. m.name)
+            lastBlip = res
+            say('Метка поставлена на радаре: ' .. tag)
             return
         end
     end
 
-    -- 2) запасной вариант: блип на радаре
-    local ok, res = pcall(function()
-        if lastBlip then pcall(removeBlip, lastBlip) lastBlip = nil end
-        local b = addBlipForCoord(m.x, m.y, m.z)
-        pcall(changeBlipColour, b, 5)
-        return b
-    end)
-    if ok then
-        lastBlip = res
-        say('Метка поставлена на радаре: {B388FF}' .. m.name)
-    else
-        say('Не удалось поставить метку.')
-        sampAddChatMessage('PosMarks: ' .. tostring(res), -1)
+    -- 3) красный чекпоинт (SetCheckpoint RPC): виден в мире и на радаре
+    if has('raknetEmulRpcReceiveBitStream') and has('raknetNewBitStream') then
+        local ok, err = pcall(function()
+            if cpActive then emulRpc(37) end -- DisableCheckpoint
+            emulRpc(107, function(bs)        -- SetCheckpoint
+                raknetBitStreamWriteFloat(bs, m.x)
+                raknetBitStreamWriteFloat(bs, m.y)
+                raknetBitStreamWriteFloat(bs, m.z)
+                raknetBitStreamWriteFloat(bs, 4.0)
+            end)
+        end)
+        if ok then
+            cpActive = true
+            say('Чекпоинт поставлен: ' .. tag)
+            return
+        end
+        sampAddChatMessage('PosMarks: ' .. tostring(err), -1)
     end
+
+    say(string.format('Метку поставить не вышло. Координаты: %.1f, %.1f, %.1f', m.x, m.y, m.z))
 end
 
 local function dist(m)
@@ -249,6 +280,24 @@ function main()
     while not isSampAvailable() do wait(100) end
     loadMarks()
     sampRegisterChatCommand('marks', function() show[0] = not show[0] end)
+    sampRegisterChatCommand('marksoff', function()
+        if cpActive and has('raknetEmulRpcReceiveBitStream') then
+            pcall(emulRpc, 37)
+            cpActive = false
+        end
+        if lastBlip and has('removeBlip') then
+            pcall(removeBlip, lastBlip)
+            lastBlip = nil
+        end
+        say('Метка убрана.')
+    end)
+    sampRegisterChatCommand('marksdbg', function()
+        local names = { 'placeWaypoint', 'addBlipForCoord', 'raknetNewBitStream',
+                        'raknetEmulRpcReceiveBitStream', 'raknetBitStreamWriteFloat' }
+        for _, n in ipairs(names) do
+            sampAddChatMessage(n .. ': ' .. (has(n) and 'есть' or 'нет'), -1)
+        end
+    end)
     say('Загружен. Меню: {B388FF}/marks')
     wait(-1)
 end
