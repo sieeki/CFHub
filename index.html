@@ -46,8 +46,6 @@ h1{font-size:34px;line-height:1.1;letter-spacing:.2px;margin:18px 0 2px;font-wei
 .tag{margin-left:auto;font-size:13px;color:var(--sub)}
 .foot{text-align:center;color:var(--sub);font-size:13px;margin-top:28px}
 .foot a{color:var(--blue);text-decoration:none}
-#admin{display:none}
-body.adm #admin{display:block}
 .seg{display:flex;background:var(--seg);border-radius:9px;padding:2px;margin:12px 12px 4px}
 .seg button{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:13px;font-weight:500;padding:7px 2px;border-radius:7px;transition:.2s}
 .seg button.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18);font-weight:600}
@@ -81,7 +79,26 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
 .del{border:0;background:var(--seg);color:var(--red);width:30px;height:30px;border-radius:50%;font-size:14px;flex:none}
 .in{display:block;width:calc(100% - 24px);margin:10px 12px 0;border:0;border-radius:10px;background:var(--seg);color:var(--text);font:inherit;font-size:16px;padding:11px 12px;outline:none;-webkit-user-select:text;user-select:text}
 .chk{display:flex;align-items:center;gap:10px;margin:12px 16px 4px;font-size:16px}
-#admin2{display:none}body.adm #admin2{display:block}
+
+.toast{z-index:40}
+#fab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:none;align-items:center;gap:8px;border:.5px solid var(--sep);background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--text);font:inherit;font-size:16px;font-weight:600;padding:12px 20px;border-radius:99px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+#fab:active{transform:translateX(-50%) scale(.96)}
+#fab svg{width:20px;height:20px;color:var(--blue)}
+body.adm #fab{display:flex}
+body.adm .wrap{padding-bottom:110px}
+.sh{position:fixed;inset:0;z-index:30;visibility:hidden;transition:visibility 0s .35s}
+.sh.on{visibility:visible;transition:none}
+.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sh.on .sh-bg{opacity:1}
+.sh-box{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh.on .sh-box{transform:none}
+.sh-head{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 4px}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 10px}
+.sh-row{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px}
+.sh-row b{font-size:20px}
+.sh-row button{border:0;background:none;color:var(--blue);font:inherit;font-size:17px;font-weight:600}
+.sh .seg{margin:4px 0}
+.sh[data-t="a"] #admin2,.sh[data-t="b"] #admin{display:none}
 </style>
 </head>
 <body>
@@ -107,6 +124,24 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
+  <div class="foot">Статус обновляется автоматически · v5</div>
+</div>
+<div id="lock" class="on">
+  <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+  <h2 id="lkT">Проверяем подписку…</h2>
+  <p id="lkP"></p>
+  <a class="b b1" id="lkSub" href="https://t.me/dijitrail" style="display:none">Подписаться на канал</a>
+  <button class="b b2" id="lkChk" style="display:none">Я подписался, проверить</button>
+</div>
+<button id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Админ</button>
+<div class="sh" id="sh" data-t="a">
+  <div class="sh-bg" id="shBg"></div>
+  <div class="sh-box" id="shBox">
+    <div class="sh-head" id="shHead">
+      <div class="grab"></div>
+      <div class="sh-row"><b>Админка</b><button id="shX">Готово</button></div>
+      <div class="seg" id="tabs"><button data-t="a" class="on">Статус</button><button data-t="b">Каталог</button></div>
+    </div>
   <div id="admin">
     <div class="cap">Управление</div>
     <div class="group">
@@ -133,14 +168,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
     </div>
   </div>
 
-  <div class="foot">Статус обновляется автоматически · v4</div>
-</div>
-<div id="lock" class="on">
-  <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
-  <h2 id="lkT">Проверяем подписку…</h2>
-  <p id="lkP"></p>
-  <a class="b b1" id="lkSub" href="https://t.me/dijitrail" style="display:none">Подписаться на канал</a>
-  <button class="b b2" id="lkChk" style="display:none">Я подписался, проверить</button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -193,7 +221,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   }
   function apply(j){
     if(!j||j.error){lock('err',j&&j.error);return}
-    if(j.subscribed!==true){if(j.subscribed===false)lock('sub');else lock('err','функция старой версии');return}
+    if(j.subscribed!==true){if(j.subscribed===false)lock('sub');else lock('err',j.message||JSON.stringify(j).slice(0,70));return}
     lock(false);
     if(j.data){state={s:j.data.status,note:j.data.note||'',ts:Date.parse(j.data.updated_at)};render()}
     if(!!j.admin!==isAdmin){
@@ -264,6 +292,27 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   }
   function checkAdmin(){}
 
+  var sh=$('sh'),shOpen=false;
+  function sheet(on){
+    shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
+    if(on&&tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');
+    if(tg&&tg.BackButton){if(on)tg.BackButton.show();else tg.BackButton.hide()}
+  }
+  if(tg&&tg.BackButton)tg.BackButton.onClick(function(){if(shOpen)sheet(false)});
+  $('fab').addEventListener('click',function(){sheet(true)});
+  $('shX').addEventListener('click',function(){sheet(false)});
+  $('shBg').addEventListener('click',function(){sheet(false)});
+  $('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    sh.dataset.t=b.dataset.t;
+    [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
+  });
+  (function(){
+    var y0=0,dy=0,box=$('shBox'),h=$('shHead');
+    h.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;dy=0;box.style.transition='none'},{passive:true});
+    h.addEventListener('touchmove',function(e){dy=Math.max(0,e.touches[0].clientY-y0);box.style.transform='translateY('+dy+'px)'},{passive:true});
+    h.addEventListener('touchend',function(){box.style.transition='';if(dy>90)sheet(false);else box.style.transform=''},{passive:true});
+  })();
   $('lkSub').addEventListener('click',function(e){if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink('https://t.me/dijitrail')}});
   $('lkChk').addEventListener('click',function(){lock('load');load()});
   $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick=b.dataset.s;seg();if(tg&&tg.HapticFeedback)tg.HapticFeedback.selectionChanged()});
