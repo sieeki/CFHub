@@ -69,9 +69,23 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
 #lock .b{display:block;width:100%;max-width:300px;border:0;border-radius:13px;font:inherit;font-size:17px;font-weight:600;padding:14px;margin-top:10px;text-decoration:none;text-align:center}
 #lock .b1{background:var(--blue);color:#fff}
 #lock .b2{background:var(--seg);color:var(--blue)}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.toast{z-index:20}
+.app{cursor:pointer}.app:active{background:var(--seg)}
+.meta{min-width:0;flex:1}.nm{font-size:17px}.nm small{color:var(--sub);font-size:14px;margin-left:4px}
+.ds{color:var(--sub);font-size:13px;margin:1px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.st.bad{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.st.ok{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.del{border:0;background:var(--seg);color:var(--red);width:30px;height:30px;border-radius:50%;font-size:14px;flex:none}
+.in{display:block;width:calc(100% - 24px);margin:10px 12px 0;border:0;border-radius:10px;background:var(--seg);color:var(--text);font:inherit;font-size:16px;padding:11px 12px;outline:none;-webkit-user-select:text;user-select:text}
+.chk{display:flex;align-items:center;gap:10px;margin:12px 16px 4px;font-size:16px}
+#admin2{display:none}body.adm #admin2{display:block}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <div class="wrap">
   <h1 id="logo">dijitrail files</h1>
   <p class="lead">Статус подписи для iOS-файлов</p>
@@ -91,10 +105,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   </div>
 
   <div class="cap">Каталог</div>
-  <div class="group dim">
-    <div class="row"><span class="ico" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></span>Лаунчер GTA V<span class="tag">скоро</span></div>
-    <div class="row"><span class="ico" style="background:#007aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></span>Arizona RP<span class="tag">скоро</span></div>
-  </div>
+  <div class="group" id="apps"></div>
 
   <div id="admin">
     <div class="cap">Управление</div>
@@ -109,7 +120,20 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
     </div>
   </div>
 
-  <div class="foot">Статус обновляется автоматически · v3</div>
+  <div id="admin2">
+    <div class="cap">Добавить в каталог</div>
+    <div class="group" style="padding-bottom:14px">
+      <input class="in" id="aName" placeholder="Название">
+      <input class="in" id="aVer" placeholder="Версия (необязательно)">
+      <input class="in" id="aDesc" placeholder="Описание (необязательно)">
+      <input class="in" id="aFile" type="file">
+      <input class="in" id="aUrl" placeholder="…или ссылка на файл https://…" inputmode="url">
+      <label class="chk"><input type="checkbox" id="aSigned"> Подписан</label>
+      <button class="btn" id="addBtn" style="margin:10px 12px 0">Добавить</button>
+    </div>
+  </div>
+
+  <div class="foot">Статус обновляется автоматически · v4</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -177,11 +201,63 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
       document.body.classList.toggle('adm',isAdmin);
       if(isAdmin){pick=state.s;$('note').value=state.note||'';seg()}
     }
+    if(j.apps)renderApps(j.apps);
   }
   function call(body){
     return fetch(CFG.url+'/functions/v1/cert-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()});
   }
+  var apps=[];
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>';
+  var COL=['#ff9f0a','#007aff','#af52de','#30b0c7','#ff375f'];
+  function renderApps(list){
+    apps=list||apps;var g=$('apps');
+    if(!apps.length){g.innerHTML='<div class="row" style="color:var(--sub)">Пока пусто</div>';return}
+    g.innerHTML=apps.map(function(a,i){
+      return '<div class="row app" data-id="'+a.id+'"><span class="ico" style="background:'+COL[i%COL.length]+'">'+DL+'</span>'
+        +'<div class="meta"><div class="nm">'+esc(a.name)+(a.version?'<small>'+esc(a.version)+'</small>':'')+'</div>'
+        +(a.descr?'<div class="ds">'+esc(a.descr)+'</div>':'')
+        +'<span class="st '+(a.signed?'ok':'bad')+'">'+(a.signed?'Подписан':'Не подписан')+'</span></div>'
+        +(isAdmin?'<button class="del" data-del="'+a.id+'">✕</button>':'')+'</div>';
+    }).join('');
+  }
+  $('apps').addEventListener('click',function(e){
+    var d=e.target.closest('[data-del]');
+    if(d){
+      var id=+d.dataset.del;
+      var go=function(){call({initData:tg.initData,action:'del_app',id:id}).then(function(j){if(j.ok)load();else toast('Ошибка: '+(j.error||''))})};
+      if(tg&&tg.showConfirm)tg.showConfirm('Удалить из каталога?',function(ok){if(ok)go()});else go();
+      return;
+    }
+    var r=e.target.closest('.app');if(!r)return;
+    toast('Готовлю ссылку…');
+    call({initData:tg.initData,action:'get',id:+r.dataset.id}).then(function(j){
+      if(!j.url){toast('Файл недоступен');return}
+      if(tg&&tg.openLink)tg.openLink(j.url);else window.open(j.url,'_blank');
+    }).catch(function(){toast('Нет связи')});
+  });
+  $('addBtn').addEventListener('click',function(){
+    var btn=$('addBtn'),f=$('aFile').files[0],name=$('aName').value.trim();
+    var app={name:name,version:$('aVer').value.trim(),descr:$('aDesc').value.trim(),url:$('aUrl').value.trim(),signed:$('aSigned').checked,file_path:''};
+    if(!name){toast('Укажи название');return}
+    if(!f&&!app.url){toast('Добавь файл или ссылку');return}
+    btn.disabled=true;btn.textContent=f?'Загрузка…':'Сохраняю…';
+    var up=f?call({initData:tg.initData,action:'upload_url',name:f.name}).then(function(j){
+      if(!j.signedUrl)throw new Error(j.error||'не получилось начать загрузку');
+      var fd=new FormData();fd.append('cacheControl','3600');fd.append('',f);
+      return fetch(j.signedUrl,{method:'PUT',body:fd}).then(function(r){
+        if(!r.ok)throw new Error('файл не загрузился ('+r.status+')');
+        app.file_path=j.path;
+      });
+    }):Promise.resolve();
+    up.then(function(){return call({initData:tg.initData,action:'save_app',app:app})}).then(function(j){
+      if(!j.ok)throw new Error(j.error||'не сохранилось');
+      ['aName','aVer','aDesc','aUrl'].forEach(function(i){$(i).value=''});$('aFile').value='';
+      toast('Добавлено');load();
+    }).catch(function(e){toast(String(e.message||e))}).then(function(){btn.disabled=false;btn.textContent='Добавить'});
+  });
+
   function load(){
     if(!tg||!tg.initData){lock('tg');return}
     call({initData:tg.initData}).then(apply).catch(function(e){lock('err',String(e))});
@@ -205,7 +281,30 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
 
   document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
   setInterval(load,60000);
-  render();load();checkAdmin();
+  (function(){
+    var c=$('snow'),x=c.getContext('2d'),W=0,H=0,F=[],dpr=Math.min(window.devicePixelRatio||1,2);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var mq=matchMedia('(prefers-color-scheme: dark)');
+    function mk(init){var r=Math.random()*2.4+.8;return{x:Math.random()*W,y:init?Math.random()*H:-8,r:r,v:r*.28+.25,p:Math.random()*6.28,s:Math.random()*.8+.4}}
+    function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(W*H/6000);while(F.length<n)F.push(mk(true));F.length=Math.min(F.length,n)}
+    function dark(){var t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches}
+    var last=0;
+    function tick(t){
+      var dt=Math.min((t-last)/16.7,3)||1;last=t;
+      x.clearRect(0,0,W,H);
+      x.fillStyle=dark()?'rgba(255,255,255,.85)':'rgba(110,150,200,.8)';
+      for(var i=0;i<F.length;i++){
+        var f=F[i];f.y+=f.v*dt;f.p+=.012*dt*f.s;f.x+=Math.sin(f.p)*.35*dt;
+        if(f.y>H+8){F[i]=mk(false);continue}
+        x.globalAlpha=Math.min(1,f.r/2.6);
+        x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    size();addEventListener('resize',size);requestAnimationFrame(tick);
+  })();
+  render();renderApps([]);load();checkAdmin();
 })();
 </script>
 
