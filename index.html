@@ -141,6 +141,37 @@ body.adm .wrap{padding-bottom:110px}
 .tabs button.on{color:var(--text)}
 .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
 .sh[data-t="b"] .ind{transform:translateX(100%)}.sh[data-t="c"] .ind{transform:translateX(200%)}
+
+.ind{width:calc((100% - 8px)/4)}
+.sh[data-t="d"] .ind{transform:translateX(300%)}
+#admin4{display:none}
+.sh[data-t="d"] #admin4{display:block;animation:pg .35s cubic-bezier(.2,.8,.2,1)}
+#pPost,#pGw,#pList{display:none}
+#admin4[data-k="p"] #pPost,#admin4[data-k="g"] #pGw,#admin4[data-k="l"] #pList{display:block}
+.sh .ta{height:100px;resize:none}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1;margin:0}
+.btn.sec{background:var(--seg);color:var(--blue);box-shadow:none}
+.mini{border:0;background:var(--seg);color:var(--blue);font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:10px 14px;margin-top:10px}
+.brow{display:flex;gap:8px;align-items:center}
+.brow .in{width:auto;flex:1;min-width:0}
+.brow .del{margin-top:10px}
+.gcard{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gb button{border:0;background:var(--seg);color:var(--blue);font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 12px}
+.gu{margin-top:10px;font-size:13px;color:var(--sub);line-height:1.6;-webkit-user-select:text;user-select:text}
+.st.nt{color:var(--sub);background:var(--seg)}
+.gj{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gj.on{display:flex;animation:pg .3s}
+.gj-box{width:100%;max-width:360px;background:var(--bg);border-radius:26px;padding:26px 22px 20px;text-align:center;max-height:86%;overflow:auto}
+.gj-ico{font-size:52px;line-height:1}
+.gj h2{margin:10px 0 6px;font-size:22px}
+.gj p{color:var(--sub);font-size:15px;line-height:1.4;margin:0 0 14px;white-space:pre-line}
+.gj .c{text-align:left;background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:14px;font-size:15px}
+.gj .c div{padding:9px 0;display:flex;justify-content:space-between;gap:8px}
+.gj .c a{color:var(--blue);font-weight:600}
+.gj button{display:block;width:100%;border:0;border-radius:13px;font:inherit;font-size:17px;font-weight:600;padding:14px;margin-top:8px}
+#gjGo{background:var(--blue);color:#fff}#gjX{background:var(--seg);color:var(--blue)}
 </style>
 </head>
 <body>
@@ -166,7 +197,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v7</div>
+  <div class="foot">Статус обновляется автоматически · v8</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -216,14 +247,52 @@ body.adm .wrap{padding-bottom:110px}
         <div class="lab">Последние 200</div>
         <div class="group" id="uList"></div>
       </div>
+      <div id="admin4" data-k="p">
+        <div class="seg" id="chSeg" style="margin:6px 0 0"><button data-k="p" class="on">Пост</button><button data-k="g">Розыгрыш</button><button data-k="l">Мои</button></div>
+        <div id="pPost">
+          <div class="lab">Пост в канал</div>
+          <div class="card">
+            <input class="in" id="pChat" value="@dijitrail" placeholder="Канал (@имя или -100…)">
+            <textarea class="in ta" id="pText" placeholder="Текст поста. Можно &lt;b&gt;жирный&lt;/b&gt;, &lt;i&gt;курсив&lt;/i&gt;, &lt;a href=&quot;…&quot;&gt;ссылка&lt;/a&gt;"></textarea>
+            <label class="drop"><input type="file" id="pImg" accept="image/*" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M5 20h14"/></svg><span id="pImgN">Добавить картинку</span></label>
+            <div class="lab" style="margin:14px 0 0">Кнопки со ссылками</div>
+            <div id="pBtns"></div>
+            <button class="mini" id="pAddBtn" type="button">+ Кнопка</button>
+            <label class="sw"><span>Без звука</span><input type="checkbox" id="pSilent"><i></i></label>
+            <label class="sw"><span>Закрепить</span><input type="checkbox" id="pPin"><i></i></label>
+            <label class="sw"><span>Запретить пересылку</span><input type="checkbox" id="pProt"><i></i></label>
+          </div>
+          <div class="row2" style="margin-top:14px"><button class="btn sec" id="pSendMe">Тест мне</button><button class="btn" id="pSendCh">В канал</button></div>
+        </div>
+        <div id="pGw">
+          <div class="lab">Новый розыгрыш</div>
+          <div class="card">
+            <input class="in" id="gTitle" placeholder="Что разыгрываем">
+            <textarea class="in ta" id="gBody" placeholder="Описание (необязательно, можно &lt;b&gt;html&lt;/b&gt;)"></textarea>
+            <label class="drop"><input type="file" id="gImg" accept="image/*" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M5 20h14"/></svg><span id="gImgN">Добавить картинку</span></label>
+            <input class="in" id="gWin" type="number" inputmode="numeric" min="1" max="50" value="1" placeholder="Сколько победителей">
+            <input class="in" id="gCh" value="@dijitrail" placeholder="Каналы-условия через запятую">
+            <input class="in" id="gExtra" placeholder="Доп. условие текстом (необязательно)">
+            <div class="lab" style="margin:14px 0 0">Итоги подведём (в тексте поста)</div>
+            <input class="in" id="gEnd" type="datetime-local">
+            <input class="in" id="gChat" value="@dijitrail" placeholder="Канал для поста">
+            <label class="sw"><span>Без звука</span><input type="checkbox" id="gSilent"><i></i></label>
+            <label class="sw"><span>Закрепить</span><input type="checkbox" id="gPin"><i></i></label>
+          </div>
+          <button class="btn" id="gCreate" style="margin-top:14px">Опубликовать розыгрыш</button>
+        </div>
+        <div id="pList"><div class="lab">Розыгрыши</div><div id="gwList"></div></div>
+      </div>
     </div>
     <nav class="tabs" id="tabs"><i class="ind"></i>
       <button data-t="a" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Статус</button>
       <button data-t="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Каталог</button>
       <button data-t="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Люди</button>
+      <button data-t="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg>Канал</button>
     </nav>
   </div>
 </div>
+<div class="gj" id="gj"><div class="gj-box"><div class="gj-ico">🎁</div><h2 id="gjT"></h2><p id="gjB"></p><div class="c" id="gjC"></div><button id="gjGo">Участвовать</button><button id="gjX">Закрыть</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -284,6 +353,7 @@ body.adm .wrap{padding-bottom:110px}
       if(isAdmin){pick=state.s;$('note').value=state.note||'';seg()}
     }
     if(j.apps)renderApps(j.apps);
+    openGj();
   }
   function call(body){
     return fetch(CFG.url+'/functions/v1/cert-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -359,6 +429,134 @@ body.adm .wrap{padding-bottom:110px}
   }
   function countTo(el,n){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
   $('aFile').addEventListener('change',function(){var f=this.files[0];$('aFileN').textContent=f?f.name:'Выбрать файл .ipa'});
+  function ch(body){
+    body.initData=tg.initData;
+    return fetch(CFG.url+'/functions/v1/channel-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function upImg(f){
+    return ch({action:'upload_url',name:f.name}).then(function(j){
+      if(!j.signedUrl)throw new Error(j.error||'не получилось начать загрузку');
+      var fd=new FormData();fd.append('cacheControl','3600');fd.append('',f);
+      return fetch(j.signedUrl,{method:'PUT',body:fd}).then(function(r){
+        if(!r.ok)throw new Error('картинка не загрузилась ('+r.status+')');
+        return j.path;
+      });
+    });
+  }
+  function pickName(inp,lab,def){inp.addEventListener('change',function(){var f=this.files[0];lab.textContent=f?f.name:def})}
+  pickName($('pImg'),$('pImgN'),'Добавить картинку');pickName($('gImg'),$('gImgN'),'Добавить картинку');
+  function busy(l,on){l.forEach(function(b){b.disabled=on})}
+  function ask(msg,fn){if(tg&&tg.showConfirm)tg.showConfirm(msg,function(ok){if(ok)fn()});else fn()}
+  function fail(e){toast(String(e&&e.message||e))}
+  function addBrow(){
+    var d=document.createElement('div');d.className='brow';
+    d.innerHTML='<input class="in" placeholder="Текст кнопки"><input class="in" placeholder="https://…" inputmode="url"><button class="del" type="button">✕</button>';
+    d.querySelector('button').addEventListener('click',function(){d.remove()});
+    $('pBtns').appendChild(d);
+  }
+  $('pAddBtn').addEventListener('click',addBrow);
+  function sendPost(to){
+    var btns=[].map.call(document.querySelectorAll('#pBtns .brow'),function(r){var i=r.querySelectorAll('input');return{text:i[0].value.trim(),url:i[1].value.trim()}}).filter(function(b){return b.text||b.url});
+    var f=$('pImg').files[0],text=$('pText').value.trim(),bs=[$('pSendCh'),$('pSendMe')];
+    if(!text&&!f){toast('Нужен текст или картинка');return}
+    busy(bs,true);
+    (f?upImg(f):Promise.resolve('')).then(function(path){
+      return ch({action:'send_post',post:{to:to,chat:$('pChat').value.trim(),text:text,image_path:path,buttons:btns,silent:$('pSilent').checked,pin:$('pPin').checked,protect:$('pProt').checked}});
+    }).then(function(j){
+      if(!j.ok)throw new Error(j.error||'ошибка отправки');
+      toast(to==='me'?'Тест отправлен тебе':'Отправлено в канал');
+      if(to!=='me'){$('pText').value='';$('pImg').value='';$('pImgN').textContent='Добавить картинку';$('pBtns').innerHTML=''}
+    }).catch(fail).then(function(){busy(bs,false)});
+  }
+  $('pSendCh').addEventListener('click',function(){ask('Отправить пост в канал?',function(){sendPost('chat')})});
+  $('pSendMe').addEventListener('click',function(){sendPost('me')});
+  $('gCreate').addEventListener('click',function(){
+    var f=$('gImg').files[0],title=$('gTitle').value.trim(),b=$('gCreate');
+    if(!title){toast('Укажи, что разыгрываем');return}
+    var end=$('gEnd').value?new Date($('gEnd').value).toISOString():'';
+    ask('Опубликовать розыгрыш в канале?',function(){
+      b.disabled=true;
+      (f?upImg(f):Promise.resolve('')).then(function(path){
+        return ch({action:'gw_create',gw:{title:title,body:$('gBody').value.trim(),image_path:path,winners:+$('gWin').value||1,channels:$('gCh').value.split(/[\s,]+/).filter(Boolean),extra:$('gExtra').value.trim(),ends_at:end,chat:$('gChat').value.trim(),silent:$('gSilent').checked,pin:$('gPin').checked}});
+      }).then(function(j){
+        if(!j.ok)throw new Error(j.error||'ошибка');
+        toast('Розыгрыш опубликован');
+        ['gTitle','gBody','gExtra','gEnd'].forEach(function(i){$(i).value=''});$('gImg').value='';$('gImgN').textContent='Добавить картинку';
+      }).catch(fail).then(function(){b.disabled=false});
+    });
+  });
+  function loadGw(){
+    var L=$('gwList');L.innerHTML='<div class="row" style="color:var(--sub)">Загрузка…</div>';
+    ch({action:'gw_list'}).then(function(j){
+      if(j.error){L.innerHTML='<div class="row" style="color:var(--red)">'+esc(j.error)+'</div>';return}
+      L.innerHTML=j.items.length?j.items.map(function(g){
+        var done=g.status==='done',w=g.winners_list||[];
+        return '<div class="gcard" data-id="'+g.id+'"><div class="gt"><b>'+esc(g.title)+'</b><span class="st '+(done?'nt':'ok')+'">'+(done?'Завершён':'Идёт')+'</span></div>'
+          +'<div class="ds">Участников: '+g.count+' · победителей: '+g.winners+'</div>'
+          +(done&&w.length?'<div class="ds" style="white-space:normal">Победили: '+w.map(function(x){return esc(x.username?'@'+x.username:(x.name||x.tg_id))}).join(', ')+'</div>':'')
+          +'<div class="gb"><button data-a="users">Участники</button><button data-a="pick">'+(done?'Переиграть':'Выбрать победителей')+'</button><button data-a="del" style="color:var(--red)">Удалить</button></div><div class="gu" hidden></div></div>';
+      }).join(''):'<div class="row" style="color:var(--sub)">Розыгрышей пока нет</div>';
+    }).catch(function(){L.innerHTML='<div class="row" style="color:var(--red)">Нет связи</div>'});
+  }
+  $('gwList').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]');if(!b)return;
+    var card=b.closest('.gcard'),id=+card.dataset.id,a=b.dataset.a;
+    if(a==='users'){
+      var u=card.querySelector('.gu');
+      if(!u.hidden){u.hidden=true;return}
+      u.hidden=false;u.textContent='Загрузка…';
+      ch({action:'gw_users',id:id}).then(function(j){
+        u.innerHTML=(j.users&&j.users.length)?j.users.map(function(p){return esc(p.name||'—')+' · '+(p.username?'@'+esc(p.username):'без ника')+' · '+p.tg_id}).join('<br>'):'Пока никого';
+      });
+      return;
+    }
+    var re=b.textContent==='Переиграть';
+    ask(a==='pick'?'Выбрать победителей и опубликовать итоги в канале?':'Удалить розыгрыш из списка? Пост в канале останется.',function(){
+      b.disabled=true;
+      ch({action:a==='pick'?'gw_pick':'gw_del',id:id,reroll:re}).then(function(j){
+        if(!j.ok)throw new Error(j.error||'ошибка');
+        toast(a==='pick'?'Итоги опубликованы':'Удалено');loadGw();
+      }).catch(fail).then(function(){b.disabled=false});
+    });
+  });
+  $('chSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    $('admin4').dataset.k=b.dataset.k;
+    [].forEach.call($('chSeg').children,function(x){x.classList.toggle('on',x===b)});
+    if(b.dataset.k==='l')loadGw();
+  });
+  var sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'',gwId=/^g_\d+$/.test(sp)?+sp.slice(2):0,gwShown=false,gjInfo=null;
+  function plain(h){return String(h||'').replace(/<[^>]+>/g,'')}
+  function showGj(i,missing){
+    gjInfo=i;$('gj').classList.add('on');
+    $('gjT').textContent=i.title;$('gjB').textContent=plain(i.body);
+    var miss=missing||[];
+    $('gjC').innerHTML=i.channels.map(function(c){
+      return '<div><span>'+esc(c)+'</span>'+(miss.indexOf(c)>=0?'<a data-ch="'+esc(c)+'">Подписаться</a>':((missing||i.joined)?'<span style="color:var(--green)">✓</span>':''))+'</div>';
+    }).join('')+(i.extra?'<div><span>'+esc(plain(i.extra))+'</span></div>':'');
+    var go=$('gjGo');
+    if(i.status!=='active'){go.style.display='none';$('gjB').textContent='Розыгрыш завершён.'}
+    else if(i.joined){go.style.display='none';$('gjB').textContent='Ты участвуешь. Удачи! Итоги будут в канале.'}
+    else{go.style.display='block';go.textContent=missing?'Проверить снова':'Участвовать'}
+  }
+  function openGj(){
+    if(!gwId||gwShown)return;gwShown=true;
+    ch({action:'gw_info',id:gwId}).then(function(j){if(j.ok)showGj(j)}).catch(function(){});
+  }
+  $('gjX').addEventListener('click',function(){$('gj').classList.remove('on')});
+  $('gjC').addEventListener('click',function(e){
+    var a=e.target.closest('[data-ch]');if(!a)return;
+    var u='https://t.me/'+a.dataset.ch.slice(1);
+    if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u);
+  });
+  $('gjGo').addEventListener('click',function(){
+    var b=$('gjGo');b.disabled=true;
+    ch({action:'gw_join',id:gwId}).then(function(j){
+      if(j.ok){gjInfo.joined=true;showGj(gjInfo);if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success')}
+      else if(j.missing)showGj(gjInfo,j.missing);
+      else toast(j.error||'ошибка');
+    }).catch(function(){toast('Нет связи')}).then(function(){b.disabled=false});
+  });
   var sh=$('sh'),shOpen=false;
   function sheet(on){
     shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
@@ -371,7 +569,7 @@ body.adm .wrap{padding-bottom:110px}
   $('shBg').addEventListener('click',function(){sheet(false)});
   $('tabs').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
-    sh.dataset.t=b.dataset.t;$('shSub').textContent={a:'Статус сертификата',b:'Каталог файлов',c:'Кто пользуется'}[b.dataset.t];if(b.dataset.t==='c')loadUsers();
+    sh.dataset.t=b.dataset.t;$('shSub').textContent={a:'Статус сертификата',b:'Каталог файлов',c:'Кто пользуется',d:'Управление каналом'}[b.dataset.t];if(b.dataset.t==='c')loadUsers();
     [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
   });
   (function(){
