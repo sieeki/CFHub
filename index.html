@@ -109,7 +109,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
     </div>
   </div>
 
-  <div class="foot">Статус обновляется автоматически · v2</div>
+  <div class="foot">Статус обновляется автоматически · v3</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -157,7 +157,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   function seg(){[].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.s===pick)})}
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
 
-  function lock(mode){
+  function lock(mode,d){
     var L=$('lock'),T=$('lkT'),P=$('lkP'),sub=$('lkSub'),chk=$('lkChk');
     if(!mode){L.classList.remove('on');return}
     L.classList.add('on');
@@ -165,11 +165,11 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
     if(mode==='load'){T.textContent='Проверяем подписку…';P.textContent=''}
     if(mode==='sub'){T.textContent='Нужна подписка';P.textContent='Подпишись на канал @dijitrail, чтобы пользоваться приложением.';sub.style.display=chk.style.display='block'}
     if(mode==='tg'){T.textContent='Открой в Telegram';P.textContent='Это приложение работает только внутри Telegram. Открой его через бота.'}
-    if(mode==='err'){T.textContent='Нет связи';P.textContent='Не получилось проверить подписку. Попробуй ещё раз.';chk.style.display='block';chk.textContent='Повторить'}
+    if(mode==='err'){T.textContent='Нет связи';P.textContent='Не получилось проверить подписку.'+(d?' ('+d+')':'');chk.style.display='block';chk.textContent='Повторить'}
   }
   function apply(j){
-    if(!j||j.error){lock('err');return}
-    if(j.subscribed!==true){lock(j.subscribed===false?'sub':'err');return}
+    if(!j||j.error){lock('err',j&&j.error);return}
+    if(j.subscribed!==true){if(j.subscribed===false)lock('sub');else lock('err','функция старой версии');return}
     lock(false);
     if(j.data){state={s:j.data.status,note:j.data.note||'',ts:Date.parse(j.data.updated_at)};render()}
     if(!!j.admin!==isAdmin){
@@ -184,7 +184,7 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   }
   function load(){
     if(!tg||!tg.initData){lock('tg');return}
-    call({initData:tg.initData}).then(apply).catch(function(){lock('err')});
+    call({initData:tg.initData}).then(apply).catch(function(e){lock('err',String(e))});
   }
   function checkAdmin(){}
 
