@@ -101,6 +101,46 @@ body.adm .wrap{padding-bottom:110px}
 #admin,#admin2,#admin3{display:none}
 .sh[data-t="a"] #admin,.sh[data-t="b"] #admin2,.sh[data-t="c"] #admin3{display:block}
 .ds{-webkit-user-select:text;user-select:text}
+
+.sh-box{height:88%;overflow:hidden;display:flex;flex-direction:column;padding:0;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);border-top:.5px solid var(--sep)}
+.sh-head{padding:8px 18px 6px;background:none;position:static}
+.sh-row b{display:block;font-size:24px;letter-spacing:-.4px}
+.sh-row small{color:var(--sub);font-size:13px}
+.sh-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px 12px}
+.sh[data-t="a"] #admin,.sh[data-t="b"] #admin2,.sh[data-t="c"] #admin3{animation:pg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lab{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);margin:16px 4px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles button{border:0;border-radius:20px;padding:16px 4px 14px;background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:10px;transition:.28s cubic-bezier(.2,.8,.2,1)}
+.tiles button svg{width:30px;height:30px;color:var(--c);transition:.28s}
+.tiles button.on{background:var(--c);color:#fff;transform:translateY(-3px);box-shadow:0 12px 30px color-mix(in srgb,var(--c) 55%,transparent)}
+.tiles button.on svg{color:#fff}
+#note{width:100%;margin:0 0 12px;height:84px;background:var(--card)}
+.sh .btn{width:100%;margin:0 0 8px;box-shadow:0 8px 22px color-mix(in srgb,var(--blue) 40%,transparent)}
+.card{background:var(--card);border-radius:20px;padding:4px 14px 16px}
+.sh .in{width:100%;margin:10px 0 0}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:16px;border:1.5px dashed color-mix(in srgb,var(--blue) 55%,transparent);border-radius:14px;color:var(--blue);font-weight:600;font-size:15px}
+.drop svg{width:22px;height:22px;flex:none}
+.or{text-align:center;color:var(--sub);font-size:13px;margin:10px 0 0}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:16px}
+.sw input{display:none}
+.sw i{width:51px;height:31px;border-radius:99px;background:var(--seg);position:relative;transition:.25s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:.25s}
+.sw input:checked+i{background:var(--green)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px}
+.stat b{display:block;font-size:42px;line-height:1;letter-spacing:-1.5px}
+.stat:first-child b{color:var(--blue)}.stat:last-child b{color:var(--green)}
+.stat span{color:var(--sub);font-size:13px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+.tabs{position:relative;display:flex;margin:6px 16px calc(12px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:99px;background:var(--seg)}
+.tabs button{position:relative;z-index:1;flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;transition:color .25s}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--text)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
+.sh[data-t="b"] .ind{transform:translateX(100%)}.sh[data-t="c"] .ind{transform:translateX(200%)}
 </style>
 </head>
 <body>
@@ -126,7 +166,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v6</div>
+  <div class="foot">Статус обновляется автоматически · v7</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -141,44 +181,47 @@ body.adm .wrap{padding-bottom:110px}
   <div class="sh-box" id="shBox">
     <div class="sh-head" id="shHead">
       <div class="grab"></div>
-      <div class="sh-row"><b>Админка</b><button id="shX">Готово</button></div>
-      <div class="seg" id="tabs"><button data-t="a" class="on">Статус</button><button data-t="b">Каталог</button><button data-t="c">Люди</button></div>
+      <div class="sh-row"><div><b>Центр управления</b><small id="shSub">Статус сертификата</small></div><button id="shX">Готово</button></div>
     </div>
-  <div id="admin">
-    <div class="cap">Управление</div>
-    <div class="group">
-      <div class="seg" id="seg">
-        <button data-s="active">Активен</button>
-        <button data-s="wait">Ждём новый</button>
-        <button data-s="revoked">Отозван</button>
+    <div class="sh-body">
+      <div id="admin">
+        <div class="lab">Статус сертификата</div>
+        <div class="tiles" id="seg">
+          <button data-s="active" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Активен</span></button>
+          <button data-s="wait" style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ждём новый</span></button>
+          <button data-s="revoked" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Отозван</span></button>
+        </div>
+        <div class="lab">Заметка для подписчиков</div>
+        <textarea id="note" placeholder="Необязательно. Заменит стандартный текст"></textarea>
+        <button class="btn" id="save">Сохранить</button>
       </div>
-      <textarea id="note" placeholder="Заметка для подписчиков (необязательно)"></textarea>
-      <button class="btn" id="save">Сохранить</button>
-    </div>
-  </div>
-
-  <div id="admin2">
-    <div class="cap">Добавить в каталог</div>
-    <div class="group" style="padding-bottom:14px">
-      <input class="in" id="aName" placeholder="Название">
-      <input class="in" id="aVer" placeholder="Версия (необязательно)">
-      <input class="in" id="aDesc" placeholder="Описание (необязательно)">
-      <input class="in" id="aFile" type="file">
-      <input class="in" id="aUrl" placeholder="…или ссылка на файл https://…" inputmode="url">
-      <label class="chk"><input type="checkbox" id="aSigned"> Подписан</label>
-      <button class="btn" id="addBtn" style="margin:10px 12px 0">Добавить</button>
-    </div>
-  </div>
-
-    <div id="admin3">
-      <div class="cap">Пользователи</div>
-      <div class="group">
-        <div class="row">Всего<span class="v" id="uTot">—</span></div>
-        <div class="row">За 24 часа<span class="v" id="uDay">—</span></div>
+      <div id="admin2">
+        <div class="lab">Новый файл</div>
+        <div class="card">
+          <input class="in" id="aName" placeholder="Название">
+          <input class="in" id="aVer" placeholder="Версия (необязательно)">
+          <input class="in" id="aDesc" placeholder="Описание (необязательно)">
+          <label class="drop"><input type="file" id="aFile" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M5 20h14"/></svg><span id="aFileN">Выбрать файл .ipa</span></label>
+          <div class="or">или</div>
+          <input class="in" id="aUrl" placeholder="Ссылка на файл https://…" inputmode="url">
+          <label class="sw"><span>Подписан</span><input type="checkbox" id="aSigned"><i></i></label>
+        </div>
+        <button class="btn" id="addBtn" style="margin-top:14px">Добавить</button>
       </div>
-      <div class="cap">Последние 200</div>
-      <div class="group" id="uList"></div>
+      <div id="admin3">
+        <div class="stats">
+          <div class="stat"><b id="uTot">—</b><span>всего</span></div>
+          <div class="stat"><b id="uDay">—</b><span>за 24 часа</span></div>
+        </div>
+        <div class="lab">Последние 200</div>
+        <div class="group" id="uList"></div>
+      </div>
     </div>
+    <nav class="tabs" id="tabs"><i class="ind"></i>
+      <button data-t="a" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Статус</button>
+      <button data-t="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Каталог</button>
+      <button data-t="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>Люди</button>
+    </nav>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -292,7 +335,7 @@ body.adm .wrap{padding-bottom:110px}
     }):Promise.resolve();
     up.then(function(){return call({initData:tg.initData,action:'save_app',app:app})}).then(function(j){
       if(!j.ok)throw new Error(j.error||'не сохранилось');
-      ['aName','aVer','aDesc','aUrl'].forEach(function(i){$(i).value=''});$('aFile').value='';
+      ['aName','aVer','aDesc','aUrl'].forEach(function(i){$(i).value=''});$('aFile').value='';$('aFileN').textContent='Выбрать файл .ipa';
       toast('Добавлено');load();
     }).catch(function(e){toast(String(e.message||e))}).then(function(){btn.disabled=false;btn.textContent='Добавить'});
   });
@@ -308,12 +351,14 @@ body.adm .wrap{padding-bottom:110px}
     var L=$('uList');L.innerHTML='<div class="row" style="color:var(--sub)">Загрузка…</div>';
     call({initData:tg.initData,action:'users'}).then(function(j){
       if(j.error){L.innerHTML='<div class="row" style="color:var(--red)">'+esc(j.error)+'</div>';return}
-      $('uTot').textContent=j.total;$('uDay').textContent=j.day;
+      countTo($('uTot'),j.total);countTo($('uDay'),j.day);
       L.innerHTML=j.users.length?j.users.map(function(u){
-        return '<div class="row"><div class="meta"><div class="nm">'+esc(u.name||'Без имени')+'</div><div class="ds">'+(u.username?'@'+esc(u.username):'без ника')+' · '+u.tg_id+'</div></div><span class="v" style="font-size:13px">'+ago(u.last_seen)+'</span></div>';
+        return '<div class="row"><span class="av" style="background:hsl('+(u.tg_id%360)+' 55% 50%)">'+esc((u.name||u.username||'?').trim().charAt(0).toUpperCase())+'</span><div class="meta"><div class="nm">'+esc(u.name||'Без имени')+'</div><div class="ds">'+(u.username?'@'+esc(u.username):'без ника')+' · '+u.tg_id+'</div></div><span class="v" style="font-size:13px">'+(Date.now()-Date.parse(u.last_seen)<300000?'<i class="dot"></i>':'')+ago(u.last_seen)+'</span></div>';
       }).join(''):'<div class="row" style="color:var(--sub)">Пока никого</div>';
     }).catch(function(){L.innerHTML='<div class="row" style="color:var(--red)">Нет связи</div>'});
   }
+  function countTo(el,n){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+  $('aFile').addEventListener('change',function(){var f=this.files[0];$('aFileN').textContent=f?f.name:'Выбрать файл .ipa'});
   var sh=$('sh'),shOpen=false;
   function sheet(on){
     shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
@@ -326,7 +371,7 @@ body.adm .wrap{padding-bottom:110px}
   $('shBg').addEventListener('click',function(){sheet(false)});
   $('tabs').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
-    sh.dataset.t=b.dataset.t;if(b.dataset.t==='c')loadUsers();
+    sh.dataset.t=b.dataset.t;$('shSub').textContent={a:'Статус сертификата',b:'Каталог файлов',c:'Кто пользуется'}[b.dataset.t];if(b.dataset.t==='c')loadUsers();
     [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
   });
   (function(){
