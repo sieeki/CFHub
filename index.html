@@ -59,6 +59,16 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;
   background:var(--card);color:var(--text);padding:11px 18px;border-radius:99px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
+#lock.on{display:flex}
+#lock .lk{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);margin-bottom:18px}
+#lock .lk svg{width:40px;height:40px}
+#lock h2{margin:0 0 8px;font-size:24px}
+#lock p{margin:0 0 22px;color:var(--sub);font-size:15px;line-height:1.4;max-width:300px}
+#lock .b{display:block;width:100%;max-width:300px;border:0;border-radius:13px;font:inherit;font-size:17px;font-weight:600;padding:14px;margin-top:10px;text-decoration:none;text-align:center}
+#lock .b1{background:var(--blue);color:#fff}
+#lock .b2{background:var(--seg);color:var(--blue)}
 </style>
 </head>
 <body>
@@ -101,6 +111,13 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
 
   <div class="foot">Статус обновляется автоматически</div>
 </div>
+<div id="lock" class="on">
+  <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+  <h2 id="lkT">Проверяем подписку…</h2>
+  <p id="lkP"></p>
+  <a class="b b1" id="lkSub" href="https://t.me/dijitrail" style="display:none">Подписаться на канал</a>
+  <button class="b b2" id="lkChk" style="display:none">Я подписался, проверить</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -140,26 +157,39 @@ textarea{display:block;width:calc(100% - 24px);margin:10px 12px;border:0;border-
   function seg(){[].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.s===pick)})}
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
 
-  function load(){
-    fetch(CFG.url+'/rest/v1/cert_status?id=eq.1&select=status,note,updated_at',{headers:H})
-      .then(function(r){return r.json()})
-      .then(function(a){
-        if(a&&a[0]){state={s:a[0].status,note:a[0].note||'',ts:Date.parse(a[0].updated_at)};render()}
-      }).catch(function(){});
+  function lock(mode){
+    var L=$('lock'),T=$('lkT'),P=$('lkP'),sub=$('lkSub'),chk=$('lkChk');
+    if(!mode){L.classList.remove('on');return}
+    L.classList.add('on');
+    sub.style.display=chk.style.display='none';
+    if(mode==='load'){T.textContent='Проверяем подписку…';P.textContent=''}
+    if(mode==='sub'){T.textContent='Нужна подписка';P.textContent='Подпишись на канал @dijitrail, чтобы пользоваться приложением.';sub.style.display=chk.style.display='block'}
+    if(mode==='tg'){T.textContent='Открой в Telegram';P.textContent='Это приложение работает только внутри Telegram. Открой его через бота.'}
+    if(mode==='err'){T.textContent='Нет связи';P.textContent='Не получилось проверить подписку. Попробуй ещё раз.';chk.style.display='block';chk.textContent='Повторить'}
+  }
+  function apply(j){
+    if(!j||j.error){lock('err');return}
+    if(j.subscribed===false){lock('sub');return}
+    lock(false);
+    if(j.data){state={s:j.data.status,note:j.data.note||'',ts:Date.parse(j.data.updated_at)};render()}
+    if(!!j.admin!==isAdmin){
+      isAdmin=!!j.admin;
+      document.body.classList.toggle('adm',isAdmin);
+      if(isAdmin){pick=state.s;$('note').value=state.note||'';seg()}
+    }
   }
   function call(body){
     return fetch(CFG.url+'/functions/v1/cert-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()});
   }
-  function checkAdmin(){
-    if(!tg||!tg.initData)return;
-    call({initData:tg.initData}).then(function(j){
-      isAdmin=!!j.admin;
-      document.body.classList.toggle('adm',isAdmin);
-      if(isAdmin){pick=state.s;$('note').value=state.note||'';seg()}
-    }).catch(function(){});
+  function load(){
+    if(!tg||!tg.initData){lock('tg');return}
+    call({initData:tg.initData}).then(apply).catch(function(){lock('err')});
   }
+  function checkAdmin(){}
 
+  $('lkSub').addEventListener('click',function(e){if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink('https://t.me/dijitrail')}});
+  $('lkChk').addEventListener('click',function(){lock('load');load()});
   $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick=b.dataset.s;seg();if(tg&&tg.HapticFeedback)tg.HapticFeedback.selectionChanged()});
   $('save').addEventListener('click',function(){
     call({initData:tg.initData,status:pick,note:$('note').value.trim()}).then(function(j){
