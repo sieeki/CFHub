@@ -98,7 +98,9 @@ body.adm .wrap{padding-bottom:110px}
 .sh-row b{font-size:20px}
 .sh-row button{border:0;background:none;color:var(--blue);font:inherit;font-size:17px;font-weight:600}
 .sh .seg{margin:4px 0}
-.sh[data-t="a"] #admin2,.sh[data-t="b"] #admin{display:none}
+#admin,#admin2,#admin3{display:none}
+.sh[data-t="a"] #admin,.sh[data-t="b"] #admin2,.sh[data-t="c"] #admin3{display:block}
+.ds{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v5</div>
+  <div class="foot">Статус обновляется автоматически · v6</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -140,7 +142,7 @@ body.adm .wrap{padding-bottom:110px}
     <div class="sh-head" id="shHead">
       <div class="grab"></div>
       <div class="sh-row"><b>Админка</b><button id="shX">Готово</button></div>
-      <div class="seg" id="tabs"><button data-t="a" class="on">Статус</button><button data-t="b">Каталог</button></div>
+      <div class="seg" id="tabs"><button data-t="a" class="on">Статус</button><button data-t="b">Каталог</button><button data-t="c">Люди</button></div>
     </div>
   <div id="admin">
     <div class="cap">Управление</div>
@@ -168,6 +170,15 @@ body.adm .wrap{padding-bottom:110px}
     </div>
   </div>
 
+    <div id="admin3">
+      <div class="cap">Пользователи</div>
+      <div class="group">
+        <div class="row">Всего<span class="v" id="uTot">—</span></div>
+        <div class="row">За 24 часа<span class="v" id="uDay">—</span></div>
+      </div>
+      <div class="cap">Последние 200</div>
+      <div class="group" id="uList"></div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -292,6 +303,17 @@ body.adm .wrap{padding-bottom:110px}
   }
   function checkAdmin(){}
 
+  function ago(ts){var m=Math.round((Date.now()-Date.parse(ts))/60000);if(m<1)return'сейчас';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return Math.round(h/24)+' дн назад'}
+  function loadUsers(){
+    var L=$('uList');L.innerHTML='<div class="row" style="color:var(--sub)">Загрузка…</div>';
+    call({initData:tg.initData,action:'users'}).then(function(j){
+      if(j.error){L.innerHTML='<div class="row" style="color:var(--red)">'+esc(j.error)+'</div>';return}
+      $('uTot').textContent=j.total;$('uDay').textContent=j.day;
+      L.innerHTML=j.users.length?j.users.map(function(u){
+        return '<div class="row"><div class="meta"><div class="nm">'+esc(u.name||'Без имени')+'</div><div class="ds">'+(u.username?'@'+esc(u.username):'без ника')+' · '+u.tg_id+'</div></div><span class="v" style="font-size:13px">'+ago(u.last_seen)+'</span></div>';
+      }).join(''):'<div class="row" style="color:var(--sub)">Пока никого</div>';
+    }).catch(function(){L.innerHTML='<div class="row" style="color:var(--red)">Нет связи</div>'});
+  }
   var sh=$('sh'),shOpen=false;
   function sheet(on){
     shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
@@ -304,7 +326,7 @@ body.adm .wrap{padding-bottom:110px}
   $('shBg').addEventListener('click',function(){sheet(false)});
   $('tabs').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
-    sh.dataset.t=b.dataset.t;
+    sh.dataset.t=b.dataset.t;if(b.dataset.t==='c')loadUsers();
     [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});
   });
   (function(){
