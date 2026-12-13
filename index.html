@@ -172,6 +172,20 @@ body.adm .wrap{padding-bottom:110px}
 .gj .c a{color:var(--blue);font-weight:600}
 .gj button{display:block;width:100%;border:0;border-radius:13px;font:inherit;font-size:17px;font-weight:600;padding:14px;margin-top:8px}
 #gjGo{background:var(--blue);color:#fff}#gjX{background:var(--seg);color:var(--blue)}
+
+.hero{position:relative}
+.hbtn{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:var(--seg);color:var(--sub);display:grid;place-items:center;transition:.2s}
+.hbtn:active{transform:scale(.92);color:var(--text)}
+.hbtn svg{width:20px;height:20px}
+#hsX{background:var(--seg);color:var(--blue)}
+.tl{position:relative;margin:8px 0 16px 6px}
+.tl:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--sep)}
+.ti{position:relative;padding:0 0 20px 28px}
+.ti:last-child{padding-bottom:0}
+.ti i{position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.ti b{display:block;font-size:16px}
+.ti small{color:var(--sub);font-size:13px}
+.ti p{margin:4px 0 0;font-size:14px;color:var(--sub);text-align:left;white-space:normal}
 </style>
 </head>
 <body>
@@ -181,6 +195,7 @@ body.adm .wrap{padding-bottom:110px}
   <p class="lead">Статус подписи для iOS-файлов</p>
 
   <div class="hero" id="hero">
+    <button class="hbtn" id="hBtn" aria-label="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg></button>
     <div class="badge" id="badge"></div>
     <h2 id="hTitle"></h2>
     <p id="hText"></p>
@@ -197,7 +212,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v8</div>
+  <div class="foot">Статус обновляется автоматически · v9</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -293,6 +308,7 @@ body.adm .wrap{padding-bottom:110px}
   </div>
 </div>
 <div class="gj" id="gj"><div class="gj-box"><div class="gj-ico">🎁</div><h2 id="gjT"></h2><p id="gjB"></p><div class="c" id="gjC"></div><button id="gjGo">Участвовать</button><button id="gjX">Закрыть</button></div></div>
+<div class="gj" id="hs"><div class="gj-box" style="text-align:left"><h2 style="margin:0 0 4px">История сертификата</h2><div id="hsList" style="min-height:40px;font-size:15px"></div><button id="hsX">Закрыть</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -557,6 +573,21 @@ body.adm .wrap{padding-bottom:110px}
       else toast(j.error||'ошибка');
     }).catch(function(){toast('Нет связи')}).then(function(){b.disabled=false});
   });
+  var HL={active:['Активен','var(--green)'],wait:['Ожидание нового','var(--orange)'],revoked:['Отозван','var(--red)']};
+  function fmtD(ts){return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+  $('hBtn').addEventListener('click',function(){
+    var L=$('hsList');$('hs').classList.add('on');
+    L.innerHTML='<div style="color:var(--sub)">Загрузка…</div>';
+    fetch(CFG.url+'/functions/v1/cert-history',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(!j.items){L.textContent=j.error||j.message||'Не получилось загрузить';return}
+        L.innerHTML=j.items.length?'<div class="tl">'+j.items.map(function(h){
+          var m=HL[h.status]||HL.wait;
+          return '<div class="ti" style="--c:'+m[1]+'"><i></i><b>'+m[0]+'</b><small>'+fmtD(h.created_at)+'</small>'+(h.note?'<p>'+esc(h.note)+'</p>':'')+'</div>';
+        }).join('')+'</div>':'<div style="color:var(--sub)">Пока пусто</div>';
+      }).catch(function(){L.textContent='Нет связи'});
+  });
+  $('hsX').addEventListener('click',function(){$('hs').classList.remove('on')});
   var sh=$('sh'),shOpen=false;
   function sheet(on){
     shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
