@@ -228,6 +228,23 @@ body.adm .wrap{padding-bottom:110px}
 .gj .chips button.off{color:var(--green)}
 .cm-lock{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
 .cm-lock svg{width:18px;height:18px;flex:none}
+
+/* плавное закрытие: окна не пропадают, а уезжают */
+.gj{display:flex;visibility:hidden;opacity:0;transition:opacity .28s ease,visibility 0s .3s}
+.gj.on{visibility:visible;opacity:1;animation:none;transition:opacity .28s ease,visibility 0s}
+.gj .gj-box{transform:translateY(22px) scale(.96);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.gj.on .gj-box{transform:none}
+.gj.bt .gj-box{animation:none;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.gj.bt.on .gj-box{transform:none}
+#lock{display:flex;visibility:hidden;opacity:0;transition:opacity .4s ease,visibility 0s .4s}
+#lock.on{visibility:visible;opacity:1;transition:opacity .2s ease,visibility 0s}
+.chips{max-height:120px;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .3s}
+.chips[hidden]{display:flex;max-height:0;opacity:0;padding-bottom:0;pointer-events:none}
+.cm-lock{max-height:90px;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .3s,margin .3s}
+.cm-lock[hidden]{display:flex;max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gj,.gj .gj-box,#lock,.chips,.cm-lock{transition:none}}
+
+.bld{display:inline-block;margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.9px;opacity:.65}
 </style>
 </head>
 <body>
@@ -256,7 +273,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v12</div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ae28625</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
