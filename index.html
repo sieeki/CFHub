@@ -186,15 +186,55 @@ body.adm .wrap{padding-bottom:110px}
 .ti b{display:block;font-size:16px}
 .ti small{color:var(--sub);font-size:13px}
 .ti p{margin:4px 0 0;font-size:14px;color:var(--sub);text-align:left;white-space:normal}
+
+.hbtn.l{right:auto;left:14px}
+.cbd{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.av{position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prem{width:15px;height:15px;flex:none}
+.adm-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);padding:2px 8px 2px 6px;border-radius:99px}
+.adm-b svg{width:13px;height:13px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gj.bt{align-items:flex-end;padding:0}
+.gj.bt.on{animation:none}
+.gj.bt .gj-box{max-width:560px;height:80%;max-height:80%;border-radius:26px 26px 0 0;padding:16px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;text-align:left;overflow:hidden;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.cm-head{display:flex;justify-content:space-between;align-items:center;padding:0 2px 10px}
+.cm-head b{font-size:20px}
+.gj .cm-head button{width:auto;margin:0;padding:0;background:none;color:var(--blue);font-size:17px}
+.cm-list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.cmi{display:flex;gap:10px;padding:8px 0;align-items:flex-start}
+.cmi .av{width:36px;height:36px;font-size:15px}
+.cmb{min-width:0;flex:1}
+.cmn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.cmt{color:var(--sub);font-size:12px;font-weight:400;margin-left:auto}
+.gj .cmx{width:auto;margin:0;padding:0 2px;background:none;color:var(--sub);font-size:13px}
+.cmtext{background:var(--card);border-radius:4px 16px 16px 16px;padding:8px 12px;margin-top:4px;font-size:15px;line-height:1.35;word-break:break-word;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
+.cm-bar{display:flex;gap:8px;align-items:center;padding-top:10px}
+.cm-bar input{flex:1;min-width:0;border:0;border-radius:99px;background:var(--seg);color:var(--text);font:inherit;font-size:16px;padding:11px 16px;outline:none;-webkit-user-select:text;user-select:text}
+.gj .cm-bar button{width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.cm-bar button svg{width:20px;height:20px}
+
+.gj .cm-head .cmlk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--seg);color:var(--sub);padding:0}
+.gj .cm-head .cmlk.act{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.cmlk svg{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px}
+.chips[hidden],.cm-lock[hidden]{display:none}
+.gj .chips button{width:auto;margin:0;padding:8px 13px;border-radius:99px;font-size:14px;background:var(--seg);color:var(--blue)}
+.gj .chips button.off{color:var(--green)}
+.cm-lock{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.cm-lock svg{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c9aff"/><stop offset="1" stop-color="#b44bff"/></linearGradient></defs></svg>
 <canvas id="snow"></canvas>
 <div class="wrap">
   <h1 id="logo">dijitrail files</h1>
   <p class="lead">Статус подписи для iOS-файлов</p>
 
   <div class="hero" id="hero">
+    <button class="hbtn l" id="cBtn" aria-label="Комментарии"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.2A8 8 0 1121 12z"/></svg><span class="cbd" id="cCnt" style="display:none"></span></button>
     <button class="hbtn" id="hBtn" aria-label="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg></button>
     <div class="badge" id="badge"></div>
     <h2 id="hTitle"></h2>
@@ -212,7 +252,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v9</div>
+  <div class="foot">Статус обновляется автоматически · v11</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -309,6 +349,15 @@ body.adm .wrap{padding-bottom:110px}
 </div>
 <div class="gj" id="gj"><div class="gj-box"><div class="gj-ico">🎁</div><h2 id="gjT"></h2><p id="gjB"></p><div class="c" id="gjC"></div><button id="gjGo">Участвовать</button><button id="gjX">Закрыть</button></div></div>
 <div class="gj" id="hs"><div class="gj-box" style="text-align:left"><h2 style="margin:0 0 4px">История сертификата</h2><div id="hsList" style="min-height:40px;font-size:15px"></div><button id="hsX">Закрыть</button></div></div>
+<div class="gj bt" id="cm"><div class="gj-box">
+  <div class="cm-head"><b>Комментарии</b><div style="display:flex;gap:14px;align-items:center"><button class="cmlk" id="cmLk" style="display:none" aria-label="Ограничить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></button><button id="cmX">Готово</button></div></div>
+  <div class="chips" id="cmChips" hidden>
+    <button data-m="minutes" data-v="15">15 мин</button><button data-m="minutes" data-v="60">1 час</button><button data-m="minutes" data-v="360">6 часов</button><button data-m="minutes" data-v="1440">24 часа</button><button data-m="forever">До включения</button><button class="off" data-m="off">Включить</button>
+  </div>
+  <div class="cm-list" id="cmList"></div>
+  <div class="cm-lock" id="cmNote" hidden></div>
+  <div class="cm-bar" id="cmBar"><input id="cmIn" maxlength="500" placeholder="Написать комментарий…"><button id="cmSend" aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg></button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -369,6 +418,7 @@ body.adm .wrap{padding-bottom:110px}
       if(isAdmin){pick=state.s;$('note').value=state.note||'';seg()}
     }
     if(j.apps)renderApps(j.apps);
+    if(typeof j.cm==='number'){var cc=$('cCnt');cc.textContent=j.cm>99?'99+':j.cm;cc.style.display=j.cm?'':'none'}
     openGj();
   }
   function call(body){
@@ -439,7 +489,7 @@ body.adm .wrap{padding-bottom:110px}
       if(j.error){L.innerHTML='<div class="row" style="color:var(--red)">'+esc(j.error)+'</div>';return}
       countTo($('uTot'),j.total);countTo($('uDay'),j.day);
       L.innerHTML=j.users.length?j.users.map(function(u){
-        return '<div class="row"><span class="av" style="background:hsl('+(u.tg_id%360)+' 55% 50%)">'+esc((u.name||u.username||'?').trim().charAt(0).toUpperCase())+'</span><div class="meta"><div class="nm">'+esc(u.name||'Без имени')+'</div><div class="ds">'+(u.username?'@'+esc(u.username):'без ника')+' · '+u.tg_id+'</div></div><span class="v" style="font-size:13px">'+(Date.now()-Date.parse(u.last_seen)<300000?'<i class="dot"></i>':'')+ago(u.last_seen)+'</span></div>';
+        return '<div class="row">'+avatar(u)+'<div class="meta"><div class="nm" style="display:flex;align-items:center;gap:6px">'+esc(u.name||'Без имени')+(u.is_premium?PREM:'')+'</div><div class="ds">'+(u.username?'@'+esc(u.username):'без ника')+' · '+u.tg_id+'</div></div><span class="v" style="font-size:13px">'+(Date.now()-Date.parse(u.last_seen)<300000?'<i class="dot"></i>':'')+ago(u.last_seen)+'</span></div>';
       }).join(''):'<div class="row" style="color:var(--sub)">Пока никого</div>';
     }).catch(function(){L.innerHTML='<div class="row" style="color:var(--red)">Нет связи</div>'});
   }
@@ -588,6 +638,90 @@ body.adm .wrap{padding-bottom:110px}
       }).catch(function(){L.textContent='Нет связи'});
   });
   $('hsX').addEventListener('click',function(){$('hs').classList.remove('on')});
+  var PREM='<svg class="prem" viewBox="0 0 24 24"><path fill="url(#pg)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+  var ADMB='<span class="adm-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>админ</span>';
+  function avatar(u){
+    var ch=esc((u.name||u.username||'?').trim().charAt(0).toUpperCase());
+    return '<span class="av" style="background:hsl('+(u.tg_id%360)+' 55% 50%)">'+ch+(u.photo_url?'<img src="'+esc(u.photo_url)+'" referrerpolicy="no-referrer" alt="" onerror="this.remove()">':'')+'</span>';
+  }
+  function ago2(ts){
+    var s=Math.max(0,Math.round((Date.now()-Date.parse(ts))/1000));
+    if(s<5)return 'только что';if(s<60)return s+' сек назад';
+    var m=Math.floor(s/60);if(m<60)return m+' мин назад';
+    var h=Math.floor(m/60);if(h<24)return h+' ч назад';
+    var d=Math.floor(h/24);return d<2?'вчера':d+' дн назад';
+  }
+  var LKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  function lockCall(body){
+    body.initData=tg.initData;
+    return fetch(CFG.url+'/functions/v1/cm-lock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function fmtT(ts){return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+  function showLock(j){
+    if(!j||j.error)return;
+    var n=$('cmNote');
+    if(j.locked){n.hidden=false;n.innerHTML=LKI+'<span>Комментарии отключены '+(j.forever?'до включения':'до '+fmtT(j.until))+'</span>'}
+    else n.hidden=true;
+    $('cmBar').style.display=(j.locked&&!isAdmin)?'none':'flex';
+    $('cmLk').style.display=isAdmin?'grid':'none';
+    $('cmLk').classList.toggle('act',!!j.locked);
+  }
+  function loadLock(){lockCall({action:'get'}).then(showLock).catch(function(){})}
+  $('cmLk').addEventListener('click',function(){$('cmChips').hidden=!$('cmChips').hidden});
+  $('cmChips').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-m]');if(!b)return;
+    var mode=b.dataset.m;
+    lockCall({action:'set',mode:mode,minutes:+b.dataset.v||0}).then(function(j){
+      if(j.error){toast(j.error);return}
+      showLock(j);$('cmChips').hidden=true;
+      toast(mode==='off'?'Комментарии включены':'Комментарии отключены');
+    }).catch(fail);
+  });
+  var cmItems=[],cmMe=0,cmTick=0,cmTimer=null;
+  function renderCm(stick){
+    var L=$('cmList'),near=L.scrollHeight-L.scrollTop-L.clientHeight<80;
+    if(!cmItems.length){L.innerHTML='<div style="color:var(--sub);text-align:center;padding:40px 0">Пока тихо. Напиши первым</div>';return}
+    L.innerHTML=cmItems.map(function(c){
+      var can=isAdmin||c.tg_id===cmMe;
+      return '<div class="cmi">'+avatar(c)+'<div class="cmb"><div class="cmn"><span>'+esc(c.name||c.username||'Без имени')+'</span>'+(c.is_premium?PREM:'')+(c.is_admin?ADMB:'')
+        +'<span class="cmt" data-ts="'+esc(c.created_at)+'">'+ago2(c.created_at)+'</span>'+(can?'<button class="cmx" data-cd="'+c.id+'">✕</button>':'')
+        +'</div><div class="cmtext">'+esc(c.text)+'</div></div></div>';
+    }).join('');
+    if(stick||near)L.scrollTop=L.scrollHeight;
+  }
+  function loadCm(stick){
+    call({initData:tg.initData,action:'cm_list'}).then(function(j){
+      if(!j.items)return;
+      cmItems=j.items;cmMe=j.me;renderCm(stick);
+    }).catch(function(){});
+  }
+  $('cBtn').addEventListener('click',function(){
+    $('cm').classList.add('on');
+    $('cmList').innerHTML='<div style="color:var(--sub);text-align:center;padding:40px 0">Загрузка…</div>';
+    loadCm(true);loadLock();cmTick=0;
+    clearInterval(cmTimer);
+    cmTimer=setInterval(function(){
+      [].forEach.call(document.querySelectorAll('#cmList .cmt'),function(e){e.textContent=ago2(e.dataset.ts)});
+      if(++cmTick%2===0){loadCm(false);loadLock()}
+    },5000);
+  });
+  $('cmX').addEventListener('click',function(){$('cm').classList.remove('on');$('cmChips').hidden=true;clearInterval(cmTimer)});
+  function sendCm(){
+    var i=$('cmIn'),t=i.value.trim(),b=$('cmSend');if(!t)return;
+    b.disabled=true;
+    call({initData:tg.initData,action:'cm_post',text:t}).then(function(j){
+      if(!j.ok)throw new Error(j.error||'ошибка');
+      i.value='';loadCm(true);
+    }).catch(fail).then(function(){b.disabled=false});
+  }
+  $('cmSend').addEventListener('click',sendCm);
+  $('cmIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendCm()}});
+  $('cmList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-cd]');if(!d)return;
+    ask('Удалить комментарий?',function(){
+      call({initData:tg.initData,action:'cm_del',id:+d.dataset.cd}).then(function(j){if(j.ok)loadCm(false);else toast(j.error||'ошибка')});
+    });
+  });
   var sh=$('sh'),shOpen=false;
   function sheet(on){
     shOpen=on;sh.classList.toggle('on',on);$('shBox').style.transform='';
