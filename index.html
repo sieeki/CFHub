@@ -192,8 +192,12 @@ body.adm .wrap{padding-bottom:110px}
 .av{position:relative;overflow:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .prem{width:15px;height:15px;flex:none}
-.adm-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);padding:2px 8px 2px 6px;border-radius:99px}
-.adm-b svg{width:13px;height:13px;animation:spin 3s linear infinite}
+.adm-b{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#2f8bff,#7a5cff);padding:3px 9px 3px 6px;border-radius:99px;overflow:hidden;box-shadow:0 2px 10px rgba(80,110,255,.45)}
+.adm-b::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.adm-b svg{width:14px;height:14px;animation:flip 3.4s ease-in-out infinite}
+@keyframes flip{0%,55%{transform:perspective(40px) rotateY(0)}100%{transform:perspective(40px) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.adm-b::after,.adm-b svg{animation:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .gj.bt{align-items:flex-end;padding:0}
 .gj.bt.on{animation:none}
@@ -252,7 +256,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически · v11</div>
+  <div class="foot">Статус обновляется автоматически · v12</div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -639,7 +643,7 @@ body.adm .wrap{padding-bottom:110px}
   });
   $('hsX').addEventListener('click',function(){$('hs').classList.remove('on')});
   var PREM='<svg class="prem" viewBox="0 0 24 24"><path fill="url(#pg)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
-  var ADMB='<span class="adm-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>админ</span>';
+  var ADMB='<span class="adm-b"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#fff"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#5a6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>админ</span>';
   function avatar(u){
     var ch=esc((u.name||u.username||'?').trim().charAt(0).toUpperCase());
     return '<span class="av" style="background:hsl('+(u.tg_id%360)+' 55% 50%)">'+ch+(u.photo_url?'<img src="'+esc(u.photo_url)+'" referrerpolicy="no-referrer" alt="" onerror="this.remove()">':'')+'</span>';
