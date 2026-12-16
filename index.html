@@ -347,6 +347,35 @@ body.adm .wrap{padding-bottom:110px}
 .flk svg{width:16px;height:16px}
 .fr .rbar button{background:none;border:0;color:var(--sub);font-size:16px;padding:4px 8px;width:auto;height:auto}
 @media (prefers-reduced-motion:reduce){.fr{transition:none}.fin-r,.fin-l{animation:none}}
+
+.fpt{white-space:normal}
+.rt,.rt *,.fed,.fed *{-webkit-user-select:text;user-select:text}
+.rt p,.rt div{margin:0 0 8px}
+.rt h2{font-size:22px;line-height:1.25;margin:10px 0 6px;letter-spacing:-.3px}
+.rt h3{font-size:18px;line-height:1.3;margin:8px 0 4px}
+.rt blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent);border-radius:0 8px 8px 0;color:var(--sub)}
+.rt ul,.rt ol{margin:6px 0;padding-left:24px}
+.rt a{color:var(--blue);text-decoration:underline}
+.rt img{display:block;max-width:100%;height:auto;margin:8px auto;border-radius:12px}
+.rt hr{border:0;border-top:1px solid var(--sep);margin:12px 0}
+.fed{min-height:260px;padding:12px 14px;border-radius:16px;background:var(--card);outline:none;font-size:16px;line-height:1.45;word-break:break-word;margin-top:10px}
+.fed:empty:before{content:attr(data-ph);color:var(--sub)}
+.fr-tb{border-top:.5px solid var(--sep);background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tb-row{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px;scrollbar-width:none}
+.tb-row::-webkit-scrollbar{display:none}
+.tb-row button{flex:none;min-width:40px;height:40px;border:0;border-radius:12px;background:var(--seg);color:var(--text);font:inherit;font-size:15px;font-weight:600;padding:0 12px;display:grid;place-items:center}
+.tb-row button.on{background:var(--blue);color:#fff}
+.tb-row button svg{width:20px;height:20px}
+.tb-sep{flex:none;width:1px;background:var(--sep);margin:6px 2px}
+.tb-col{display:none;gap:12px;padding:4px 8px 8px}
+.tb-col.on{display:flex}
+.tb-col button{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);padding:0}
+.fr-top button.pill{width:auto;border-radius:18px;padding:0 14px;font-weight:600;font-size:15px;background:var(--blue);color:#fff}
+.fr-top button.pill:disabled{opacity:.5}
+.fpg{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0;color:var(--sub);font-size:14px}
+.fpg button{border:0;background:var(--seg);color:var(--blue);width:38px;height:38px;border-radius:50%;font-size:18px;padding:0}
+.fpg button:disabled{opacity:.3}
+#lk .in{width:100%;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -380,7 +409,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 62824cb</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build b8f9233</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -509,14 +538,41 @@ body.adm .wrap{padding-bottom:110px}
   <button id="bdX" style="background:var(--seg);color:var(--blue)">Закрыть</button>
 </div></div>
 <div class="fr" id="fr">
-  <div class="fr-top"><button id="fBack" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="fTitle">Форум</b><button id="fAct" aria-label="Действие" style="visibility:hidden"></button></div>
+  <div class="fr-top"><button id="fBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="fTitle">Форум</b><button id="fAct" aria-label="Действие" style="visibility:hidden"></button></div>
   <div class="fr-body" id="fBody"></div>
   <div class="fr-bar" id="fBar" style="display:none">
-    <div class="rbar" id="fRb" hidden><span class="rl"></span><div class="rt"><b id="fRn"></b><span id="fRt"></span></div><button id="fRx" aria-label="Отмена">✕</button></div>
-    <div class="fcomp" id="fCompose"><textarea id="fIn" rows="1" placeholder="Ответить в теме…"></textarea><button id="fSend" aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg></button></div>
+    <button class="btn" id="fReply" style="margin:0">Ответить</button>
     <div class="flk" id="fLocked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Тема закрыта</span></div>
   </div>
+  <div class="fr-tb" id="fTb" style="display:none">
+    <div class="tb-col" id="tbCol">
+      <button data-col="#ff453a" style="background:#ff453a"></button><button data-col="#ff9f0a" style="background:#ff9f0a"></button><button data-col="#30d158" style="background:#30d158"></button><button data-col="#0a84ff" style="background:#0a84ff"></button><button data-col="#bf5af2" style="background:#bf5af2"></button><button data-col="#8e8e93" style="background:#8e8e93"></button>
+    </div>
+    <div class="tb-row" id="tbRow">
+      <button data-c="h2">Заголовок</button><button data-c="h3">Подзаголовок</button><button data-c="p">Текст</button><i class="tb-sep"></i>
+      <button data-c="bold" data-q="bold"><b>Ж</b></button><button data-c="italic" data-q="italic"><i>К</i></button><button data-c="underline" data-q="underline"><u>Ч</u></button><button data-c="strikeThrough" data-q="strikeThrough"><s>З</s></button><i class="tb-sep"></i>
+      <button data-c="justifyLeft" data-q="justifyLeft" aria-label="По левому краю"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+      <button data-c="justifyCenter" data-q="justifyCenter" aria-label="По центру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+      <button data-c="justifyRight" data-q="justifyRight" aria-label="По правому краю"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button><i class="tb-sep"></i>
+      <button data-c="insertUnorderedList" data-q="insertUnorderedList" aria-label="Список"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+      <button data-c="insertOrderedList" data-q="insertOrderedList" aria-label="Нумерация">1.</button>
+      <button data-c="quote" aria-label="Цитата"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17c0-4 1-7 4-9M14 17c0-4 1-7 4-9"/></svg></button>
+      <button data-c="color" aria-label="Цвет текста"><span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff453a,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff453a);display:block"></span></button><i class="tb-sep"></i>
+      <button data-c="link" aria-label="Ссылка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.700l1-1"/></svg></button>
+      <button data-c="image" aria-label="Фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><i class="tb-sep"></i>
+      <button data-c="undo" aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+      <button data-c="redo" aria-label="Вернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+      <button data-c="clear">Сброс</button>
+    </div>
+  </div>
 </div>
+<input type="file" id="fFile" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+<div class="gj" id="lk"><div class="gj-box">
+  <h2 style="margin:0 0 12px">Ссылка</h2>
+  <input class="in" id="lkUrl" placeholder="https://…" inputmode="url" autocapitalize="off">
+  <button id="lkOk" style="margin-top:14px;background:var(--blue);color:#fff">Вставить</button>
+  <button id="lkX" style="background:var(--seg);color:var(--blue)">Отмена</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1062,227 +1118,326 @@ body.adm .wrap{padding-bottom:110px}
     $('cmChips').hidden=true;clearInterval(cmTimer);
     freezeClose($('cm'),$('cm').firstElementChild);
   }
-  /* ===== ФОРУМ (прототип: данные хранятся в localStorage этого устройства) ===== */
-  var FKEY='dj_forum_v1',FD=null,fStack=[],frOpen=false,fEdit=null,fQuote=null,fQ='';
-  var FNODES=[
-    {id:'n1',cat:'Основное',title:'Новости и объявления',descr:'Статус сертификата и обновления файлов',staff:1,c:'#ff9f0a',ic:'<path d="M3 11v2l11 5V6z"/><path d="M14 9a4 4 0 010 6"/>'},
-    {id:'n2',cat:'Основное',title:'Общие вопросы',descr:'Обсуждение канала и приложений',c:'#0a84ff',ic:'<path d="M4 5h16v11H9l-5 4z"/>'},
-    {id:'n3',cat:'Помощь',title:'Установка и ошибки',descr:'Не ставится, вылетает, просит подтвердить',c:'#30d158',ic:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>'},
-    {id:'n4',cat:'Помощь',title:'Запросы приложений',descr:'Что добавить в каталог',c:'#bf5af2',ic:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'},
-    {id:'n5',cat:'Оффтоп',title:'Свободное общение',descr:'Всё, что не вошло в другие разделы',c:'#8e8e93',ic:'<path d="M5 9h11v5a5 5 0 01-5 5H10a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2"/>'}
-  ];
-  var FUS={u1:{n:'Артём К.',r:'mod'},u2:{n:'Максим'},u3:{n:'Даша',p:1},u4:{n:'Илья',r:'dev'}};
-  var PFX={'Важно':'#ff453a','Вопрос':'#0a84ff','Идея':'#bf5af2','Ошибка':'#ff9f0a','Обсуждение':'#8e8e93','Решено':'#30d158'};
+  /* ===== ФОРУМ: база Supabase, функция forum, редактор с форматированием ===== */
+  var frOpen=false,fStack=[],fTok=0,fMe={},fPosts={},fHome=[],fQ='',fSearch=null,fQT=null,edRange=null;
+  var IMGP=CFG.url+'/storage/v1/object/public/forum/';
+  var FIC={megaphone:'<path d="M3 11v2l11 5V6z"/><path d="M14 9a4 4 0 010 6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',life:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',coffee:'<path d="M5 9h11v5a5 5 0 01-5 5H10a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2"/>'};
+  var PFX={'Важно':'#ff453a','Вопрос':'#0a84ff','Идея':'#bf5af2','Ошибка':'#ff9f0a','Обсуждение':'#8e8e93'};
   var SVG0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
   var F_PIN=SVG0.replace('<svg','<svg class="fic"')+'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';
   var F_LOCK=SVG0.replace('<svg','<svg class="fic"')+'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
   var F_THUMB=SVG0+'<path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 012 2.3l-1 6A2 2 0 0118 19H7"/></svg>';
   var F_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-  function fIso(ms){return new Date(Date.now()-ms).toISOString()}
-  function fSeed(){
-    var H=36e5;
-    return {n:100,threads:[
-      {id:'t1',node:'n1',title:'Сертификат отозван, ждём новый',uid:'u1',pinned:true,locked:false,views:214,created:fIso(30*H),prefix:'Важно'},
-      {id:'t2',node:'n3',title:'Пишет «не удалось проверить» после установки',uid:'u2',pinned:false,locked:false,views:96,created:fIso(20*H),prefix:'Вопрос'},
-      {id:'t3',node:'n3',title:'Нет пункта «Доверять» в настройках',uid:'u3',pinned:false,locked:false,views:58,created:fIso(9*H),prefix:'Вопрос'},
-      {id:'t4',node:'n4',title:'Добавьте лаунчер для GTA V в каталог',uid:'u2',pinned:false,locked:false,views:41,created:fIso(15*H),prefix:'Идея'},
-      {id:'t5',node:'n2',title:'Как часто обновляется сертификат?',uid:'u4',pinned:false,locked:false,views:73,created:fIso(26*H),prefix:'Обсуждение'},
-      {id:'t6',node:'n5',title:'Кто во что играет на Arizona RP',uid:'u3',pinned:false,locked:false,views:35,created:fIso(5*H),prefix:''}
-    ],posts:[
-      {id:'p1',thread:'t1',uid:'u1',text:'Сертификат отозван. Новый подпишем в ближайшие сутки, статус обновится на главной странице. Скачивайте только файлы из каталога.',created:fIso(30*H),likes:['u2','u3','u4']},
-      {id:'p2',thread:'t1',uid:'u2',text:'Спасибо, будем ждать. Нужно ли удалять старую версию?',created:fIso(29*H),likes:[]},
-      {id:'p3',thread:'t1',uid:'u1',text:'Не нужно. Новая версия ставится поверх прежней, данные и вход сохраняются.',created:fIso(28*H),quote:'p2',likes:['u2']},
-      {id:'p4',thread:'t2',uid:'u2',text:'После установки пишет «не удалось проверить». Что делать?',created:fIso(20*H),likes:[]},
-      {id:'p5',thread:'t2',uid:'u4',text:'Зайдите в Настройки → Основные → VPN и управление устройствами и нажмите «Доверять» напротив профиля.',created:fIso(19*H),likes:['u2','u3']},
-      {id:'p6',thread:'t2',uid:'u2',text:'Помогло, спасибо!',created:fIso(18*H),likes:[]},
-      {id:'p7',thread:'t3',uid:'u3',text:'В настройках нет пункта «Доверять», где его искать?',created:fIso(9*H),likes:[]},
-      {id:'p8',thread:'t3',uid:'u4',text:'Профиль появляется только после первой попытки запуска. Откройте приложение один раз, потом вернитесь в настройки.',created:fIso(8*H),likes:['u3']},
-      {id:'p9',thread:'t4',uid:'u2',text:'Было бы здорово добавить в каталог лаунчер для GTA V.',created:fIso(15*H),likes:[]},
-      {id:'p10',thread:'t4',uid:'u1',text:'Лаунчер есть в канале, добавим в каталог после обновления сертификата.',created:fIso(14*H),likes:['u2']},
-      {id:'p11',thread:'t5',uid:'u4',text:'Подскажите, как часто нужно обновлять сертификат?',created:fIso(26*H),likes:[]},
-      {id:'p12',thread:'t5',uid:'u3',text:'Обычно раз в несколько недель. Следите за статусом на главной.',created:fIso(25*H),likes:['u4']},
-      {id:'p13',thread:'t6',uid:'u3',text:'Интересно, кто во что играет на Arizona RP? Пишите ник и сервер.',created:fIso(5*H),likes:[]}
-    ]};
+  function fApi(body){
+    body.initData=tg.initData;
+    return fetch(CFG.url+'/functions/v1/forum',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
   }
-  function fLoad(){try{var r=JSON.parse(localStorage.getItem(FKEY));if(r&&r.threads&&r.posts)return r}catch(e){}return fSeed()}
-  function fSave(){try{localStorage.setItem(FKEY,JSON.stringify(FD))}catch(e){}}
-  function fTh(id){return FD.threads.filter(function(t){return t.id===id})[0]}
-  function fNode(id){return FNODES.filter(function(n){return n.id===id})[0]}
-  function fPost(id){return FD.posts.filter(function(p){return p.id===id})[0]}
-  function fPosts(tid){return FD.posts.filter(function(p){return p.thread===tid}).sort(function(a,b){return a.created<b.created?-1:1})}
-  function fLast(t){var ps=fPosts(t.id);return ps[ps.length-1]||{created:t.created,uid:t.uid}}
-  function fCnt(uid){return FD.posts.filter(function(p){return p.uid===uid}).length}
-  function fStaff(){return isAdmin||isMod}
-  function fUser(uid){
-    if(uid==='me'){
-      var tu=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
-      var nm=[tu.first_name,tu.last_name].filter(Boolean).join(' ')||'Вы';
-      var bd=isAdmin?bdgHTML(bdgData((myBadge&&myBadge.key)||'admin',myBadge&&myBadge.text,myBadge&&myBadge.color)):(isMod?bdgHTML(MODB):'');
-      return {name:nm,photo_url:tu.photo_url||'',prem:!!tu.is_premium,badge:bd,hue:210};
-    }
-    var f=FUS[uid]||{n:'Гость'};
-    var bd2=f.r==='mod'?bdgHTML(MODB):(f.r==='dev'?bdgHTML(bdgData('dev')):'');
-    return {name:f.n,photo_url:'',prem:!!f.p,badge:bd2,hue:(uid.charCodeAt(1)||3)*53%360};
+  /* чистка HTML на странице (сервер чистит так же, это вторая линия защиты) */
+  function cleanDom(html){
+    var doc=new DOMParser().parseFromString('<body>'+html,'text/html');
+    var OK={P:1,BR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,DEL:1,H2:1,H3:1,BLOCKQUOTE:1,UL:1,OL:1,LI:1,DIV:1,SPAN:1,A:1,IMG:1,HR:1,FONT:1};
+    var DROP={SCRIPT:1,STYLE:1,IFRAME:1,OBJECT:1,EMBED:1,SVG:1,MATH:1,TEMPLATE:1,TEXTAREA:1,SELECT:1,BUTTON:1,FORM:1,NOSCRIPT:1};
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3)return;
+        if(c.nodeType!==1||DROP[c.tagName]){n.removeChild(c);return}
+        if(!OK[c.tagName]){walk(c);while(c.firstChild)n.insertBefore(c.firstChild,c);n.removeChild(c);return}
+        var st=c.getAttribute('style')||'',al=c.getAttribute('align')||'',col=c.getAttribute('color')||'',href=c.getAttribute('href')||'',src=c.getAttribute('src')||'',t=c.tagName;
+        while(c.attributes.length)c.removeAttribute(c.attributes[0].name);
+        if(t==='IMG'){if(src.indexOf(IMGP)!==0){n.removeChild(c);return}c.setAttribute('src',src);c.setAttribute('alt','');return}
+        if(t==='A'){if(/^(https?:\/\/|tg:\/\/|mailto:)/i.test(href)){c.setAttribute('href',href);c.setAttribute('target','_blank');c.setAttribute('rel','noopener noreferrer')}}
+        else if(t==='FONT'){if(/^#[0-9a-f]{3,8}$/i.test(col))c.setAttribute('color',col)}
+        else if(t==='SPAN'){var m=st.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);if(m&&/^(#[0-9a-f]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))$/i.test(m[1].trim()))c.setAttribute('style','color:'+m[1].trim())}
+        else if(/^(P|DIV|H2|H3|BLOCKQUOTE|LI)$/.test(t)){var a=((st.match(/text-align\s*:\s*(left|center|right)/i)||[])[1]||al||'').toLowerCase();if(/^(left|center|right)$/.test(a))c.setAttribute('style','text-align:'+a)}
+        if(t!=='BR'&&t!=='HR')walk(c);
+      });
+    })(doc.body);
+    return doc.body.innerHTML;
   }
-  function fAv(u){return avatar({tg_id:u.hue,name:u.name,username:'',photo_url:u.photo_url})}
+  function plainOf(html){var d=document.createElement('div');d.innerHTML=html;return d.textContent.trim()||(d.querySelector('img')?'[фото]':'')}
+  function shrinkImg(f){
+    return new Promise(function(res){
+      if(f.type==='image/gif'||f.size<400000){res(f);return}
+      var im=new Image(),u=URL.createObjectURL(f);
+      im.onload=function(){
+        var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');
+        c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        c.toBlob(function(b){URL.revokeObjectURL(u);res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.85);
+      };
+      im.onerror=function(){res(f)};im.src=u;
+    });
+  }
+  function fAv(u){u=u||{};return avatar({tg_id:u.id||0,name:u.name,username:u.username,photo_url:u.photo_url})}
+  function fPfx(p){return p?'<i class="pfx" style="--c:'+(PFX[p]||'#8e8e93')+'">'+esc(p)+'</i>':''}
   function fCrumbs(a){return '<div class="fcr">'+a.map(function(x,i){return (i?'<span>›</span>':'')+(x.go?'<a data-go="'+x.go+'">'+esc(x.t)+'</a>':'<span>'+esc(x.t)+'</span>')}).join('')+'</div>'}
-  function fPfx(t){return t.prefix?'<i class="pfx" style="--c:'+(PFX[t.prefix]||'#8e8e93')+'">'+esc(t.prefix)+'</i>':''}
   function fNodeRow(n){
-    var ts=FD.threads.filter(function(t){return t.node===n.id}),last=null;
-    ts.forEach(function(t){var l=fLast(t);if(!last||l.created>last.p.created)last={t:t,p:l}});
-    return '<div class="row fnode" data-go="node:'+n.id+'"><span class="fi" style="background:'+n.c+'">'+SVG0+n.ic+'</svg></span><div class="fm"><b>'+esc(n.title)+'</b><span>'+esc(n.descr)+'</span>'
-      +(last?'<small>'+esc(last.t.title)+' · '+esc(fUser(last.p.uid).name)+' · '+ago2(last.p.created)+'</small>':'<small>Пока нет тем</small>')
-      +'</div><div class="fc"><b>'+ts.length+'</b>тем</div></div>';
+    return '<div class="row fnode" data-go="node:'+n.id+'"><span class="fi" style="background:'+esc(n.color)+'">'+SVG0+(FIC[n.icon]||FIC.chat)+'</svg></span><div class="fm"><b>'+esc(n.title)+'</b><span>'+esc(n.descr)+'</span>'
+      +(n.last?'<small>'+esc(n.last.title)+' · '+esc(n.last.name)+' · '+ago2(n.last.at)+'</small>':'<small>Пока нет тем</small>')
+      +'</div><div class="fc"><b>'+n.threads+'</b>тем</div></div>';
   }
   function fThRow(t){
-    var u=fUser(t.uid),l=fLast(t),r=fPosts(t.id).length-1;
-    return '<div class="row fthr" data-go="thread:'+t.id+'">'+fAv(u)+'<div class="fm"><b>'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t)+esc(t.title)+'</b>'
-      +'<small>'+esc(u.name)+' · '+ago2(t.created)+' · посл. '+esc(fUser(l.uid).name)+', '+ago2(l.created)+'</small></div>'
-      +'<div class="fc"><b>'+r+'</b>ответов<br><em>'+t.views+' просм.</em></div></div>';
+    var a=t.author||{name:'—'},l=t.last||a;
+    return '<div class="row fthr" data-go="thread:'+t.id+'">'+fAv(a)+'<div class="fm"><b>'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</b>'
+      +'<small>'+esc(a.name)+' · '+ago2(t.created_at)+' · посл. '+esc(l.name)+', '+ago2(t.last_at)+'</small></div>'
+      +'<div class="fc"><b>'+t.replies+'</b>ответов<br><em>'+t.views+' просм.</em></div></div>';
+  }
+  function fPager(total,off,page){
+    var pages=Math.ceil(total/page);if(pages<=1)return '';
+    var cur=Math.floor(off/page)+1;
+    return '<div class="fpg"><button data-pg="'+(off-page)+'"'+(cur<=1?' disabled':'')+'>‹</button><span>Стр. '+cur+' из '+pages+'</span><button data-pg="'+(off+page)+'"'+(cur>=pages?' disabled':'')+'>›</button></div>';
+  }
+  function fPostHTML(p){
+    var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';
+    if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
+    return '<div class="fp"><div class="fph">'+fAv(a)+'<div class="fpn"><div class="nm">'+esc(a.name)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
+      +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
+      +'<div class="fpt rt">'+q+cleanDom(p.body)+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
+      +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(p.liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes||'Нравится')+'</span></button><button data-a="quote:'+p.id+'">Цитировать</button>'
+      +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
+      +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div></div>';
   }
   function fHomeList(){
     var L=$('fList');if(!L)return;
-    var q=fQ.trim().toLowerCase();
-    if(q){
-      var r=FD.threads.filter(function(t){return t.title.toLowerCase().indexOf(q)>=0});
-      L.innerHTML=r.length?'<div class="group" style="margin-top:12px">'+r.map(fThRow).join('')+'</div>':'<div class="fempty">Ничего не найдено</div>';
+    if(fQ.trim().length>=2){
+      L.innerHTML=fSearch===null?'<div class="fempty">Ищу…</div>':(fSearch.length?'<div class="group" style="margin-top:12px">'+fSearch.map(fThRow).join('')+'</div>':'<div class="fempty">Ничего не найдено</div>');
       return;
     }
-    var cats=[];FNODES.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
-    L.innerHTML=cats.map(function(c){
-      return '<div class="fcat">'+esc(c)+'</div><div class="group">'+FNODES.filter(function(n){return n.cat===c}).map(fNodeRow).join('')+'</div>';
-    }).join('');
+    var cats=[];fHome.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
+    L.innerHTML=cats.map(function(c){return '<div class="fcat">'+esc(c)+'</div><div class="group">'+fHome.filter(function(n){return n.cat===c}).map(fNodeRow).join('')+'</div>'}).join('');
   }
-  function fPostHTML(p,i){
-    var u=fUser(p.uid),mine=p.uid==='me',liked=p.likes.indexOf('me')>=0,q='';
-    if(p.quote){var qp=fPost(p.quote);q=qp?'<div class="rq"><b>'+esc(fUser(qp.uid).name)+'</b><span>'+esc(qp.text.slice(0,120))+'</span></div>':'<div class="rq"><b>Цитата</b><span>Сообщение удалено</span></div>'}
-    return '<div class="fp" id="fp'+p.id+'"><div class="fph">'+fAv(u)+'<div class="fpn"><div class="nm">'+esc(u.name)+(u.prem?PREM:'')+'</div><div class="fps">'+u.badge+'<small>Сообщений: '+fCnt(p.uid)+'</small></div></div>'
-      +'<div class="fpm"><b>#'+(i+1)+'</b><br>'+ago2(p.created)+'</div></div>'
-      +'<div class="fpt">'+q+esc(p.text)+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
-      +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes.length||'Нравится')+'</span></button>'
-      +'<button data-a="quote:'+p.id+'">Цитировать</button>'
-      +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
-      +((mine||fStaff())?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div></div>';
+  function fErr(msg){return '<div class="fempty">'+esc(msg)+'<br><br><button class="mini" data-retry="1">Повторить</button></div>'}
+  function fComposeHTML(s){
+    var h='';
+    if(s.mode==='new'){
+      var staff=fMe.admin||fMe.mod;
+      h+='<select class="sel" id="fnPre" style="margin-top:4px"><option value="">Без префикса</option><option>Вопрос</option><option>Обсуждение</option><option>Идея</option><option>Ошибка</option>'+(staff?'<option>Важно</option>':'')+'</select><input class="in" id="fnT" maxlength="100" placeholder="Заголовок темы">';
+    }
+    if(s.mode==='reply'&&s.quote)h+='<div class="rq" style="margin:4px 0 0"><b>'+esc(s.quote.name||'Цитата')+'</b><span>'+esc(s.quote.text)+'</span></div>';
+    return h+'<div class="fed rt" id="fEd" contenteditable="true" data-ph="Текст сообщения…"></div>';
   }
-  function fView(s){
-    if(s.v==='node'){
-      var n=fNode(s.id),ts=FD.threads.filter(function(t){return t.node===n.id}).sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||(fLast(b).created<fLast(a).created?-1:1)});
-      return fCrumbs([{t:'Форум',go:'home'},{t:n.title}])+'<div class="fnodeh"><b>'+esc(n.title)+'</b><span>'+esc(n.descr)+'</span></div>'
-        +(ts.length?'<div class="group">'+ts.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>');
-    }
-    if(s.v==='thread'){
-      var t=fTh(s.id),nn=fNode(t.node),ps=fPosts(t.id);
-      return fCrumbs([{t:'Форум',go:'home'},{t:nn.title,go:'node:'+nn.id},{t:'Тема'}])
-        +'<h2 class="fth">'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t)+esc(t.title)+'</h2><div class="fmeta">Просмотров: '+t.views+' · Ответов: '+(ps.length-1)+'</div>'
-        +(fStaff()?'<div class="fchips"><button data-a="pin">'+(t.pinned?'Открепить':'Закрепить')+'</button><button data-a="lock">'+(t.locked?'Открыть тему':'Закрыть тему')+'</button><button data-a="delt" style="color:var(--red)">Удалить тему</button></div>':'')
-        +ps.map(fPostHTML).join('');
-    }
-    if(s.v==='new'){
-      var nd=fNode(s.id),blocked=nd.staff&&!fStaff();
-      return fCrumbs([{t:'Форум',go:'home'},{t:nd.title,go:'node:'+nd.id},{t:'Новая тема'}])
-        +(blocked?'<div class="fnote">В этом разделе темы создаёт только администрация.</div>':
-        '<select class="sel" id="fnPre" style="margin-top:6px"><option value="">Без префикса</option><option>Вопрос</option><option>Обсуждение</option><option>Идея</option><option>Ошибка</option>'+(fStaff()?'<option>Важно</option>':'')+'</select>'
-        +'<input class="in" id="fnT" maxlength="100" placeholder="Заголовок темы">'
-        +'<textarea class="in ta" id="fnX" placeholder="Текст сообщения"></textarea>'
-        +'<button class="btn" id="fnGo">Создать тему</button>');
-    }
-    return '<div class="fnote">Прототип: темы и сообщения пока хранятся только на этом устройстве.</div><input class="in" id="fq" placeholder="Поиск по темам" value="'+esc(fQ)+'"><div id="fList"></div>';
+  function edInit(s){
+    var ed=$('fEd');ed.innerHTML=s.mode==='edit'?cleanDom(s.html||''):'';
+    try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
+    edRange=null;
+    if(s.mode!=='new')setTimeout(function(){ed.focus()},380);
   }
   function fBarSync(){
     var s=fStack[fStack.length-1],bar=$('fBar');
-    if(s.v!=='thread'){bar.style.display='none';return}
-    var lock=fTh(s.id).locked&&!fStaff();
-    bar.style.display='block';$('fCompose').style.display=lock?'none':'flex';$('fLocked').style.display=lock?'flex':'none';
+    $('fTb').style.display=s.v==='compose'?'block':'none';
+    if(s.v!=='thread'||!s.loaded){bar.style.display='none';return}
+    var lock=s.locked&&!(fMe.admin||fMe.mod);
+    bar.style.display='block';$('fReply').style.display=lock?'none':'block';$('fLocked').style.display=lock?'flex':'none';
   }
-  function fClearBar(){fEdit=null;fQuote=null;$('fRb').hidden=true}
   function fRender(dir){
-    var s=fStack[fStack.length-1],title='Форум',act='';
-    if(s.v==='node'){title=fNode(s.id).title;act=F_PLUS}
+    var s=fStack[fStack.length-1],tok=++fTok,b=$('fBody'),title='Форум',act='',pill=false;
+    if(s.v==='node')act=F_PLUS;
     else if(s.v==='thread')title='Тема';
-    else if(s.v==='new')title='Новая тема';
-    $('fTitle').textContent=title;$('fAct').innerHTML=act;$('fAct').style.visibility=act?'visible':'hidden';
-    var b=$('fBody');b.innerHTML=fView(s);
+    else if(s.v==='compose'){title=s.mode==='new'?'Новая тема':(s.mode==='reply'?'Ответ':'Редактирование');act='Отправить';pill=true}
+    $('fTitle').textContent=title;
+    var fa=$('fAct');fa.innerHTML=act;fa.classList.toggle('pill',pill);fa.style.visibility=(act&&(s.v!=='node'||s.node))?'visible':'hidden';
     if(dir){b.classList.remove('fin-r','fin-l');void b.offsetWidth;b.classList.add(dir>0?'fin-r':'fin-l');b.scrollTop=0}
-    if(s.v==='home')fHomeList();
     fBarSync();
+    if(s.v==='compose'){b.innerHTML=fComposeHTML(s);edInit(s);return}
+    b.innerHTML='<div class="fempty">Загрузка…</div>';
+    var req=s.v==='home'?fApi({action:'home'}):(s.v==='node'?fApi({action:'threads',node_id:s.id,offset:s.off||0}):fApi({action:'thread',id:s.id,offset:s.off||0,last:s.last?1:0,view:s.view?1:0}));
+    req.then(function(j){
+      if(tok!==fTok)return;
+      if(!j.ok){b.innerHTML=fErr(j.error||'Не получилось загрузить');return}
+      fMe=j.me||fMe;
+      if(s.v==='home'){
+        fHome=j.items;$('frCnt').textContent=j.total+' тем';fQ='';fSearch=null;
+        b.innerHTML='<input class="in" id="fq" placeholder="Поиск по темам"><div id="fList"></div>';fHomeList();
+      }else if(s.v==='node'){
+        s.node=j.node;s.off=j.offset;
+        $('fAct').style.visibility='visible';
+        b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'
+          +(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>')+fPager(j.total,j.offset,j.page);
+      }else{
+        var t=j.thread;s.off=j.offset;s.view=0;s.last=0;s.loaded=true;s.locked=t.locked;s.pinned=t.pinned;s.node=t.node;
+        fPosts={};j.items.forEach(function(p){fPosts[p.id]=p});
+        fBarSync();
+        var staff=fMe.admin||fMe.mod;
+        b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:t.node.title,go:'node:'+t.node.id},{t:'Тема'}])
+          +'<h2 class="fth">'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</h2><div class="fmeta">Просмотров: '+t.views+' · Ответов: '+t.replies+'</div>'
+          +(staff?'<div class="fchips"><button data-a="pin">'+(t.pinned?'Открепить':'Закрепить')+'</button><button data-a="lock">'+(t.locked?'Открыть тему':'Закрыть тему')+'</button><button data-a="delt" style="color:var(--red)">Удалить тему</button></div>':'')
+          +j.items.map(fPostHTML).join('')+fPager(j.total,j.offset,j.page);
+      }
+    }).catch(function(){if(tok===fTok)b.innerHTML=fErr('Нет связи')});
   }
-  function fGo(v,id){
-    if(v==='thread'){var t=fTh(id);if(t){t.views++;fSave()}}
-    fClearBar();fStack.push({v:v,id:id});fRender(1);
+  function fGo(v,id,extra){
+    var f={v:v,id:id};for(var k in extra)f[k]=extra[k];
+    fStack.push(f);fRender(1);
+  }
+  function fHasDraft(){
+    var s=fStack[fStack.length-1];if(s.v!=='compose'||s.sent)return false;
+    var ed=$('fEd'),t=$('fnT');
+    return !!((ed&&plainOf(ed.innerHTML))||(t&&t.value.trim()));
   }
   function fBackNav(){
-    if(fStack.length>1){fClearBar();fStack.pop();fRender(-1)}else closeForum();
+    if(fStack.length>1){
+      var go=function(){fStack.pop();fRender(-1)};
+      if(fHasDraft())ask('Отменить ввод? Текст не сохранится.',go);else go();
+    }else closeForum();
   }
-  function openForum(){
-    FD=FD||fLoad();fStack=[{v:'home'}];fClearBar();fRender(0);
-    $('fr').classList.add('on');frOpen=true;
-    if(tg&&tg.BackButton)tg.BackButton.show();
-  }
+  function openForum(){fStack=[{v:'home'}];fRender(0);$('fr').classList.add('on');frOpen=true;if(tg&&tg.BackButton)tg.BackButton.show()}
   function closeForum(){
     var a=document.activeElement;if(a&&a.blur)a.blur();
-    $('fr').classList.remove('on');frOpen=false;
-    if(tg&&tg.BackButton)tg.BackButton.hide();
-    $('frCnt').textContent=FD.threads.length+' тем';
+    $('fr').classList.remove('on');frOpen=false;if(tg&&tg.BackButton)tg.BackButton.hide();
   }
-  FD=fLoad();$('frCnt').textContent=FD.threads.length+' тем';
   $('frOpen').addEventListener('click',openForum);
   $('fBack').addEventListener('click',fBackNav);
-  $('fAct').addEventListener('click',function(){var s=fStack[fStack.length-1];if(s.v==='node')fGo('new',s.id)});
   if(tg&&tg.BackButton)tg.BackButton.onClick(function(){if(frOpen&&!shOpen)fBackNav()});
-  $('fBody').addEventListener('input',function(e){if(e.target.id==='fq'){fQ=e.target.value;fHomeList()}});
-  $('fIn').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'});
-  $('fRx').addEventListener('click',function(){if(fEdit)$('fIn').value='';fClearBar()});
-  function fBarSet(label,text){$('fRn').textContent=label;$('fRt').textContent=text;$('fRb').hidden=false;$('fIn').focus()}
-  function fSendPost(){
-    var s=fStack[fStack.length-1];if(s.v!=='thread')return;
-    var t=fTh(s.id),i=$('fIn'),x=i.value.trim();if(!x)return;
-    if(fEdit){var p=fPost(fEdit);if(p){p.text=x;p.edited=1}}
-    else FD.posts.push({id:'p'+(++FD.n),thread:t.id,uid:'me',text:x,created:new Date().toISOString(),quote:fQuote,likes:[]});
-    var was=!!fEdit;
-    fSave();fClearBar();i.value='';i.style.height='';fRender(0);
-    if(!was){var b=$('fBody');b.scrollTop=b.scrollHeight}
+
+  /* --- редактор --- */
+  function edEl(){return $('fEd')}
+  function edFocus(){
+    var ed=edEl();if(!ed)return;ed.focus();
+    if(edRange){var sel=getSelection();sel.removeAllRanges();sel.addRange(edRange)}
   }
-  $('fSend').addEventListener('click',fSendPost);
+  function ex(cmd,val){edFocus();try{document.execCommand(cmd,false,val==null?null:val)}catch(e){}tbState()}
+  function tbState(){
+    [].forEach.call(document.querySelectorAll('#tbRow button[data-q]'),function(b){
+      var on=false;try{on=document.queryCommandState(b.dataset.q)}catch(e){}
+      b.classList.toggle('on',!!on);
+    });
+  }
+  document.addEventListener('selectionchange',function(){
+    var ed=edEl();if(!ed)return;var sel=getSelection();
+    if(sel.rangeCount&&ed.contains(sel.anchorNode)){edRange=sel.getRangeAt(0).cloneRange();tbState()}
+  });
+  $('fTb').addEventListener('mousedown',function(e){e.preventDefault()});
+  $('tbCol').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-col]');if(!b)return;
+    ex('foreColor',b.dataset.col);$('tbCol').classList.remove('on');
+  });
+  $('tbRow').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-c]');if(!b||!edEl())return;
+    var c=b.dataset.c;
+    if(c==='h2'||c==='h3'||c==='p'){
+      var cur='';try{cur=(document.queryCommandValue('formatBlock')||'').toLowerCase()}catch(e2){}
+      ex('formatBlock',(c!=='p'&&cur===c)?'p':c);
+    }
+    else if(c==='quote'){
+      var q='';try{q=(document.queryCommandValue('formatBlock')||'').toLowerCase()}catch(e3){}
+      ex('formatBlock',q==='blockquote'?'p':'blockquote');
+    }
+    else if(c==='color')$('tbCol').classList.toggle('on');
+    else if(c==='link'){$('lkUrl').value='https://';$('lk').classList.add('on')}
+    else if(c==='image')$('fFile').click();
+    else if(c==='clear'){ex('removeFormat');ex('formatBlock','p')}
+    else ex(c);
+  });
+  $('lkX').addEventListener('click',function(){$('lk').classList.remove('on')});
+  $('lkOk').addEventListener('click',function(){
+    var u=$('lkUrl').value.trim();
+    if(!/^(https?:\/\/|tg:\/\/|mailto:)/i.test(u)||u.length<8){toast('Нужна ссылка вида https://…');return}
+    $('lk').classList.remove('on');edFocus();
+    var sel=getSelection();
+    if(sel.isCollapsed)document.execCommand('insertHTML',false,'<a href="'+esc(u)+'">'+esc(u)+'</a>&nbsp;');
+    else document.execCommand('createLink',false,u);
+  });
+  $('fFile').addEventListener('change',function(){
+    var f=this.files[0];this.value='';if(!f)return;
+    toast('Загружаю фото…');
+    shrinkImg(f).then(function(b){
+      if(b.size>5*1048576)throw new Error('Фото больше 5 МБ');
+      return fApi({action:'upload_url',name:b.name||f.name}).then(function(j){
+        if(!j.signedUrl)throw new Error(j.error||'не получилось загрузить');
+        var fd=new FormData();fd.append('cacheControl','3600');fd.append('',b);
+        return fetch(j.signedUrl,{method:'PUT',body:fd}).then(function(r){
+          if(!r.ok)throw new Error('фото не загрузилось ('+r.status+')');return j.path;
+        });
+      });
+    }).then(function(path){
+      edFocus();
+      document.execCommand('insertHTML',false,'<div style="text-align:center"><img src="'+IMGP+path+'" alt=""></div><p><br></p>');
+      toast('Фото добавлено');
+    }).catch(fail);
+  });
+
+  /* --- отправка --- */
+  function fSubmit(){
+    var s=fStack[fStack.length-1],ed=edEl();if(!ed||s.v!=='compose')return;
+    var html=cleanDom(ed.innerHTML),btn=$('fAct');
+    if(!plainOf(html)){toast('Напиши текст сообщения');return}
+    var req;
+    if(s.mode==='new'){
+      var title=$('fnT').value.trim();
+      if(title.length<3){toast('Заголовок слишком короткий');return}
+      req=fApi({action:'new_thread',node_id:s.node,title:title,prefix:$('fnPre').value,body:html});
+    }else if(s.mode==='reply')req=fApi({action:'reply',thread_id:s.thread,quote_id:s.quote?s.quote.id:0,body:html});
+    else req=fApi({action:'edit_post',id:s.post,body:html});
+    btn.disabled=true;
+    req.then(function(j){
+      if(!j.ok)throw new Error(j.error||'ошибка');
+      s.sent=1;fStack.pop();
+      if(s.mode==='new'){fGo('thread',j.id,{view:0});toast('Тема создана')}
+      else{var t=fStack[fStack.length-1];t.last=(s.mode==='reply');fRender(-1);toast(s.mode==='reply'?'Ответ отправлен':'Сохранено')}
+    }).catch(fail).then(function(){btn.disabled=false});
+  }
+  $('fAct').addEventListener('click',function(){
+    var s=fStack[fStack.length-1];
+    if(s.v==='compose')fSubmit();
+    else if(s.v==='node'&&s.node){
+      if(s.node.staff_only&&!(fMe.admin||fMe.mod)){toast('В этом разделе темы создаёт только администрация');return}
+      fGo('compose',null,{mode:'new',node:s.id});
+    }
+  });
+  $('fReply').addEventListener('click',function(){var s=fStack[fStack.length-1];fGo('compose',null,{mode:'reply',thread:s.id,quote:null})});
+
+  /* --- клики по форуму --- */
+  var fqT=null;
+  $('fBody').addEventListener('input',function(e){
+    if(e.target.id!=='fq')return;
+    fQ=e.target.value;clearTimeout(fqT);
+    if(fQ.trim().length<2){fSearch=null;fHomeList();return}
+    fSearch=null;fHomeList();
+    fqT=setTimeout(function(){
+      var q=fQ;fApi({action:'search',q:q}).then(function(j){if(q!==fQ)return;fSearch=j.items||[];fHomeList()}).catch(function(){});
+    },350);
+  });
   $('fBody').addEventListener('click',function(e){
+    var s=fStack[fStack.length-1];
+    if(e.target.closest('[data-retry]')){fRender(0);return}
+    var pg=e.target.closest('[data-pg]');
+    if(pg&&!pg.disabled){s.off=Math.max(0,+pg.dataset.pg);fRender(0);$('fBody').scrollTop=0;return}
     var g=e.target.closest('[data-go]');
     if(g){
       var d=g.dataset.go;
-      if(d==='home'){fClearBar();fStack=[{v:'home'}];fRender(-1)}
-      else{var k=d.split(':');fGo(k[0],k[1])}
-      return;
-    }
-    if(e.target.id==='fnGo'){
-      var s0=fStack[fStack.length-1],title=$('fnT').value.trim(),text=$('fnX').value.trim();
-      if(title.length<3){toast('Заголовок слишком короткий');return}
-      if(!text){toast('Напиши текст сообщения');return}
-      var id='t'+(++FD.n),now=new Date().toISOString();
-      FD.threads.push({id:id,node:s0.id,title:title,uid:'me',pinned:false,locked:false,views:0,created:now,prefix:$('fnPre').value});
-      FD.posts.push({id:'p'+(++FD.n),thread:id,uid:'me',text:text,created:now,quote:null,likes:[]});
-      fSave();fStack.pop();fGo('thread',id);toast('Тема создана');
+      if(d==='home'){fStack=[{v:'home'}];fRender(-1)}
+      else{var k=d.split(':');fGo(k[0],+k[1],k[0]==='thread'?{view:1}:{})}
       return;
     }
     var a=e.target.closest('[data-a]');if(!a)return;
-    var s=fStack[fStack.length-1],t=fTh(s.id),kv=a.dataset.a.split(':'),act=kv[0],p=kv[1]?fPost(kv[1]):null;
+    var kv=a.dataset.a.split(':'),act=kv[0],p=kv[1]?fPosts[kv[1]]:null,staff=fMe.admin||fMe.mod;
     if(act==='like'&&p){
-      if(p.uid==='me'){toast('Нельзя оценивать свои сообщения');return}
-      var ix=p.likes.indexOf('me');if(ix>=0)p.likes.splice(ix,1);else p.likes.push('me');
-      fSave();fRender(0);return;
+      fApi({action:'like',post_id:p.id}).then(function(j){
+        if(!j.ok){toast(j.error||'ошибка');return}
+        p.liked=j.liked;p.likes=j.count;a.classList.toggle('on',j.liked);a.querySelector('span').textContent=j.count||'Нравится';
+      }).catch(fail);return;
     }
-    if(act==='quote'&&p){if(t.locked&&!fStaff()){toast('Тема закрыта');return}fEdit=null;fQuote=p.id;fBarSet('Цитата: '+fUser(p.uid).name,p.text);return}
-    if(act==='edit'&&p){fQuote=null;fEdit=p.id;$('fIn').value=p.text;fBarSet('Редактирование',p.text);return}
+    if(act==='quote'&&p){
+      if(s.locked&&!staff){toast('Тема закрыта');return}
+      fGo('compose',null,{mode:'reply',thread:s.id,quote:{id:p.id,name:p.author.name,text:plainOf(cleanDom(p.body)).slice(0,140)}});return;
+    }
+    if(act==='edit'&&p){fGo('compose',null,{mode:'edit',post:p.id,html:p.body});return}
     if(act==='delp'&&p){
       ask('Удалить сообщение?',function(){
-        var first=fPosts(t.id)[0].id===p.id;
-        if(first){FD.threads=FD.threads.filter(function(x){return x.id!==t.id});FD.posts=FD.posts.filter(function(x){return x.thread!==t.id});fSave();fStack.pop();fRender(-1);toast('Тема удалена')}
-        else{FD.posts=FD.posts.filter(function(x){return x.id!==p.id});fSave();fRender(0)}
+        fApi({action:'del_post',id:p.id}).then(function(j){
+          if(!j.ok){toast(j.error||'ошибка');return}
+          if(j.thread_deleted){fStack.pop();fRender(-1);toast('Тема удалена')}else fRender(0);
+        }).catch(fail);
       });return;
     }
-    if(act==='pin'){t.pinned=!t.pinned;fSave();fRender(0);return}
-    if(act==='lock'){t.locked=!t.locked;fSave();fRender(0);return}
+    if(act==='pin'||act==='lock'){
+      var patch={action:'mod_thread',id:s.id};
+      if(act==='pin')patch.pinned=!s.pinned;else patch.locked=!s.locked;
+      fApi(patch).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}fRender(0)}).catch(fail);return;
+    }
     if(act==='delt'){
       ask('Удалить тему целиком?',function(){
-        FD.threads=FD.threads.filter(function(x){return x.id!==t.id});FD.posts=FD.posts.filter(function(x){return x.thread!==t.id});
-        fSave();fStack.pop();fRender(-1);toast('Тема удалена');
+        fApi({action:'del_thread',id:s.id}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}fStack.pop();fRender(-1);toast('Тема удалена')}).catch(fail);
       });
     }
   });
