@@ -384,6 +384,55 @@ body.adm .wrap{padding-bottom:110px}
 .cols{display:flex;gap:10px;flex-wrap:wrap;padding:12px;background:var(--card);border-radius:16px}
 .cs{width:32px;height:32px;border-radius:50%;border:3px solid transparent;padding:0}
 .cs.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg) inset}
+
+/* ===== бейджи: градиент + анимация по роли ===== */
+.adm-b{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));padding:3px 10px 3px 6px;border-radius:99px;overflow:hidden;vertical-align:middle;box-shadow:0 2px 10px color-mix(in srgb,var(--b) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.adm-b em{font-style:normal;position:relative;z-index:1}
+.adm-b svg{width:14px;height:14px;flex:none;position:relative;z-index:1}
+.adm-b::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+/* админ: щит переворачивается */
+.k-admin svg{animation:flip 3.6s ease-in-out infinite}
+@keyframes flip{0%,55%{transform:perspective(40px) rotateY(0)}100%{transform:perspective(40px) rotateY(360deg)}}
+/* владелец: корона покачивается и светится */
+.k-owner svg{animation:rock 2.4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes rock{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+.k-owner{box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:glow 2.4s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(245,165,36,.55)}70%,100%{box-shadow:0 0 0 7px rgba(245,165,36,0)}}
+/* модер: щит пульсирует */
+.k-mod svg{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* разработчик: скобки мигают */
+.k-dev svg{animation:blink 1.4s steps(2,start) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:.25}}
+/* поддержка: чат покачивается */
+.k-support svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+/* проверенный: галочка «выпрыгивает» */
+.k-verified svg{animation:pop 2.6s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes pop{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+/* VIP: звезда вращается */
+.k-vip svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* свой текст: только блик */
+@media (prefers-reduced-motion:reduce){.adm-b,.adm-b::after,.adm-b svg{animation:none!important}}
+
+/* ===== карточки в стиле iOS ===== */
+.fp{background:var(--card);border-radius:22px;margin-bottom:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 22px rgba(0,0,0,.18);overflow:hidden;border:.5px solid color-mix(in srgb,var(--sep) 60%,transparent)}
+.fph{padding:14px 16px 6px}
+.fpt{padding:6px 16px 12px;font-size:16px;line-height:1.5}
+.fpf{padding:8px 10px 10px;border-top:.5px solid var(--sep);gap:4px}
+.fpf button{border-radius:12px;padding:7px 10px;transition:background .2s}
+.fpf button:active{background:var(--seg)}
+.fpf button.on{color:var(--blue)}
+.group{border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.16);border:.5px solid color-mix(in srgb,var(--sep) 60%,transparent)}
+.fthr,.fnode{transition:background .2s}
+.fnode .fi{box-shadow:0 4px 12px color-mix(in srgb,var(--c,#0a84ff) 35%,transparent)}
+.fcat{letter-spacing:.9px}
+.fi{border-radius:13px}
+.pfx{border-radius:8px;padding:2px 8px;font-size:11px;letter-spacing:.3px}
+.fnodeh{padding:16px 18px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--nc,#0a84ff) 28%,var(--card)),var(--card));margin-bottom:14px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.fnodeh b{font-size:26px}
 </style>
 </head>
 <body>
@@ -417,7 +466,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ce09f99</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build d10efc9</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -925,13 +974,13 @@ body.adm .wrap{padding-bottom:110px}
   var CC={blue:['#2f8bff','#7a5cff'],cyan:['#4cc9ff','#4361ee'],green:['#30d158','#0fa968'],orange:['#ffb020','#ff6a00'],red:['#ff4d6d','#c1121f'],pink:['#ff8fab','#ff5d8f'],purple:['#b44bff','#ff4dc4'],gray:['#3a3a3c','#8e8e93']};
   var CCN={blue:'Синий',cyan:'Голубой',green:'Зелёный',orange:'Оранжевый',red:'Красный',pink:'Розовый',purple:'Фиолетовый',gray:'Серый'};
   function bdgData(k,t,col){
-    if(k==='custom'){var cc=CC[col]||CC.blue;return{l:t||'БЕЙДЖ',a:cc[0],b:cc[1],i:'star'}}
+    if(k==='custom'){var cc=CC[col]||CC.blue;return{k:'custom',l:t||'БЕЙДЖ',a:cc[0],b:cc[1],i:'star'}}
     for(var i=0;i<BADGES.length;i++)if(BADGES[i].k===k)return BADGES[i];
     return BADGES[0];
   }
   function bdgHTML(d){
     var ic=(ICONS[d.i]||ICONS.shield).replace(/\$C/g,d.b);
-    return '<span class="adm-b" style="--a:'+d.a+';--b:'+d.b+'"><svg viewBox="0 0 24 24">'+ic+'</svg>'+esc(d.l)+'</span>';
+    return '<span class="adm-b k-'+(d.k||'x')+'" style="--a:'+d.a+';--b:'+d.b+'"><svg viewBox="0 0 24 24">'+ic+'</svg><em>'+esc(d.l)+'</em></span>';
   }
   function bdgFor(c){
     if(c.is_admin)return bdgHTML(bdgData(c.badge_key||'admin',c.badge_text,c.badge_color));
