@@ -376,6 +376,14 @@ body.adm .wrap{padding-bottom:110px}
 .fpg button{border:0;background:var(--seg);color:var(--blue);width:38px;height:38px;border-radius:50%;font-size:18px;padding:0}
 .fpg button:disabled{opacity:.3}
 #lk .in{width:100%;margin:10px 0 0}
+.fcatb{margin-left:auto;border:0;background:none;color:var(--blue);font:inherit;font-size:13px;text-transform:none;letter-spacing:0;font-weight:600;padding:2px 4px}
+.icg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:12px;background:var(--card);border-radius:16px}
+.ic{height:42px;border:0;border-radius:12px;background:var(--seg);color:var(--text);display:grid;place-items:center;padding:0}
+.ic.on{background:var(--blue);color:#fff}
+.ic svg{width:22px;height:22px}
+.cols{display:flex;gap:10px;flex-wrap:wrap;padding:12px;background:var(--card);border-radius:16px}
+.cs{width:32px;height:32px;border-radius:50%;border:3px solid transparent;padding:0}
+.cs.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg) inset}
 </style>
 </head>
 <body>
@@ -409,7 +417,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build b8f9233</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ce09f99</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1121,7 +1129,7 @@ body.adm .wrap{padding-bottom:110px}
   /* ===== ФОРУМ: база Supabase, функция forum, редактор с форматированием ===== */
   var frOpen=false,fStack=[],fTok=0,fMe={},fPosts={},fHome=[],fQ='',fSearch=null,fQT=null,edRange=null;
   var IMGP=CFG.url+'/storage/v1/object/public/forum/';
-  var FIC={megaphone:'<path d="M3 11v2l11 5V6z"/><path d="M14 9a4 4 0 010 6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',life:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',coffee:'<path d="M5 9h11v5a5 5 0 01-5 5H10a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2"/>'};
+  var FIC={megaphone:'<path d="M3 11v2l11 5V6z"/><path d="M14 9a4 4 0 010 6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',life:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',coffee:'<path d="M5 9h11v5a5 5 0 01-5 5H10a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.3 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',flame:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3-.5-3 0-6 1-9z"/>',gift:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-3-5-3-5-1s5 1 5 1zm0 0c2-3 5-3 5-1s-5 1-5 1z"/>',music:'<path d="M9 18V6l11-2v12M9 18a2.5 2.5 0 11-2.5-2.5M20 16a2.5 2.5 0 11-2.5-2.5"/>',game:'<path d="M6 9h12a4 4 0 014 4 3 3 0 01-5 2l-1-1H8l-1 1a3 3 0 01-5-2 4 4 0 014-4zM8 12v2M7 13h2M16 12.5h.01M18 13.5h.01"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 11a3 3 0 100 6 3 3 0 000-6z"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 8h6"/>',code:'<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>',phone:'<path d="M7 3h10v18H7zM11 18h2"/>',globe:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',lock:'<path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/>',key:'<path d="M8 14a4 4 0 118-2 4 4 0 01-8 2zM11 13l9 9M17 17l2-2M15 19l2-2"/>',tool:'<path d="M14 6a4 4 0 00-5 5l-6 6 2 2 6-6a4 4 0 005-5l-2 2-2-2z"/>',gear:'<path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',mail:'<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>',cart:'<path d="M3 4h2l2 11h11l2-8H7M9 19a1 1 0 100 2 1 1 0 000-2zM17 19a1 1 0 100 2 1 1 0 000-2z"/>',car:'<path d="M4 14l2-5h12l2 5v4H4zM6 18v2M18 18v2M4 14h16"/>',home:'<path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M10 13v3h4v-3M8 20h8"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',rocket:'<path d="M12 3c3 2 4 5 4 9l-2 3H10l-2-3c0-4 1-7 4-9zM10 15l-2 4 3-1M14 15l2 4-3-1M12 9h.01"/>',leaf:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l7-7"/>',sun:'<path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',cloud:'<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.3A4 4 0 0117 18z"/>',pin:'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7"/>',tag:'<path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.6 1 1.3 1 2.5h6c0-1.2.3-1.9 1-2.5A6 6 0 0012 3z"/>',paint:'<path d="M12 3a9 9 0 00-.5 18c1.5 0 1.5-1.5 1-2.5s0-2.5 2-2.5h2a4 4 0 004-4 8.5 8.5 0 00-8.5-9zM7.5 11h.01M9.5 7h.01M14.5 7h.01"/>',film:'<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',mic:'<path d="M9 4a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/>'};
   var PFX={'Важно':'#ff453a','Вопрос':'#0a84ff','Идея':'#bf5af2','Ошибка':'#ff9f0a','Обсуждение':'#8e8e93'};
   var SVG0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
   var F_PIN=SVG0.replace('<svg','<svg class="fic"')+'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';
@@ -1204,7 +1212,7 @@ body.adm .wrap{padding-bottom:110px}
       return;
     }
     var cats=[];fHome.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
-    L.innerHTML=cats.map(function(c){return '<div class="fcat">'+esc(c)+'</div><div class="group">'+fHome.filter(function(n){return n.cat===c}).map(fNodeRow).join('')+'</div>'}).join('');
+    L.innerHTML=cats.map(function(c){return '<div class="fcat">'+esc(c)+(fMe.admin?'<button class="fcatb" data-catedit="'+esc(c)+'">Изменить</button>':'')+'</div><div class="group">'+fHome.filter(function(n){return n.cat===c}).map(fNodeRow).join('')+'</div>'}).join('');
   }
   function fErr(msg){return '<div class="fempty">'+esc(msg)+'<br><br><button class="mini" data-retry="1">Повторить</button></div>'}
   function fComposeHTML(s){
@@ -1231,6 +1239,7 @@ body.adm .wrap{padding-bottom:110px}
   }
   function fRender(dir){
     var s=fStack[fStack.length-1],tok=++fTok,b=$('fBody'),title='Форум',act='',pill=false;
+    if(s.v==='nform'){title=s.mode==='cat'?'Категория':(s.mode==='new'?'Новый раздел':'Раздел');act='Сохранить';pill=true}
     if(s.v==='node')act=F_PLUS;
     else if(s.v==='thread')title='Тема';
     else if(s.v==='compose'){title=s.mode==='new'?'Новая тема':(s.mode==='reply'?'Ответ':'Редактирование');act='Отправить';pill=true}
@@ -1239,6 +1248,7 @@ body.adm .wrap{padding-bottom:110px}
     if(dir){b.classList.remove('fin-r','fin-l');void b.offsetWidth;b.classList.add(dir>0?'fin-r':'fin-l');b.scrollTop=0}
     fBarSync();
     if(s.v==='compose'){b.innerHTML=fComposeHTML(s);edInit(s);return}
+    if(s.v==='nform'){b.innerHTML=nodeFormHTML(s);return}
     b.innerHTML='<div class="fempty">Загрузка…</div>';
     var req=s.v==='home'?fApi({action:'home'}):(s.v==='node'?fApi({action:'threads',node_id:s.id,offset:s.off||0}):fApi({action:'thread',id:s.id,offset:s.off||0,last:s.last?1:0,view:s.view?1:0}));
     req.then(function(j){
@@ -1247,11 +1257,11 @@ body.adm .wrap{padding-bottom:110px}
       fMe=j.me||fMe;
       if(s.v==='home'){
         fHome=j.items;$('frCnt').textContent=j.total+' тем';fQ='';fSearch=null;
-        b.innerHTML='<input class="in" id="fq" placeholder="Поиск по темам"><div id="fList"></div>';fHomeList();
+        b.innerHTML='<input class="in" id="fq" placeholder="Поиск по темам">'+(fMe.admin?'<button class="btn sec" id="fNewNode" style="margin:12px 0 0">＋ Новый раздел или категория</button>':'')+'<div id="fList"></div>';fHomeList();
       }else if(s.v==='node'){
         s.node=j.node;s.off=j.offset;
         $('fAct').style.visibility='visible';
-        b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'
+        b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'+(fMe.admin?'<div class="fchips"><button data-nedit="1">Изменить раздел</button></div>':'')
           +(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>')+fPager(j.total,j.offset,j.page);
       }else{
         var t=j.thread;s.off=j.offset;s.view=0;s.last=0;s.loaded=true;s.locked=t.locked;s.pinned=t.pinned;s.node=t.node;
@@ -1379,6 +1389,7 @@ body.adm .wrap{padding-bottom:110px}
   $('fAct').addEventListener('click',function(){
     var s=fStack[fStack.length-1];
     if(s.v==='compose')fSubmit();
+    else if(s.v==='nform')nodeSave();
     else if(s.v==='node'&&s.node){
       if(s.node.staff_only&&!(fMe.admin||fMe.mod)){toast('В этом разделе темы создаёт только администрация');return}
       fGo('compose',null,{mode:'new',node:s.id});
@@ -1386,6 +1397,77 @@ body.adm .wrap{padding-bottom:110px}
   });
   $('fReply').addEventListener('click',function(){var s=fStack[fStack.length-1];fGo('compose',null,{mode:'reply',thread:s.id,quote:null})});
 
+  /* --- разделы и категории (админ) --- */
+  var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
+  function nodeFormHTML(s){
+    var n=s.node||{},cats=[];fHome.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
+    if(s.mode==='cat'){
+      return '<div class="lab">Название категории</div><div class="card"><input class="in" id="ncName" maxlength="40" value="'+esc(s.cat)+'"></div>'
+        +'<button class="btn" id="ncDel" style="background:var(--seg);color:var(--red);box-shadow:none;margin-top:16px">Удалить категорию со всеми разделами</button>';
+    }
+    var col=n.color||'#0a84ff',ico=n.icon||'chat',cur=n.cat||(cats[0]||'');
+    var opts=cats.map(function(c){return '<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'<option value="__new__">＋ Новая категория</option>';
+    var h='<div class="lab">Категория</div><div class="card"><select class="sel" id="nfCat">'+opts+'</select><input class="in" id="nfCatNew" maxlength="40" placeholder="Название новой категории" style="display:none"></div>';
+    h+='<div class="lab">Раздел</div><div class="card"><input class="in" id="nfTitle" maxlength="60" placeholder="Название раздела" value="'+esc(n.title||'')+'"><input class="in" id="nfDescr" maxlength="140" placeholder="Описание" value="'+esc(n.descr||'')+'"><label class="sw"><span>Темы создаёт только администрация</span><input type="checkbox" id="nfStaff"'+(n.staff_only?' checked':'')+'><i></i></label></div>';
+    h+='<div class="lab">Цвет</div><div class="cols">'+COLS.map(function(c){return '<button type="button" class="cs'+(c===col?' on':'')+'" data-cv="'+c+'" style="background:'+c+'"></button>'}).join('')+'</div>';
+    h+='<div class="lab">Иконка</div><div class="icg">'+Object.keys(FIC).map(function(k){return '<button type="button" class="ic'+(k===ico?' on':'')+'" data-ic="'+k+'" title="'+k+'">'+SVG0+FIC[k]+'</svg></button>'}).join('')+'</div>';
+    h+='<input type="hidden" id="nfColor" value="'+col+'"><input type="hidden" id="nfIcon" value="'+ico+'">';
+    if(s.mode==='edit')h+='<button class="btn" id="ndDel" style="background:var(--seg);color:var(--red);box-shadow:none;margin-top:16px">Удалить раздел</button>';
+    return h;
+  }
+  function nodeSave(){
+    var s=fStack[fStack.length-1],btn=$('fAct'),body;
+    if(s.mode==='cat'){
+      var to=($('ncName').value||'').trim();
+      if(to.length<2){toast('Название категории слишком короткое');return}
+      if(to===s.cat){fStack.pop();fRender(-1);return}
+      body={action:'cat_rename',from:s.cat,to:to};
+    }else{
+      var sel=$('nfCat').value,cat=(sel==='__new__'?$('nfCatNew').value:sel).trim(),title=$('nfTitle').value.trim();
+      if(cat.length<2){toast('Укажи категорию');return}
+      if(title.length<2){toast('Название раздела слишком короткое');return}
+      body={action:'node_save',id:s.mode==='edit'?s.node.id:0,cat:cat,title:title,descr:$('nfDescr').value.trim(),color:$('nfColor').value,icon:$('nfIcon').value,staff_only:$('nfStaff').checked};
+    }
+    btn.disabled=true;
+    fApi(body).then(function(j){
+      if(!j.ok)throw new Error(j.error||'ошибка');
+      fHome=[];fStack=[{v:'home'}];fRender(-1);toast('Сохранено');
+    }).catch(fail).then(function(){btn.disabled=false});
+  }
+  function nodeDel(s){
+    ask('Удалить раздел вместе со всеми темами?',function(){
+      fApi({action:'node_del',id:s.node.id}).then(function(j){
+        if(!j.ok){toast(j.error||'ошибка');return}
+        fHome=[];fStack=[{v:'home'}];fRender(-1);toast('Раздел удалён');
+      }).catch(fail);
+    });
+  }
+  function catDel(s){
+    ask('Удалить категорию со всеми разделами и темами?',function(){
+      fApi({action:'cat_del',cat:s.cat}).then(function(j){
+        if(!j.ok){toast(j.error||'ошибка');return}
+        fHome=[];fStack=[{v:'home'}];fRender(-1);toast('Категория удалена');
+      }).catch(fail);
+    });
+  }
+  $('fBody').addEventListener('change',function(e){
+    if(e.target.id==='nfCat')$('nfCatNew').style.display=e.target.value==='__new__'?'block':'none';
+  });
+  $('fBody').addEventListener('click',function(e){
+    var t=e.target,s=fStack[fStack.length-1];
+    if(t.closest('#fNewNode')){fGo('nform',null,{mode:'new'});return}
+    var ce=t.closest('[data-catedit]');if(ce){fGo('nform',null,{mode:'cat',cat:ce.dataset.catedit});return}
+    if(t.closest('[data-nedit]')){
+      var nd=fHome.filter(function(x){return x.id===s.id})[0];
+      fGo('nform',null,{mode:'edit',node:nd||{id:s.id,title:'',descr:'',cat:'',color:'#0a84ff',icon:'chat',staff_only:false}});return;
+    }
+    if(s.v==='nform'){
+      var cv=t.closest('[data-cv]');if(cv){$('nfColor').value=cv.dataset.cv;[].forEach.call(document.querySelectorAll('.cs'),function(x){x.classList.toggle('on',x===cv)});return}
+      var ic=t.closest('[data-ic]');if(ic){$('nfIcon').value=ic.dataset.ic;[].forEach.call(document.querySelectorAll('.ic'),function(x){x.classList.toggle('on',x===ic)});return}
+      if(t.closest('#ndDel')){nodeDel(s);return}
+      if(t.closest('#ncDel')){catDel(s);return}
+    }
+  });
   /* --- клики по форуму --- */
   var fqT=null;
   $('fBody').addEventListener('input',function(e){
