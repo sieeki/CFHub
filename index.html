@@ -433,6 +433,12 @@ body.adm .wrap{padding-bottom:110px}
 .pfx{border-radius:8px;padding:2px 8px;font-size:11px;letter-spacing:.3px}
 .fnodeh{padding:16px 18px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--nc,#0a84ff) 28%,var(--card)),var(--card));margin-bottom:14px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
 .fnodeh b{font-size:26px}
+
+#pplB .card{margin-top:0}
+#botList .row{cursor:pointer}
+#botList .nm small{color:var(--sub);font-weight:400;font-size:12px;margin-left:6px}
+.k-bot svg{animation:pulse 2s ease-in-out infinite}
+#btScope{margin-top:10px}
 </style>
 </head>
 <body>
@@ -466,7 +472,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build d10efc9</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 33fa567</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -510,12 +516,32 @@ body.adm .wrap{padding-bottom:110px}
         <button class="btn" id="addBtn" style="margin-top:14px">Добавить</button>
       </div>
       <div id="admin3">
+        <div class="seg" id="ppl" style="margin:0 0 12px"><button data-p="u" class="on">Участники</button><button data-p="b">Боты</button></div>
+        <div id="pplU">
         <div class="stats">
           <div class="stat"><b id="uTot">—</b><span>всего</span></div>
           <div class="stat"><b id="uDay">—</b><span>за 24 часа</span></div>
         </div>
         <div class="lab">Последние 200</div>
         <div class="group" id="uList"></div>
+        </div>
+        <div id="pplB" hidden>
+          <div class="lab">Триггеры</div>
+          <div class="group" id="botList"></div>
+          <div class="lab">Новый триггер</div>
+          <div class="card">
+            <input class="in" id="btWord" maxlength="60" placeholder="Слово, например: сертификат">
+            <select class="sel" id="btScope" style="margin-top:10px"><option value="chat">В чатах</option><option value="forum">На форуме (при создании темы)</option><option value="both">Везде</option></select>
+            <select class="sel" id="btMode" style="margin-top:10px"><option value="contains">Содержит слово</option><option value="exact">Точное совпадение</option></select>
+            <textarea class="in ta" id="btReply" placeholder="Привет {name}! Сертификат сейчас в разработке"></textarea>
+            <input class="in" id="btCd" type="number" min="0" max="3600" value="30" inputmode="numeric" placeholder="Пауза между ответами, сек">
+            <input type="hidden" id="btId" value="0">
+          </div>
+          <div class="row2" style="margin-top:12px"><button class="btn sec" id="btNew">Очистить</button><button class="btn" id="btSave">Сохранить</button></div>
+          <div class="lab">Подключение</div>
+          <div class="row2"><button class="btn sec" id="btInfo">Проверить</button><button class="btn" id="btHook">Подключить бота</button></div>
+          <div class="ds" id="btNote" style="margin:12px 4px;white-space:pre-wrap;-webkit-user-select:text;user-select:text"></div>
+        </div>
       </div>
       <div id="admin4" data-k="p">
         <div class="seg" id="chSeg" style="margin:6px 0 0"><button data-k="p" class="on">Пост</button><button data-k="g">Розыгрыш</button><button data-k="l">Мои</button></div>
@@ -914,7 +940,7 @@ body.adm .wrap{padding-bottom:110px}
   var ADMB='<span class="adm-b"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#fff"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#5a6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>админ</span>';
   function avatar(u){
     var ch=esc((u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    return '<span class="av" style="background:hsl('+(u.tg_id%360)+' 55% 50%)">'+ch+(u.photo_url?'<img src="'+esc(u.photo_url)+'" referrerpolicy="no-referrer" alt="" onerror="this.remove()">':'')+'</span>';
+    return '<span class="av" style="background:hsl('+(Math.abs(u.tg_id||0)%360)+' 55% 50%)">'+ch+(u.photo_url?'<img src="'+esc(u.photo_url)+'" referrerpolicy="no-referrer" alt="" onerror="this.remove()">':'')+'</span>';
   }
   function ago2(ts){
     var s=Math.max(0,Math.round((Date.now()-Date.parse(ts))/1000));
@@ -983,6 +1009,7 @@ body.adm .wrap{padding-bottom:110px}
     return '<span class="adm-b k-'+(d.k||'x')+'" style="--a:'+d.a+';--b:'+d.b+'"><svg viewBox="0 0 24 24">'+ic+'</svg><em>'+esc(d.l)+'</em></span>';
   }
   function bdgFor(c){
+    if(c.is_bot)return bdgHTML({k:'bot',l:'ПОМОЩНИК',a:'#5e5ce6',b:'#3634a3',i:'chat'});
     if(c.is_admin)return bdgHTML(bdgData(c.badge_key||'admin',c.badge_text,c.badge_color));
     if(c.is_mod)return bdgHTML(MODB);
     return '';
@@ -1571,6 +1598,70 @@ body.adm .wrap{padding-bottom:110px}
         fApi({action:'del_thread',id:s.id}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}fStack.pop();fRender(-1);toast('Тема удалена')}).catch(fail);
       });
     }
+  });
+  /* ===== БОТЫ: триггеры в чатах (вкладка в «Люди») ===== */
+  var botItems=[];
+  function botCall(body){
+    body.initData=tg.initData;
+    return fetch(CFG.url+'/functions/v1/bot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function botNote(t){$('btNote').textContent=t||''}
+  function botForm(t){
+    t=t||{};
+    $('btId').value=t.id||0;$('btWord').value=t.word||'';$('btMode').value=t.mode||'contains';$('btScope').value=t.scope||'chat';
+    $('btReply').value=t.reply||'';$('btCd').value=(t.cooldown_sec!=null?t.cooldown_sec:30);
+  }
+  function loadBots(){
+    var L=$('botList');L.innerHTML='<div class="row" style="color:var(--sub)">Загрузка…</div>';
+    botCall({action:'list'}).then(function(j){
+      if(j.error){L.innerHTML='<div class="row" style="color:var(--red)">'+esc(j.error)+'</div>';return}
+      botItems=j.items;
+      L.innerHTML=botItems.length?botItems.map(function(t){
+        return '<div class="row" data-bid="'+t.id+'"><div class="meta"><div class="nm">'+esc(t.word)+'<small>'+(t.mode==='exact'?'точное':'содержит')+' · '+({chat:'чаты',forum:'форум',both:'везде'}[t.scope]||'чаты')+' · пауза '+t.cooldown_sec+' с</small></div><div class="ds" style="white-space:normal">'+esc(t.reply)+'</div></div>'
+          +'<span class="v" data-tog="'+t.id+'" style="font-size:13px;color:'+(t.enabled?'var(--green)':'var(--sub)')+'">'+(t.enabled?'вкл':'выкл')+'</span><button class="del" data-bdel="'+t.id+'" style="margin-left:8px">✕</button></div>';
+      }).join(''):'<div class="row" style="color:var(--sub)">Триггеров пока нет</div>';
+    }).catch(function(){L.innerHTML='<div class="row" style="color:var(--red)">Нет связи</div>'});
+  }
+  $('ppl').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-p]');if(!b)return;
+    [].forEach.call($('ppl').children,function(x){x.classList.toggle('on',x===b)});
+    $('pplU').hidden=b.dataset.p!=='u';$('pplB').hidden=b.dataset.p!=='b';
+    if(b.dataset.p==='b')loadBots();
+  });
+  $('botList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-bdel]');
+    if(d){ask('Удалить триггер?',function(){botCall({action:'del',id:+d.dataset.bdel}).then(function(j){if(j.error){toast(j.error);return}loadBots()}).catch(fail)});return}
+    var t=e.target.closest('[data-tog]');
+    if(t){
+      var it=botItems.filter(function(x){return x.id==t.dataset.tog})[0];if(!it)return;
+      botCall({action:'save',id:it.id,word:it.word,mode:it.mode,reply:it.reply,cooldown_sec:it.cooldown_sec,enabled:!it.enabled,scope:it.scope}).then(function(j){if(j.error){toast(j.error);return}loadBots()}).catch(fail);
+      return;
+    }
+    var r=e.target.closest('.row[data-bid]');if(!r)return;
+    botForm(botItems.filter(function(x){return x.id==r.dataset.bid})[0]);
+    $('btWord').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('btNew').addEventListener('click',function(){botForm({});botNote('')});
+  $('btSave').addEventListener('click',function(){
+    var b=$('btSave');b.disabled=true;
+    botCall({action:'save',id:+$('btId').value,word:$('btWord').value.trim(),mode:$('btMode').value,reply:$('btReply').value.trim(),cooldown_sec:+$('btCd').value||0,enabled:true,scope:$('btScope').value}).then(function(j){
+      if(j.error){toast(j.error);return}
+      toast('Триггер сохранён');botForm({});loadBots();
+    }).catch(fail).then(function(){b.disabled=false});
+  });
+  $('btInfo').addEventListener('click',function(){
+    botCall({action:'hook_info'}).then(function(j){
+      var i=j.info||{};
+      botNote(i.url?('Подключён: '+i.url+'\nОжидает обновлений: '+(i.pending_update_count||0)+(i.last_error_message?'\nОшибка: '+i.last_error_message:'')):'Бот не подключён. Нажми «Подключить бота».');
+    }).catch(function(){botNote('Нет связи')});
+  });
+  $('btHook').addEventListener('click',function(){
+    ask('Подключить бота к Telegram? Он начнёт читать сообщения в чатах, где состоит.',function(){
+      botCall({action:'hook_set'}).then(function(j){
+        if(j.error){botNote('Ошибка: '+j.error);return}
+        toast('Бот подключён');$('btInfo').click();
+      }).catch(fail);
+    });
   });
   var sh=$('sh'),shOpen=false;
   function sheet(on){
