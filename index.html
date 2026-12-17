@@ -683,6 +683,32 @@ body.adm .wrap{padding-bottom:110px}
 .fr-top button:active,.pf-gear:active,.fcomp button:active,.pf-comp button:active,.madm button:active,.fpf button:active,.btn:active,.pfs-list button:active,.pfs-grid button:active,.tb-row button:active{transform:scale(.95)}
 .pfs-bg{animation:fadeIn .25s ease both}
 @keyframes fadeIn{from{opacity:0}}
+.pf-wh{flex-wrap:wrap;row-gap:4px}
+.pf-wh>*{flex:none}
+.pf-wh span{white-space:nowrap}
+.pf-wh .gn,.pf-wh .gn0,.pf-wh b{white-space:nowrap}
+.fsubhd{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding-right:4px;text-align:left}
+.fsubhd .fplus{margin-left:auto}
+.fplus{width:30px;height:30px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;line-height:1;font-weight:500;padding:0 0 3px;display:grid;place-items:center;transition:transform .15s}
+.fplus:active{transform:scale(.88)}
+.mini{position:fixed;inset:0;z-index:44;display:none}
+.mini.on{display:block}
+.mini-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);animation:fadeIn .2s ease both}
+.mini-card{position:absolute;left:50%;top:50%;width:min(330px,calc(100% - 40px));transform:translate(-50%,-50%);background:var(--card);border-radius:20px;padding:18px 18px 16px;box-shadow:0 22px 56px rgba(0,0,0,.55);animation:miniIn .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes miniIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}}
+.mini-top{display:flex;gap:14px;align-items:center}
+.mini-av .av{width:64px!important;height:64px!important;font-size:26px!important;border:0!important}
+.mini-id{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mini-id .nm{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.mini-stats{display:flex;justify-content:space-around;margin:16px 0 12px;padding:12px 0;border-top:.5px solid var(--sep);border-bottom:.5px solid var(--sep)}
+.mini-stats div{text-align:center}
+.mini-stats b{display:block;font-size:17px;font-weight:700}
+.mini-stats span{font-size:12px;color:var(--sub)}
+.mini-bio{font-size:14px;line-height:1.4;color:var(--text);white-space:pre-wrap;word-break:break-word;min-height:0}
+.mini-bio:empty{display:none}
+.mini-reg{font-size:13px;color:var(--sub);margin:8px 0 14px}
+.mini-go{width:100%;text-align:center;padding:12px;border-radius:12px;margin:0!important}
+.mini-go:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -717,7 +743,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build b8353e4</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build d1aa052</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -944,6 +970,7 @@ body.adm .wrap{padding-bottom:110px}
   </div>
 </div></div>
 <div class="pfs" id="pfSheet"><div class="pfs-bg" id="pfsBg"></div><div class="pfs-box"><div class="pfs-grab"></div><div class="pfs-top"><button id="pfsBack" hidden type="button">‹ Назад</button><b id="pfsTitle"></b><button id="pfsX" type="button">Готово</button></div><div class="pfs-body" id="pfsBody"></div></div></div>
+<div class="mini" id="mini"><div class="mini-bg" id="miniBg"></div><div class="mini-card" id="miniCard"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2004,8 +2031,9 @@ body.adm .wrap{padding-bottom:110px}
   function kidsHTML(id){
     var kids=fHome.filter(function(n){return n.parent===id});
     var staff=fMe.admin||fMe.mod,h='';
-    if(kids.length)h+='<div class="fcat">Разделы</div><div class="group">'+kids.map(fNodeRow).join('')+'</div>';
-    if(staff)h+='<button class="btn sec fsub" data-subnew="'+id+'" type="button">＋ Раздел внутри</button>';
+    if(!kids.length&&!staff)return '';
+    h+='<div class="fcat fsubhd">Разделы'+(staff?'<button class="fplus" data-subnew="'+id+'" aria-label="Раздел внутри" type="button">+</button>':'')+'</div>';
+    if(kids.length)h+='<div class="group">'+kids.map(fNodeRow).join('')+'</div>';
     return h;
   }
   function avmToggle(){var m=$('avm');if(m.hidden)m.hidden=false;else m.hidden=true}
@@ -2023,6 +2051,29 @@ body.adm .wrap{padding-bottom:110px}
   });
   $('pfBox').addEventListener('click',function(e){
     if(e.target.closest('#pfBack'))$('pf').classList.remove('on');
+  });
+  /* ===== мини-профиль по нику в теме ===== */
+  var miniA=null;
+  function openMini(a){
+    miniA=a;
+    $('miniCard').innerHTML='<div class="mini-top"><div class="mini-av">'+fAv(a)+'</div><div class="mini-id"><div class="nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'</div></div></div>'
+      +'<div class="mini-stats" id="miniStats"><div><b>–</b><span>сообщений</span></div><div><b>–</b><span>реакций</span></div></div>'
+      +'<div class="mini-bio" id="miniBio"></div>'
+      +'<div class="mini-reg">Регистрация: '+fmtDay(a.first_seen)+'</div>'
+      +'<button class="btn mini-go" id="miniGo" type="button">Открыть профиль</button>';
+    $('mini').classList.add('on');
+    fApi({action:'profile',id:a.id}).then(function(j){
+      if(!j.ok||miniA!==a)return;
+      if(j.user&&j.user.first_seen)a.first_seen=j.user.first_seen;
+      $('miniStats').innerHTML='<div><b>'+j.messages+'</b><span>сообщений</span></div><div><b>'+j.reactions+'</b><span>реакций</span></div>';
+      $('miniBio').textContent=(j.user&&j.user.bio)||'';
+      var r=$('miniCard').querySelector('.mini-reg');if(r)r.textContent='Регистрация: '+fmtDay(a.first_seen);
+    }).catch(function(){});
+  }
+  function closeMini(){$('mini').classList.remove('on')}
+  $('mini').addEventListener('click',function(e){
+    if(e.target.closest('#miniGo')){var a=miniA;closeMini();if(a)openProfile(a);return}
+    if(e.target.id==='miniBg'||e.target.id==='mini')closeMini();
   });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
@@ -2110,7 +2161,7 @@ body.adm .wrap{padding-bottom:110px}
     var mx=e.target.closest('[data-x]');
     if(mx){modAct(mx.dataset.x,+mx.dataset.id);return}
     var pr=e.target.closest('.fprof');
-    if(pr){var au=fAuthors[pr.dataset.prof];if(au)openProfile(au);return}
+    if(pr){var au=fAuthors[pr.dataset.prof];if(au)openMini(au);return}
     var cp=e.target.closest('.cpy');
     if(cp){
       var pre=cp.closest('.cbx').querySelector('pre'),txt=pre?pre.textContent:'';
