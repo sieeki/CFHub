@@ -483,6 +483,13 @@ body.adm .wrap{padding-bottom:110px}
 .pf-stats span{color:var(--sub);font-size:13px}
 .fthr .fm small{overflow:visible;white-space:normal;text-overflow:clip;line-height:1.6;padding:4px 0 2px}
 .fthr .fm small .gn{font-size:13px;font-weight:700;text-shadow:0 0 4px color-mix(in srgb,var(--g,transparent) 80%,transparent),0 0 12px color-mix(in srgb,var(--g,transparent) 45%,transparent)}
+.fmr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sub);line-height:1.5;margin-top:3px}
+.fmr i{font-style:normal;opacity:.6}
+.fmr2{font-size:12.5px}
+.fmr .gn{font-size:14px;font-weight:700;text-shadow:0 0 6px color-mix(in srgb,var(--g,transparent) 85%,transparent),0 0 14px color-mix(in srgb,var(--g,transparent) 45%,transparent)}
+.fmr2 .gn{font-size:13px}
+.gn[style]{color:color-mix(in srgb,var(--g) 60%,#fff)}
+.fmr .gn[style],.fthr .gn[style]{text-shadow:0 0 4px var(--g),0 0 10px var(--g),0 0 22px color-mix(in srgb,var(--g) 70%,transparent)}
 </style>
 </head>
 <body>
@@ -516,7 +523,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 41957b1</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 57e9cc6</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1308,7 +1315,7 @@ body.adm .wrap{padding-bottom:110px}
   function fThRow(t){
     var a=t.author||{name:'—'},l=t.last||a;if(a.id!=null)fAuthors[a.id]=a;
     return '<div class="row fthr" data-go="thread:'+t.id+'">'+fAv(a)+'<div class="fm"><b>'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</b>'
-      +'<small><span class="gn"'+(roleCol(a)?' style="--g:'+roleCol(a)+'"':'')+'>'+esc(a.name)+'</span> · '+ago2(t.created_at)+' · посл. '+esc(l.name)+', '+ago2(t.last_at)+'</small></div>'
+      +'<div class="fmr"><span class="gn"'+(roleCol(a)?' style="--g:'+roleCol(a)+'"':'')+'>'+esc(a.name)+'</span><i>·</i><span>'+ago2(t.created_at)+'</span></div>'+'<div class="fmr fmr2">посл. <span class="gn"'+(roleCol(l)?' style="--g:'+roleCol(l)+'"':'')+'>'+esc(l.name)+'</span><i>·</i><span>'+ago2(t.last_at)+'</span></div></div>'
       +'<div class="fc"><b>'+t.replies+'</b>ответов<br><em>'+t.views+' просм.</em></div></div>';
   }
   function fPager(total,off,page){
