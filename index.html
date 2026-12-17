@@ -439,6 +439,16 @@ body.adm .wrap{padding-bottom:110px}
 #botList .nm small{color:var(--sub);font-weight:400;font-size:12px;margin-left:6px}
 .k-bot svg{animation:pulse 2s ease-in-out infinite}
 #btScope{margin-top:10px}
+
+/* ===== бейджи: компактные, минималистичные, с мягкой анимацией ===== */
+.adm-b{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);border:.5px solid color-mix(in srgb,var(--a) 45%,transparent);padding:2px 7px 2px 5px;border-radius:99px;box-shadow:none;vertical-align:middle;line-height:1.2;overflow:hidden}
+.adm-b::after{background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--a) 35%,transparent),transparent);width:30%;opacity:.8}
+.adm-b svg{width:11px;height:11px;color:var(--a);fill:none!important}
+.adm-b svg path,.adm-b svg circle{stroke:currentColor}
+.adm-b svg path[fill="#fff"],.adm-b svg circle[fill="#fff"]{fill:currentColor;stroke:none}
+.adm-b svg path[fill="none"]{stroke:currentColor}
+.adm-b em{font-style:normal}
+@media (prefers-reduced-motion:reduce){.adm-b::after,.adm-b svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -472,7 +482,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 33fa567</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 3003574</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1009,7 +1019,7 @@ body.adm .wrap{padding-bottom:110px}
     return '<span class="adm-b k-'+(d.k||'x')+'" style="--a:'+d.a+';--b:'+d.b+'"><svg viewBox="0 0 24 24">'+ic+'</svg><em>'+esc(d.l)+'</em></span>';
   }
   function bdgFor(c){
-    if(c.is_bot)return bdgHTML({k:'bot',l:'ПОМОЩНИК',a:'#5e5ce6',b:'#3634a3',i:'chat'});
+    if(c.is_bot)return bdgHTML({k:'bot',l:'БОТ',a:'#8e8cff',b:'#5e5ce6',i:'chat'});
     if(c.is_admin)return bdgHTML(bdgData(c.badge_key||'admin',c.badge_text,c.badge_color));
     if(c.is_mod)return bdgHTML(MODB);
     return '';
