@@ -577,6 +577,49 @@ body.adm .wrap{padding-bottom:110px}
 .pf-sh button{width:26px!important;height:26px!important;font-size:17px!important}
 .pf-sub .cs{width:24px!important;height:24px!important}
 .pf-sub .cols{gap:6px!important;padding:2px 0!important}
+.pfs{position:fixed;inset:0;z-index:48;display:none}
+.pfs.on{display:block}
+.pfs-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.pfs-box{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:8px 0 calc(18px + env(safe-area-inset-bottom,0px));animation:pfsUp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfsUp{from{transform:translateY(100%)}to{transform:none}}
+.pfs-grab{width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 6px}
+.pfs-top{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 12px;min-height:44px}
+.pfs-top b{font-size:17px;font-weight:700}
+.pfs-top button{border:0;background:none;color:var(--blue);font:inherit;font-size:16px;font-weight:500;padding:4px 2px;min-width:70px;text-align:left}
+.pfs-top button:last-child{text-align:right}
+.pfs-top button[hidden]{display:none}
+.pfs-list{margin:0 16px;background:var(--bg);border-radius:14px;overflow:hidden}
+.pfs-list button{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;color:var(--text);font:inherit;font-size:16px;padding:13px 14px;border-bottom:.5px solid var(--sep);text-align:left}
+.pfs-list button:last-child{border-bottom:0}
+.pfs-list button span{color:var(--sub);font-size:18px}
+.pfs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px}
+.pfs-grid button{border:0;border-radius:12px;padding:13px 8px;font:inherit;font-size:14px;font-weight:600;color:var(--a,var(--text));background:color-mix(in srgb,var(--a,#888) 15%,transparent);text-align:center}
+.pfs-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 16px;padding:8px 0}
+.pfs-cols button{width:100%;aspect-ratio:1;border-radius:50%;border:0;padding:0}
+.pf-stats2{display:flex;justify-content:space-around;padding:14px 10px 6px}
+.pf-stats2 div{text-align:center}
+.pf-stats2 b{display:block;font-size:20px;font-weight:700}
+.pf-stats2 span{font-size:12.5px;color:var(--sub)}
+.pf-tabs{display:flex;gap:3px;margin:8px 14px 0;padding:3px;background:var(--seg);border-radius:11px}
+.pf-tabs button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:12px;font-weight:600;padding:8px 0;border-radius:8px;white-space:nowrap}
+.pf-tabs button.on{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pf-body{padding:4px 16px 18px;min-height:150px}
+.pf-it{padding:11px 0;border-bottom:.5px solid var(--sep)}
+.pf-it:last-child{border-bottom:0}
+.pf-it-t{font-size:15px;font-weight:600}
+.pf-it-s{font-size:14px;color:var(--sub);margin-top:3px;line-height:1.35}
+.pf-it-d{font-size:12px;color:var(--sub);margin-top:4px}
+.pf-empty{color:var(--sub);text-align:center;padding:34px 0;font-size:14px}
+.pf-info{background:rgba(255,255,255,.04);border-radius:16px;padding:2px 14px;margin-top:6px}
+.pf-info div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:.5px solid var(--sep);font-size:14.5px}
+.pf-info div:last-child{border-bottom:0}
+.pf-info span{color:var(--sub)}
+.rxr{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}
+.rx{border:0;background:var(--seg);border-radius:99px;padding:5px 10px;font-size:15px;color:var(--text);display:inline-flex;align-items:center;gap:5px;line-height:1}
+.rx b{font-size:12.5px;font-weight:600;color:var(--sub)}
+.rx.on{background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.rx.on b{color:var(--blue)}
+.rx:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -611,7 +654,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 747b00a</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 0350c69</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -836,6 +879,7 @@ body.adm .wrap{padding-bottom:110px}
     <button class="btn" id="bgDel" style="background:var(--seg);color:var(--red);box-shadow:none;margin-top:10px">Удалить бейдж</button>
   </div>
 </div></div>
+<div class="pfs" id="pfSheet"><div class="pfs-bg" id="pfsBg"></div><div class="pfs-box"><div class="pfs-grab"></div><div class="pfs-top"><button id="pfsBack" hidden type="button">‹ Назад</button><b id="pfsTitle"></b><button id="pfsX" type="button">Готово</button></div><div class="pfs-body" id="pfsBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1556,73 +1600,104 @@ body.adm .wrap{padding-bottom:110px}
     var m=$('pfMenu');if(m)m.hidden=!pfState.menu||!!pfState.sub;
     ['pfMute','pfBadge','pfColor'].forEach(function(id){var e=$(id);if(e)e.hidden=pfState.sub!==id});
   }
+  var PF_GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
+  var PF_CAR='<svg class="pf-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   function pfActs(a){
     pfUser=a;
-    var COLS2=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
-    var GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
-    var CARET='<svg class="pf-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-    var BACK='<button type="button" data-pback="1" aria-label="Назад">‹</button>';
-    var h='<button class="pf-gear" id="pfGear" aria-label="Настройки">'+GEAR+CARET+'</button>';
-    h+='<div class="pf-menu" id="pfMenu" hidden>';
-    h+='<button data-pa="mute">Ограничить<span>›</span></button>';
-    if(fMe.admin){
-      h+='<button data-pa="mod">'+(a.is_mod?'Снять модерку':'Выдать модерку')+'</button>';
-      h+='<button data-pa="badge">Бейдж<span>›</span></button>';
-      h+='<button data-pa="color">Цвет ника<span>›</span></button>';
-    }
-    h+='</div>';
-    h+='<div class="pf-sub" id="pfMute" hidden><div class="pf-sh">'+BACK+'<span>Ограничить на</span></div><button data-pm="minutes:15">15 мин</button><button data-pm="minutes:60">1 час</button><button data-pm="minutes:1440">24 часа</button><button data-pm="minutes:10080">7 дней</button><button data-pm="forever">Навсегда</button><button data-pm="off" class="off">Снять</button></div>';
-    if(fMe.admin){
-      h+='<div class="pf-sub" id="pfBadge" hidden><div class="pf-sh">'+BACK+'<span>Бейдж</span></div>'+BADGES.map(function(b){return '<button data-pb="'+b.k+'" style="--a:'+b.a+'">'+esc(b.l)+'</button>'}).join('')+'<button data-pb="none" class="off">Без бейджа</button></div>';
-      h+='<div class="pf-sub" id="pfColor" hidden><div class="pf-sh">'+BACK+'<span>Цвет ника</span></div><div class="cols">'+COLS2.map(function(c){return '<button data-pc="'+c+'" class="cs" style="background:'+c+'"></button>'}).join('')+'<button data-pc="none" class="cs" style="background:linear-gradient(135deg,#888,#444)"></button></div></div>';
-    }
-    return h;
+    return '<button class="pf-gear" id="pfGear" aria-label="Настройки">'+PF_GEAR+PF_CAR+'</button>';
   }
   function pfCall(body){body.initData=tg.initData;return lockCall(body)}
-  $('pfBox').addEventListener('click',function(e){
-    var t=e.target,a=pfUser;if(!a)return;
+  function pfsOpen(title,html,back){
+    $('pfsTitle').textContent=title;$('pfsBody').innerHTML=html;$('pfsBack').hidden=!back;
+    $('pfSheet').classList.add('on');
+  }
+  function pfsClose(){$('pfSheet').classList.remove('on')}
+  var PF_COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
+  function pfsMain(){
+    var a=pfUser;if(!a)return;
+    var h='<div class="pfs-list"><button data-pa="mute">Ограничить<span>›</span></button>';
+    if(fMe.admin){h+='<button data-pa="mod">'+(a.is_mod?'Снять модерку':'Выдать модерку')+'</button><button data-pa="badge">Бейдж<span>›</span></button><button data-pa="color">Цвет ника<span>›</span></button>'}
+    h+='</div>';
+    pfsOpen('Настройки',h,false);
+  }
+  function pfsSub(k){
+    if(k==='mute')pfsOpen('Ограничить','<div class="pfs-list"><button data-pm="minutes:15">15 минут<span>›</span></button><button data-pm="minutes:60">1 час<span>›</span></button><button data-pm="minutes:1440">24 часа<span>›</span></button><button data-pm="minutes:10080">7 дней<span>›</span></button><button data-pm="forever">Навсегда<span>›</span></button><button data-pm="off" style="color:var(--green)">Снять ограничение</button></div>',true);
+    if(k==='badge')pfsOpen('Бейдж','<div class="pfs-grid">'+BADGES.map(function(b){return '<button data-pb="'+b.k+'" style="--a:'+b.a+'">'+esc(b.l)+'</button>'}).join('')+'<button data-pb="none" style="--a:#8e8e93">Без бейджа</button></div>',true);
+    if(k==='color')pfsOpen('Цвет ника','<div class="pfs-cols">'+PF_COLS.map(function(c){return '<button data-pc="'+c+'" style="background:'+c+'"></button>'}).join('')+'<button data-pc="none" style="background:linear-gradient(135deg,#888,#444)"></button></div>',true);
+  }
+  $('pfsBack').addEventListener('click',pfsMain);
+  $('pfsX').addEventListener('click',pfsClose);
+  $('pfsBg').addEventListener('click',pfsClose);
+  $('pfsBody').addEventListener('click',function(e){
+    var a=pfUser;if(!a)return;var t=e.target;
     var pa=t.closest('[data-pa]'),pm=t.closest('[data-pm]'),pb=t.closest('[data-pb]'),pc=t.closest('[data-pc]');
-    if(t.closest('[data-pback]')){pfState.sub='';pfSync();return}
-    var gb=t.closest('#pfGear');
-    if(gb){pfState.menu=!pfState.menu;if(!pfState.menu)pfState.sub='';pfSync();return}
     if(pa){
       var k=pa.dataset.pa;
-      if(k==='mute'||k==='badge'||k==='color'){var id={mute:'pfMute',badge:'pfBadge',color:'pfColor'}[k];pfState.sub=pfState.sub===id?'':id;pfSync();return}
-      if(k==='mod'){pfCall({action:'mod_set',tg_id:a.id,on:!a.is_mod}).then(function(j){if(j.error){toast(j.error);return}a.is_mod=!!j.mod;toast(j.mod?'Выдана модерка':'Модерка снята');openProfile(a)}).catch(fail);return}
+      if(k==='mute'||k==='badge'||k==='color'){pfsSub(k);return}
+      if(k==='mod'){pfCall({action:'mod_set',tg_id:a.id,on:!a.is_mod}).then(function(j){if(j.error){toast(j.error);return}a.is_mod=!!j.mod;toast(j.mod?'Выдана модерка':'Модерка снята');pfsClose();openProfile(a)}).catch(fail);return}
     }
-    if(pm){
-      var v=pm.dataset.pm.split(':'),mode=v[0],mins=+v[1]||0;
-      pfCall({action:'mute_set',tg_id:a.id,mode:mode,minutes:mins}).then(function(j){if(j.error){toast(j.error);return}toast('Ограничение обновлено');pfState.sub='';pfSync()}).catch(fail);return;
-    }
-    if(pb){
-      var key=pb.dataset.pb==='none'?'':pb.dataset.pb;
-      pfCall({action:'user_badge',tg_id:a.id,key:key}).then(function(j){if(j.error){toast(j.error);return}a.badge_key=key;toast('Бейдж сохранён');openProfile(a)}).catch(fail);return;
-    }
-    if(pc){
-      var col=pc.dataset.pc==='none'?'':pc.dataset.pc;
-      pfCall({action:'name_color',tg_id:a.id,color:col}).then(function(j){if(j.error){toast(j.error);return}a.name_color=col;toast('Цвет сохранён');openProfile(a)}).catch(fail);return;
-    }
+    if(pm){var v=pm.dataset.pm.split(':');pfCall({action:'mute_set',tg_id:a.id,mode:v[0],minutes:+v[1]||0}).then(function(j){if(j.error){toast(j.error);return}toast('Готово');pfsClose()}).catch(fail);return}
+    if(pb){var key=pb.dataset.pb==='none'?'':pb.dataset.pb;pfCall({action:'user_badge',tg_id:a.id,key:key}).then(function(j){if(j.error){toast(j.error);return}a.badge_key=key;toast('Бейдж сохранён');pfsClose();openProfile(a)}).catch(fail);return}
+    if(pc){var col=pc.dataset.pc==='none'?'':pc.dataset.pc;pfCall({action:'name_color',tg_id:a.id,color:col}).then(function(j){if(j.error){toast(j.error);return}a.name_color=col;toast('Цвет сохранён');pfsClose();openProfile(a)}).catch(fail);return}
   });
+  $('pfBox').addEventListener('click',function(e){
+    var g=e.target.closest('#pfGear');if(g){pfsMain();return}
+    var pt=e.target.closest('[data-pt]');
+    if(pt){pfCur.tab=pt.dataset.pt;[].forEach.call($('pfTabs').children,function(x){x.classList.toggle('on',x===pt)});pfRenderTab();return}
+  });
+  var pfCur={a:null,tab:'posts',data:null};
   function openProfile(a){
-    var c=roleCol(a)||'#0a84ff';
-    var wasOn=$('pf').classList.contains('on');
-    if(!pfUser||pfUser.id!==a.id)pfState={menu:false,sub:''};
-    var pfAct=((fMe.admin||fMe.mod)&&a.id>0&&a.id!==fMe.id)?pfActs(a):'',pfIx=pfAct.indexOf('<div class="pf-menu"'),pfGear=pfIx>=0?pfAct.slice(0,pfIx):'',pfRest=pfIx>=0?pfAct.slice(pfIx):'';
-    $('pfBox').innerHTML='<div class="pf-hero" style="--g:'+c+'">'+pfGear+'<div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
-      +'<div class="pf-info"><div><span>Регистрация</span><b>'+fmtDay(a.first_seen)+'</b></div><div><span>Активность</span><b>'+(a.last_seen?ago2(a.last_seen):'—')+'</b></div></div>'
-      +'<div class="pf-stats"><div><b>'+(a.posts||0)+'</b><span>сообщений</span></div></div>'
-      +pfRest;
+    var c=roleCol(a)||'#0a84ff',wasOn=$('pf').classList.contains('on');
+    var canAct=(fMe.admin||fMe.mod)&&a.id>0&&a.id!==fMe.id;
+    var tab=(pfCur.a&&pfCur.a.id===a.id)?pfCur.tab:'posts';
+    pfCur={a:a,tab:tab,data:null};
+    var tabs=[['posts','Сообщения'],['act','Активность'],['threads','Темы'],['about','О себе']];
+    $('pfBox').innerHTML='<div class="pf-hero" style="--g:'+c+'">'+(canAct?pfActs(a):'')+'<div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
+      +'<div class="pf-stats2"><div><b id="pfMsg">–</b><span>сообщений</span></div><div><b id="pfRx">–</b><span>реакций</span></div></div>'
+      +'<div class="pf-tabs" id="pfTabs">'+tabs.map(function(t){return '<button data-pt="'+t[0]+'"'+(tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'
+      +'<div class="pf-body" id="pfBody"><div class="pf-empty">Загрузка…</div></div>';
     $('pfBox').style.animation=wasOn?'none':'';
-    pfSync();
     $('pf').classList.add('on');
+    pfLoad();
+  }
+  function pfLoad(){
+    var a=pfCur.a;
+    fApi({action:'profile',id:a.id}).then(function(j){
+      if(!j.ok){$('pfBody').innerHTML='<div class="pf-empty">'+esc(j.error||'Не получилось загрузить')+'</div>';return}
+      pfCur.data=j;
+      $('pfMsg').textContent=j.messages;$('pfRx').textContent=j.reactions;
+      pfRenderTab();
+    }).catch(function(){$('pfBody').innerHTML='<div class="pf-empty">Нет связи</div>'});
+  }
+  function pfItem(title,sub,at){return '<div class="pf-it"><div class="pf-it-t">'+esc(title)+'</div>'+(sub?'<div class="pf-it-s">'+esc(String(sub).slice(0,140))+'</div>':'')+'<div class="pf-it-d">'+ago2(at)+'</div></div>'}
+  function pfRenderTab(){
+    var d=pfCur.data,B=$('pfBody'),t=pfCur.tab;
+    if(!d){B.innerHTML='<div class="pf-empty">Загрузка…</div>';return}
+    if(t==='posts'){
+      B.innerHTML=d.posts.length?d.posts.map(function(p){return pfItem(p.thread_title,p.text,p.created_at)}).join(''):'<div class="pf-empty">Сообщений пока нет</div>';
+    }else if(t==='act'){
+      var items=d.posts.map(function(p){return {t:'Ответил в теме «'+p.thread_title+'»',s:p.text,at:p.created_at}}).concat(d.threads.map(function(x){return {t:'Создал тему',s:x.title,at:x.created_at}}));
+      items.sort(function(x,y){return Date.parse(y.at)-Date.parse(x.at)});
+      B.innerHTML=items.length?items.slice(0,40).map(function(i){return pfItem(i.t,i.s,i.at)}).join(''):'<div class="pf-empty">Активности пока нет</div>';
+    }else if(t==='threads'){
+      B.innerHTML=d.threads.length?d.threads.map(function(x){return pfItem(x.title,x.replies+' ответов',x.created_at)}).join(''):'<div class="pf-empty">Тем пока нет</div>';
+    }else{
+      var a=pfCur.a;
+      B.innerHTML='<div class="pf-info"><div><span>Регистрация</span><b>'+fmtDay(a.first_seen)+'</b></div><div><span>Последняя активность</span><b>'+(a.last_seen?ago2(a.last_seen):'—')+'</b></div>'+(a.username?'<div><span>Ник</span><b>@'+esc(a.username)+'</b></div>':'')+'</div>';
+    }
+  }
+  var RX=['👍','❤️','😂','😮','🔥','😢'];
+  function rxRow(p){
+    var m={};(p.reacts||[]).forEach(function(r){m[r.e]=r});
+    return '<div class="rxr">'+RX.map(function(e){var r=m[e]||{n:0,me:false};return '<button class="rx'+(r.me?' on':'')+'" data-rx="'+p.id+'|'+e+'">'+e+(r.n?'<b>'+r.n+'</b>':'')+'</button>'}).join('')+'</div>';
   }
   function fPostHTML(p){
     var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';if(a.id!=null)fAuthors[a.id]=a;
     if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
-    return '<div class="fp"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
+    return '<div class="fp" id="fp'+p.id+'"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
       +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
       +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
-      +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(p.liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes||'Нравится')+'</span></button><button data-a="quote:'+p.id+'">Цитировать</button>'
+      +rxRow(p)+'<div class="fpf"><button data-a="quote:'+p.id+'">Цитировать</button>'
       +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
       +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div>'+modBar(p,a,mine)+'</div>';
   }
@@ -1926,6 +2001,12 @@ body.adm .wrap{padding-bottom:110px}
     }
     var s=fStack[fStack.length-1];
     if(e.target.closest('[data-retry]')){fRender(0);return}
+    var rx=e.target.closest('[data-rx]');
+    if(rx){var kv=rx.dataset.rx.split('|'),pid=+kv[0],pp=fPosts[pid];
+      fApi({action:'react',post_id:pid,emoji:kv[1]}).then(function(j){
+        if(!j.ok){toast(j.error||'ошибка');return}
+        if(pp){pp.reacts=j.reacts;var el=document.getElementById('fp'+pid);var box=el&&el.querySelector('.rxr');if(box)box.outerHTML=rxRow(pp)}
+      }).catch(fail);return}
     var pg=e.target.closest('[data-pg]');
     if(pg&&!pg.disabled){s.off=Math.max(0,+pg.dataset.pg);fRender(0);$('fBody').scrollTop=0;return}
     var g=e.target.closest('[data-go]');
