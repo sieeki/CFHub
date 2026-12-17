@@ -458,6 +458,12 @@ body.adm .wrap{padding-bottom:110px}
 .cpy{position:absolute;top:6px;right:6px;z-index:1;border:0;background:var(--card);color:var(--blue);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px}
 .fed pre,.rt pre{margin:8px 0;padding:10px 12px;background:var(--seg);border-radius:12px;overflow-x:auto;white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){.fr-bar,.fr-tb{transition:none}}
+.cbh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 12px;background:#1c1c1e;border-radius:12px 12px 0 0;border-bottom:.5px solid rgba(255,255,255,.08)}
+.cbl{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#8e8e93}
+.cbx .cpy{position:static;background:rgba(10,132,255,.16);color:#64b5ff;padding:4px 10px;border-radius:8px;font-size:12px}
+.cbx pre{background:#1c1c1e;color:#e6e6e6;border-radius:0 0 12px 12px;padding:10px 12px 12px}
+.cbx code{font-family:inherit}
+.hl-kw{color:#ff7ab2}.hl-st{color:#b5f29a}.hl-cm{color:#7f8c8d;font-style:italic}.hl-nm{color:#ffb86b}.hl-fn{color:#6aa9ff}.hl-tg{color:#ff7ab2}
 </style>
 </head>
 <body>
@@ -491,7 +497,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ef4764a</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 8d4ed3e</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1290,7 +1296,67 @@ body.adm .wrap{padding-bottom:110px}
     var cur=Math.floor(off/page)+1;
     return '<div class="fpg"><button data-pg="'+(off-page)+'"'+(cur<=1?' disabled':'')+'>‹</button><span>Стр. '+cur+' из '+pages+'</span><button data-pg="'+(off+page)+'"'+(cur>=pages?' disabled':'')+'>›</button></div>';
   }
-  function wrapCode(h){return h.replace(/<pre>/g,'<div class="cbx"><button class="cpy" type="button">Копировать</button><pre>').replace(/<\/pre>/g,'</pre></div>')}
+  /* ===== подсветка кода: автоопределение языка ===== */
+  var HL_KW={
+    python:'def class return if elif else for while import from as try except finally with lambda yield pass break continue in not and or is None True False raise async await self print',
+    js:'const let var function return if else for while do switch case break continue new class extends import export from default async await try catch finally throw typeof instanceof this null undefined true false of in',
+    ts:'const let var function return if else for while do switch case break continue new class extends import export from default async await try catch finally throw typeof instanceof this null undefined true false of in interface type enum implements readonly as',
+    sql:'select from where insert into values update set delete create table alter drop join left right inner outer on group by order having limit as and or not null primary key references distinct count',
+    bash:'if then else elif fi for do done while case esac function echo export cd ls sudo apt npm pip git return exit',
+    json:'true false null'
+  };
+  var HL_COM={python:/#[^\n]*/,js:/\/\/[^\n]*|\/\*[\s\S]*?\*\//,ts:/\/\/[^\n]*|\/\*[\s\S]*?\*\//,sql:/--[^\n]*/,bash:/#[^\n]*/,css:/\/\*[\s\S]*?\*\//};
+  var HL_STR=/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/;
+  var HL_LBL={python:'Python',js:'JavaScript',ts:'TypeScript',html:'HTML',css:'CSS',sql:'SQL',bash:'Shell',json:'JSON'};
+  function hlEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function detectLang(code){
+    var t=code.trim();
+    if(/^[\[{]/.test(t)){try{JSON.parse(t);return 'json'}catch(e){}}
+    var sc={
+      python:[/^\s*def\s+\w+\s*\(/m,/^\s*(import|from)\s+[\w.]+/m,/\bprint\s*\(/,/^\s*(elif|except)\b/m,/:\s*$/m,/\bself\./],
+      js:[/\b(const|let|var)\s+\w+\s*=/,/=>/,/console\.(log|error|warn)/,/\bfunction\s+\w*\s*\(/,/;\s*$/m,/\bimport\s+.*\s+from\s+['"]/,/\bdocument\.|\bwindow\./],
+      ts:[/:\s*(string|number|boolean|any|void)\b/,/\binterface\s+\w+/,/\btype\s+\w+\s*=/,/\bas\s+(const|string|number)\b/,/\bprivate\s+\w+/],
+      html:[/^\s*<!doctype html/i,/<\/?(div|span|p|a|html|body|head|script|style|button|input|img|ul|li)\b/i],
+      css:[/[.#]?[\w-]+\s*\{[^}]*:[^}]*\}/,/\b(margin|padding|display|color|background|font-size)\s*:/],
+      sql:[/\b(select|insert into|delete from|create table|alter table)\b/i,/\bupdate\s+\w+\s+set\b/i,/\bfrom\s+\w+/i,/\bwhere\b/i],
+      bash:[/^\s*(sudo|apt|npm|pip|cd|ls|echo|export|git|curl|chmod)\b/m,/^\$\s/m,/\|\s*grep\b/]
+    };
+    var best='text',bs=0,n={};
+    Object.keys(sc).forEach(function(k){
+      n[k]=sc[k].reduce(function(a,r){return a+(r.test(t)?1:0)},0);
+      if(n[k]>bs){bs=n[k];best=k}
+    });
+    if(best==='js'&&n.ts>0&&n.ts>=n.js)best='ts';
+    return bs>=1?best:'text';
+  }
+  function hlCode(code,lang){
+    if(lang==='html'){
+      return hlEsc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([A-Za-z][\w-]*)/g,function(m,cm,br,tg){
+        if(cm)return '<span class="hl-cm">'+cm+'</span>';
+        return '<span class="hl-tg">'+br+tg+'</span>';
+      }).replace(/(\s)([\w-]+)(=)/g,'$1<span class="hl-fn">$2</span>$3');
+    }
+    var kw=HL_KW[lang]||'',kws={};kw.split(/\s+/).forEach(function(w){if(w)kws[w]=1});
+    var com=HL_COM[lang]?HL_COM[lang].source:'(?!)';
+    var re=new RegExp('('+com+')|('+HL_STR.source+')|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_][A-Za-z0-9_]*)','g');
+    var out='',last=0,m;
+    while((m=re.exec(code))){
+      out+=hlEsc(code.slice(last,m.index));last=m.index+m[0].length;
+      var t=m[0],c='';
+      if(m[1])c='cm';else if(m[2])c='st';else if(m[3])c='nm';
+      else if(kws[t])c='kw';
+      else if(/^\s*\(/.test(code.slice(last)))c='fn';
+      out+=c?'<span class="hl-'+c+'">'+hlEsc(t)+'</span>':hlEsc(t);
+    }
+    return out+hlEsc(code.slice(last));
+  }
+  function wrapCode(h){
+    return h.replace(/<pre>([\s\S]*?)<\/pre>/g,function(_,inner){
+      var d=document.createElement('div');d.innerHTML=inner;
+      var code=d.textContent,lang=detectLang(code),lbl=HL_LBL[lang]||'Код';
+      return '<div class="cbx"><div class="cbh"><span class="cbl">'+lbl+'</span><button class="cpy" type="button">Копировать</button></div><pre><code>'+hlCode(code,lang)+'</code></pre></div>';
+    });
+  }
   function fPostHTML(p){
     var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';
     if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
@@ -1586,7 +1652,7 @@ body.adm .wrap{padding-bottom:110px}
   $('fBody').addEventListener('click',function(e){
     var cp=e.target.closest('.cpy');
     if(cp){
-      var pre=cp.parentNode.querySelector('pre'),txt=pre?pre.textContent:'';
+      var pre=cp.closest('.cbx').querySelector('pre'),txt=pre?pre.textContent:'';
       var done=function(){toast('Скопировано');cp.textContent='Готово ✓';setTimeout(function(){cp.textContent='Копировать'},1500)};
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){})}
       else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e5){}ta.remove()}
