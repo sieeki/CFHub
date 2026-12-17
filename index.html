@@ -400,8 +400,8 @@ body.adm .wrap{padding-bottom:110px}
 .k-owner{box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:glow 2.4s ease-out infinite}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(245,165,36,.55)}70%,100%{box-shadow:0 0 0 7px rgba(245,165,36,0)}}
 /* модер: щит пульсирует */
-.k-mod svg{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.k-mod svg{animation:modpulse 2s ease-in-out infinite}
+@keyframes modpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 /* разработчик: скобки мигают */
 .k-dev svg{animation:blink 1.4s steps(2,start) infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:.25}}
@@ -437,7 +437,7 @@ body.adm .wrap{padding-bottom:110px}
 #pplB .card{margin-top:0}
 #botList .row{cursor:pointer}
 #botList .nm small{color:var(--sub);font-weight:400;font-size:12px;margin-left:6px}
-.k-bot svg{animation:pulse 2s ease-in-out infinite}
+.k-bot svg{animation:modpulse 2s ease-in-out infinite}
 #btScope{margin-top:10px}
 
 /* ===== бейджи: компактные, минималистичные, с мягкой анимацией ===== */
@@ -490,6 +490,9 @@ body.adm .wrap{padding-bottom:110px}
 .fmr2 .gn{font-size:13px}
 .gn[style]{color:color-mix(in srgb,var(--g) 60%,#fff)}
 .fmr .gn[style],.fthr .gn[style]{text-shadow:0 0 4px var(--g),0 0 10px var(--g),0 0 22px color-mix(in srgb,var(--g) 70%,transparent)}
+.madm{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px 10px;border-top:.5px solid var(--sep)}
+.madm button{border:0;background:var(--seg);color:var(--sub);font:inherit;font-size:12px;font-weight:600;padding:5px 9px;border-radius:9px}
+.madm button:active{opacity:.6}
 </style>
 </head>
 <body>
@@ -523,7 +526,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 57e9cc6</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build feb7c9f</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -707,6 +710,7 @@ body.adm .wrap{padding-bottom:110px}
   <button id="lkOk" style="margin-top:14px;background:var(--blue);color:#fff">Вставить</button>
   <button id="lkX" style="background:var(--seg);color:var(--blue)">Отмена</button>
 </div></div>
+<div class="gj" id="ai"><div class="gj-box"><h2 id="aiT" style="margin:0 0 12px"></h2><input class="in" id="aiI" autocapitalize="off"><button id="aiOk" style="margin-top:14px;background:var(--blue);color:#fff">Готово</button><button id="aiX" style="background:var(--seg);color:var(--blue)">Отмена</button></div></div>
 <div class="gj" id="pf"><div class="pf-box" id="pfBox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1384,6 +1388,29 @@ body.adm .wrap{padding-bottom:110px}
       return '<div class="cbx"><div class="cbh"><span class="cbl">'+lbl+'</span><button class="cpy" type="button">Копировать</button></div><pre><code>'+hlCode(code,lang)+'</code></pre></div>';
     });
   }
+  function modBar(p,a,mine){
+    var st=fMe.admin||fMe.mod,h='';
+    if(!mine)h+='<button data-x="rep" data-id="'+p.id+'">Жалоба</button>';
+    if(st){
+      h+='<button data-x="edit" data-id="'+p.id+'">Изменить</button>';
+      if(!mine)h+='<button data-x="warn" data-id="'+p.id+'">Предупредить</button>';
+      if(fMe.admin)h+='<button data-x="author" data-id="'+p.id+'">Изменить автора</button><button data-x="meta" data-id="'+p.id+'">Сменить дату</button>';
+    }
+    return h?'<div class="madm">'+h+'</div>':'';
+  }
+  var aiCb=null;
+  function askInput(t,ph,cb){
+    $('aiT').textContent=t;$('aiI').placeholder=ph;$('aiI').value='';aiCb=cb;
+    $('ai').classList.add('on');setTimeout(function(){$('aiI').focus()},300);
+  }
+  function modAct(k,id){
+    var p=fPosts[id];
+    if(k==='edit'){if(p)fGo('compose',null,{mode:'edit',post:id,html:p.body});return}
+    if(k==='rep'){askInput('Жалоба','Что не так?',function(v){fApi({action:'post_report',post_id:id,reason:v}).then(function(j){toast(j.ok?'Жалоба отправлена':(j.error||'ошибка'))}).catch(fail)});return}
+    if(k==='warn'){askInput('Причина предупреждения','Например: спам',function(v){fApi({action:'post_warn',post_id:id,reason:v}).then(function(j){toast(j.ok?'Предупреждение выдано ('+j.warnings+')':(j.error||'ошибка'))}).catch(fail)});return}
+    if(k==='author'){askInput('Telegram ID нового автора','7683939912',function(v){fApi({action:'post_author',post_id:id,tg_id:+v}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}toast('Автор изменён');fRender(0)}).catch(fail)});return}
+    if(k==='meta'){askInput('Дата по МСК: 2026-12-14 12:00','2026-12-14 12:00',function(v){fApi({action:'post_date',post_id:id,date:v}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}toast('Дата изменена');fRender(0)}).catch(fail)});return}
+  }
   var fAuthors={};
   function roleCol(a){
     if(!a)return '';
@@ -1409,7 +1436,7 @@ body.adm .wrap{padding-bottom:110px}
       +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
       +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(p.liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes||'Нравится')+'</span></button><button data-a="quote:'+p.id+'">Цитировать</button>'
       +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
-      +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div></div>';
+      +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div>'+modBar(p,a,mine)+'</div>';
   }
   function fHomeList(){
     var L=$('fList');if(!L)return;
@@ -1581,6 +1608,8 @@ body.adm .wrap{padding-bottom:110px}
     else{document.execCommand('insertText',false,txt)}
   });
   $('pf').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+  $('aiX').addEventListener('click',function(){$('ai').classList.remove('on')});
+  $('aiOk').addEventListener('click',function(){var v=$('aiI').value.trim();$('ai').classList.remove('on');if(v&&aiCb)aiCb(v)});
   /* --- отправка --- */
   function fSubmit(){
     var s=fStack[fStack.length-1],ed=edEl();if(!ed||s.v!=='compose')return;
@@ -1695,6 +1724,8 @@ body.adm .wrap{padding-bottom:110px}
     },350);
   });
   $('fBody').addEventListener('click',function(e){
+    var mx=e.target.closest('[data-x]');
+    if(mx){modAct(mx.dataset.x,+mx.dataset.id);return}
     var pr=e.target.closest('.fprof');
     if(pr){var au=fAuthors[pr.dataset.prof];if(au)openProfile(au);return}
     var cp=e.target.closest('.cpy');
