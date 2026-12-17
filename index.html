@@ -563,6 +563,20 @@ body.adm .wrap{padding-bottom:110px}
 .pf-sub button[data-pb]{color:var(--a,var(--text));background:color-mix(in srgb,var(--a,#888) 14%,transparent)}
 .pf-sub .cols{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 0}
 .pf-sub .cs{width:28px;height:28px;padding:0}
+
+.gn0{color:inherit;text-shadow:none;font-weight:700}
+.pf-gear{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;position:absolute!important;top:12px!important;right:12px!important;height:30px!important;min-height:30px!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 8px!important;margin:0!important;border:0!important;border-radius:15px!important;background:rgba(0,0,0,.5)!important;line-height:1!important;box-sizing:border-box!important}
+.pf-gear svg{width:17px!important;height:17px!important;display:block!important;flex:none!important}
+.pf-gear .pf-car{width:9px!important;height:9px!important;margin:0!important}
+.pf-menu{width:196px!important;border-radius:14px!important}
+.pf-menu button{font-size:14px!important;padding:10px 12px!important}
+.pf-menu button span{font-size:16px!important}
+.pf-sub{width:200px!important;padding:8px!important;gap:5px!important;border-radius:14px!important}
+.pf-sub button{font-size:12px!important;padding:7px 4px!important;border-radius:9px!important}
+.pf-sh{font-size:13px!important;padding:0 0 4px!important}
+.pf-sh button{width:26px!important;height:26px!important;font-size:17px!important}
+.pf-sub .cs{width:24px!important;height:24px!important}
+.pf-sub .cols{gap:6px!important;padding:2px 0!important}
 </style>
 </head>
 <body>
@@ -597,7 +611,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 55b4b6a</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 747b00a</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1535,7 +1549,7 @@ body.adm .wrap{padding-bottom:110px}
     if(a.is_mod)return '#30d158';
     return '';
   }
-  function fNm(a){var c=roleCol(a);return '<span class="gn"'+(c?' style="--g:'+c+'"':'')+'>'+esc(a.name||'Пользователь')+'</span>'}
+  function fNm(a){var c=roleCol(a);return c?'<span class="gn" style="--g:'+c+'">'+esc(a.name||'Пользователь')+'</span>':'<span class="gn0">'+esc(a.name||'Пользователь')+'</span>'}
   function fmtDay(ts){return ts?new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'—'}
   var pfUser=null,pfState={menu:false,sub:''};
   function pfSync(){
