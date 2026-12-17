@@ -647,6 +647,42 @@ body.adm .wrap{padding-bottom:110px}
 #bioIn{width:100%;min-height:90px;border:0;border-radius:14px;background:var(--seg);color:var(--text);font:inherit;font-size:15px;padding:12px;resize:none;outline:none;box-sizing:border-box;-webkit-user-select:text;user-select:text;margin-bottom:8px}
 .pf-save{border:0;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:12px;margin-bottom:14px}
 .pf-info{margin-top:6px}
+.pf-body textarea,#bioIn{width:100%!important;margin:0 0 10px!important;box-sizing:border-box!important}
+.pf-save{display:block!important;width:100%!important;margin:0 0 16px!important;padding:13px!important;border-radius:14px!important;text-align:center}
+.pf-info div{gap:14px}
+.pf-info span{white-space:nowrap;flex:none}
+.pf-info b{text-align:right;overflow-wrap:anywhere;min-width:0}
+#pf{align-items:stretch!important;justify-content:stretch!important;padding:0!important;background:var(--bg)!important}
+#pf.on{animation:pfIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfIn{from{opacity:0;transform:translateX(24px)}}
+#pf .pf-box{max-width:none!important;max-height:none!important;height:100%;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important}
+.pf-top2{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--bg);border-bottom:.5px solid var(--sep)}
+.pf-top2 b{font-size:17px;font-weight:700}
+.pf-top2 button{width:36px;height:36px;border:0;border-radius:50%;background:var(--seg);color:var(--blue);font-size:24px;line-height:1;padding:0 0 3px}
+.avm{position:fixed;top:60px;right:12px;z-index:27;min-width:180px;background:var(--card);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.5);overflow:hidden;transform-origin:top right;animation:avmIn .22s cubic-bezier(.2,.8,.2,1)}
+.avm[hidden]{display:none}
+@keyframes avmIn{from{opacity:0;transform:scale(.9)}}
+.avm button{display:block;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:16px;text-align:left;padding:13px 16px;border-bottom:.5px solid var(--sep)}
+.avm button:last-child{border-bottom:0}
+.avm button:active{background:var(--seg)}
+.fr-top .av{width:34px;height:34px;font-size:14px;border:0;margin:0}
+.rxw{padding-bottom:4px}
+.rxadd{border:0;background:var(--seg);border-radius:99px;padding:5px 9px;color:var(--sub);display:inline-flex;align-items:center;transition:transform .15s}
+.rxadd svg{width:17px;height:17px}
+.rxn{font-size:12.5px;color:var(--sub);padding:0 14px 8px;line-height:1.4}
+.rxpop{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px;animation:rxPop .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes rxPop{from{opacity:0;transform:scale(.85) translateY(-4px)}}
+.rxpop .rx{font-size:21px;padding:6px 10px}
+.rx{transition:transform .15s,background .2s}
+.rx:active{transform:scale(.92)}
+.fsub{margin:12px 2px;width:calc(100% - 4px)}
+.fp{content-visibility:auto;contain-intrinsic-size:1px 220px}
+.fp,.fthr,.fnode,.pf-it,.pf-wm,.fcat,.fnodeh,.fempty,.rxw{animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.fr-top button,.pf-gear,.fcomp button,.pf-comp button,.madm button,.fpf button,.btn,.pfs-list button,.pfs-grid button,.tb-row button{transition:transform .15s,background .2s,color .2s}
+.fr-top button:active,.pf-gear:active,.fcomp button:active,.pf-comp button:active,.madm button:active,.fpf button:active,.btn:active,.pfs-list button:active,.pfs-grid button:active,.tb-row button:active{transform:scale(.95)}
+.pfs-bg{animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -681,7 +717,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build c8ac5b0</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build b8353e4</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -865,6 +901,7 @@ body.adm .wrap{padding-bottom:110px}
   <button id="lkOk" style="margin-top:14px;background:var(--blue);color:#fff">Вставить</button>
   <button id="lkX" style="background:var(--seg);color:var(--blue)">Отмена</button>
 </div></div>
+<div class="avm" id="avm" hidden><button data-av="prof" type="button">Профиль</button><button data-av="set" type="button">Настройки</button></div>
 <div class="gj" id="ai"><div class="gj-box"><h2 id="aiT" style="margin:0 0 12px"></h2><input class="in" id="aiI" autocapitalize="off"><button id="aiOk" style="margin-top:14px;background:var(--blue);color:#fff">Готово</button><button id="aiX" style="background:var(--seg);color:var(--blue)">Отмена</button></div></div>
 <div class="gj" id="pf"><div class="pf-box" id="pfBox"></div></div>
 <div class="am" id="am"><div class="am-in">
@@ -1512,7 +1549,7 @@ body.adm .wrap{padding-bottom:110px}
   function fPfx(p){return p?'<i class="pfx" style="--c:'+(PFX[p]||'#8e8e93')+'">'+esc(p)+'</i>':''}
   function fCrumbs(a){return '<div class="fcr">'+a.map(function(x,i){return (i?'<span>›</span>':'')+(x.go?'<a data-go="'+x.go+'">'+esc(x.t)+'</a>':'<span>'+esc(x.t)+'</span>')}).join('')+'</div>'}
   function fNodeRow(n){
-    return '<div class="row fnode" data-go="node:'+n.id+'"><span class="fi" style="background:'+esc(n.color)+'">'+SVG0+(FIC[n.icon]||FIC.chat)+'</svg></span><div class="fm"><b>'+esc(n.title)+'</b><span>'+esc(n.descr)+'</span>'
+    return '<div class="row fnode" data-go="node:'+n.id+'"><span class="fi" style="background:'+esc(n.color)+'">'+SVG0+(FIC[n.icon]||FIC.chat)+'</svg></span><div class="fm"><b>'+esc(n.title)+'</b><span>'+(n.private?'Приватный':esc(n.descr))+'</span>'
       +(n.last?'<small>'+esc(n.last.title)+' · '+esc(n.last.name)+' · '+ago2(n.last.at)+'</small>':'<small>Пока нет тем</small>')
       +'</div><div class="fc"><b>'+n.threads+'</b>тем</div></div>';
   }
@@ -1680,7 +1717,7 @@ body.adm .wrap{padding-bottom:110px}
     var canAct=(fMe.admin||fMe.mod)&&a.id>0&&!pfIsSelf(a);
     var tab=(pfCur.a&&pfCur.a.id===a.id)?pfCur.tab:'wall';
     pfCur={a:a,tab:tab,data:null};
-    $('pfBox').innerHTML='<div class="pf-hero"'+(c?' style="--g:'+c+'"':'')+'>'+(canAct?pfActs(a):'')+'<div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
+    $('pfBox').innerHTML='<div class="pf-top2"><button id="pfBack" type="button">‹</button><b>Профиль</b><span style="width:36px"></span></div><div class="pf-hero"'+(c?' style="--g:'+c+'"':'')+'>'+(canAct?pfActs(a):'')+'<div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
       +'<div class="pf-stats2"><div><b id="pfMsg">–</b><span>сообщений</span></div><div><b id="pfRx">–</b><span>реакций</span></div></div>'
       +'<div class="pf-tabs" id="pfTabs">'+PF_TABS.map(function(t){return '<button data-pt="'+t[0]+'"'+(tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'
       +'<div class="pf-body" id="pfBody"><div class="pf-empty">Загрузка…</div></div>';
@@ -1704,11 +1741,11 @@ body.adm .wrap{padding-bottom:110px}
     if(!d){B.innerHTML='<div class="pf-empty">Загрузка…</div>';return}
     if(t==='wall'){
       var self=pfIsSelf(a),staff=fMe.admin||fMe.mod,h='';
-      if(!self)h+='<div class="pf-comp"><input id="wallIn" maxlength="500" placeholder="Написать на стене…"><button data-wsend="1" aria-label="Отправить">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>'+'</button></div>';
+      h+='<div class="pf-comp"><input id="wallIn" maxlength="500" placeholder="Написать на стене…"><button data-wsend="1" aria-label="Отправить">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>'+'</button></div>';
       var wl=d.wall||[];
       h+=wl.length?wl.map(function(w){
         var can=self||staff||(w.author&&w.author.id===fMe.id);
-        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh"><b>'+esc(w.author.name)+'</b><span>'+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
+        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh">'+fNm(w.author)+bdgFor(w.author)+'<span>'+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
       }).join(''):'<div class="pf-empty">На стене пока пусто</div>';
       B.innerHTML=h;
     }else if(t==='act'){
@@ -1738,14 +1775,20 @@ body.adm .wrap{padding-bottom:110px}
     openProfile({id:fMe.id,name:[tu.first_name,tu.last_name].filter(Boolean).join(' ')||'Вы',username:tu.username||'',photo_url:tu.photo_url||'',is_premium:!!tu.is_premium,is_admin:!!fMe.admin,is_mod:!!fMe.mod,badge_key:(myBadge&&myBadge.key)||'',badge_text:(myBadge&&myBadge.text)||'',badge_color:(myBadge&&myBadge.color)||'',name_color:'',first_seen:null,last_seen:null,posts:0,bio:''});
   }
   var RX=['👍','❤️','😂','😮','🔥','😢'];
+  var RXSMILE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>';
   function rxRow(p){
-    var m={};(p.reacts||[]).forEach(function(r){m[r.e]=r});
-    return '<div class="rxr">'+RX.map(function(e){var r=m[e]||{n:0,me:false};return '<button class="rx'+(r.me?' on':'')+'" data-rx="'+p.id+'|'+e+'">'+e+(r.n?'<b>'+r.n+'</b>':'')+'</button>'}).join('')+'</div>';
+    var chips=(p.reacts||[]).map(function(r){return '<button class="rx'+(r.me?' on':'')+'" data-rx="'+p.id+'|'+r.e+'">'+r.e+'<b>'+r.n+'</b></button>'}).join('');
+    var rn=p.rxn||{names:[],total:0};
+    var names=rn.names&&rn.names.length?'<div class="rxn">'+esc(rn.names.join(', '))+(rn.total>rn.names.length?' и '+(rn.total-rn.names.length)+' других':'')+'</div>':'';
+    return '<div class="rxw" data-pid="'+p.id+'"><div class="rxr">'+chips+'<button class="rxadd" data-rxp="'+p.id+'" aria-label="Реакция">'+RXSMILE+'</button></div>'+names+'</div>';
+  }
+  function rxPop(pid){
+    return '<div class="rxpop">'+RX.map(function(e){return '<button class="rx" data-rx="'+pid+'|'+e+'">'+e+'</button>'}).join('')+'</div>';
   }
   function fPostHTML(p){
     var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';if(a.id!=null)fAuthors[a.id]=a;
     if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
-    return '<div class="fp" id="fp'+p.id+'"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
+    return '<div class="fp" id="fp'+p.id+'"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+(a.posts?'<small>Сообщений: '+a.posts+'</small>':'')+'</div></div>'
       +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
       +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
       +rxRow(p)+'<div class="fpf"><button data-a="quote:'+p.id+'">Цитировать</button>'
@@ -1759,7 +1802,7 @@ body.adm .wrap{padding-bottom:110px}
       return;
     }
     var cats=[];fHome.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
-    L.innerHTML=cats.map(function(c){return '<div class="fcat">'+esc(c)+(fMe.admin?'<button class="fcatb" data-catedit="'+esc(c)+'">Изменить</button>':'')+'</div><div class="group">'+fHome.filter(function(n){return n.cat===c}).map(fNodeRow).join('')+'</div>'}).join('');
+    L.innerHTML=cats.map(function(c){return '<div class="fcat">'+esc(c)+(fMe.admin?'<button class="fcatb" data-catedit="'+esc(c)+'">Изменить</button>':'')+'</div><div class="group">'+fHome.filter(function(n){return n.cat===c&&!n.parent}).map(fNodeRow).join('')+'</div>'}).join('');
   }
   function fErr(msg){return '<div class="fempty">'+esc(msg)+'<br><br><button class="mini" data-retry="1">Повторить</button></div>'}
   function fComposeHTML(s){
@@ -1810,7 +1853,7 @@ body.adm .wrap{padding-bottom:110px}
         s.node=j.node;s.off=j.offset;
         $('fAct').style.visibility='visible';
         b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'+(fMe.admin?'<div class="fchips"><button data-nedit="1">Изменить раздел</button></div>':'')
-          +(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>')+fPager(j.total,j.offset,j.page);
+          +kidsHTML(j.node.id)+(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>')+fPager(j.total,j.offset,j.page);
       }else{
         var t=j.thread;s.off=j.offset;s.view=0;s.last=0;s.loaded=true;s.locked=t.locked;s.pinned=t.pinned;s.node=t.node;
         fPosts={};j.items.forEach(function(p){fPosts[p.id]=p});
@@ -1949,7 +1992,7 @@ body.adm .wrap{padding-bottom:110px}
     var s=fStack[fStack.length-1];
     if(s.v==='compose')fSubmit();
     else if(s.v==='nform')nodeSave();
-    else if(s.v==='home')openMyProfile();
+    else if(s.v==='home')avmToggle();
     else if(s.v==='node'&&s.node){
       if(s.node.staff_only&&!(fMe.admin||fMe.mod)){toast('В этом разделе темы создаёт только администрация');return}
       fGo('compose',null,{mode:'new',node:s.id});
@@ -1957,6 +2000,30 @@ body.adm .wrap{padding-bottom:110px}
   });
   $('fReply').addEventListener('click',function(){var s=fStack[fStack.length-1];fGo('compose',null,{mode:'reply',thread:s.id,quote:null})});
 
+  /* ===== версия 2: профиль-экран, меню аватарки, подразделы, приватные ===== */
+  function kidsHTML(id){
+    var kids=fHome.filter(function(n){return n.parent===id});
+    var staff=fMe.admin||fMe.mod,h='';
+    if(kids.length)h+='<div class="fcat">Разделы</div><div class="group">'+kids.map(fNodeRow).join('')+'</div>';
+    if(staff)h+='<button class="btn sec fsub" data-subnew="'+id+'" type="button">＋ Раздел внутри</button>';
+    return h;
+  }
+  function avmToggle(){var m=$('avm');if(m.hidden)m.hidden=false;else m.hidden=true}
+  function avmHide(){$('avm').hidden=true}
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#avm')||e.target.closest('#fAct'))return;
+    if(!$('avm').hidden)avmHide();
+  });
+  $('avm').addEventListener('click',function(e){
+    var b=e.target.closest('[data-av]');if(!b)return;
+    avmHide();
+    if(b.dataset.av==='prof')openMyProfile();
+    else if(fMe.admin)amOpen();
+    else toast('Настроек пока нет');
+  });
+  $('pfBox').addEventListener('click',function(e){
+    if(e.target.closest('#pfBack'))$('pf').classList.remove('on');
+  });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
   function nodeFormHTML(s){
@@ -1965,10 +2032,10 @@ body.adm .wrap{padding-bottom:110px}
       return '<div class="lab">Название категории</div><div class="card"><input class="in" id="ncName" maxlength="40" value="'+esc(s.cat)+'"></div>'
         +'<button class="btn" id="ncDel" style="background:var(--seg);color:var(--red);box-shadow:none;margin-top:16px">Удалить категорию со всеми разделами</button>';
     }
-    var col=n.color||'#0a84ff',ico=n.icon||'chat',cur=n.cat||(cats[0]||'');
+    var pnn=s.parent?(fHome.filter(function(x){return x.id===s.parent})[0]||{}):{};var col=n.color||'#0a84ff',ico=n.icon||'chat',cur=n.cat||pnn.cat||(cats[0]||'');
     var opts=cats.map(function(c){return '<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'<option value="__new__">＋ Новая категория</option>';
     var h='<div class="lab">Категория</div><div class="card"><select class="sel" id="nfCat">'+opts+'</select><input class="in" id="nfCatNew" maxlength="40" placeholder="Название новой категории" style="display:none"></div>';
-    h+='<div class="lab">Раздел</div><div class="card"><input class="in" id="nfTitle" maxlength="60" placeholder="Название раздела" value="'+esc(n.title||'')+'"><input class="in" id="nfDescr" maxlength="140" placeholder="Описание" value="'+esc(n.descr||'')+'"><label class="sw"><span>Темы создаёт только администрация</span><input type="checkbox" id="nfStaff"'+(n.staff_only?' checked':'')+'><i></i></label></div>';
+    h+='<div class="lab">Раздел</div><div class="card"><input class="in" id="nfTitle" maxlength="60" placeholder="Название раздела" value="'+esc(n.title||'')+'"><input class="in" id="nfDescr" maxlength="140" placeholder="Описание" value="'+esc(n.descr||'')+'"><label class="sw"><span>Темы создаёт только администрация</span><input type="checkbox" id="nfStaff"'+(n.staff_only?' checked':'')+'><i></i></label><label class="sw"><span>Приватный раздел</span><input type="checkbox" id="nfPriv"'+(n.private?' checked':'')+'><i></i></label></div>';
     h+='<div class="lab">Цвет</div><div class="cols">'+COLS.map(function(c){return '<button type="button" class="cs'+(c===col?' on':'')+'" data-cv="'+c+'" style="background:'+c+'"></button>'}).join('')+'</div>';
     h+='<div class="lab">Иконка</div><div class="icg">'+Object.keys(FIC).map(function(k){return '<button type="button" class="ic'+(k===ico?' on':'')+'" data-ic="'+k+'" title="'+k+'">'+SVG0+FIC[k]+'</svg></button>'}).join('')+'</div>';
     h+='<input type="hidden" id="nfColor" value="'+col+'"><input type="hidden" id="nfIcon" value="'+ico+'">';
@@ -1986,7 +2053,7 @@ body.adm .wrap{padding-bottom:110px}
       var sel=$('nfCat').value,cat=(sel==='__new__'?$('nfCatNew').value:sel).trim(),title=$('nfTitle').value.trim();
       if(cat.length<2){toast('Укажи категорию');return}
       if(title.length<2){toast('Название раздела слишком короткое');return}
-      body={action:'node_save',id:s.mode==='edit'?s.node.id:0,cat:cat,title:title,descr:$('nfDescr').value.trim(),color:$('nfColor').value,icon:$('nfIcon').value,staff_only:$('nfStaff').checked};
+      body={action:'node_save',id:s.mode==='edit'?s.node.id:0,parent:s.parent||null,cat:cat,title:title,descr:$('nfDescr').value.trim(),color:$('nfColor').value,icon:$('nfIcon').value,staff_only:$('nfStaff').checked,private:$('nfPriv').checked};
     }
     btn.disabled=true;
     fApi(body).then(function(j){
@@ -2054,11 +2121,15 @@ body.adm .wrap{padding-bottom:110px}
     }
     var s=fStack[fStack.length-1];
     if(e.target.closest('[data-retry]')){fRender(0);return}
+    var ra=e.target.closest('[data-rxp]');
+    if(ra){var rw=ra.closest('.rxw'),ex=rw&&rw.querySelector('.rxpop');if(ex){ex.remove()}else if(rw){rw.insertAdjacentHTML('beforeend',rxPop(+ra.dataset.rxp))}return}
+    var sn=e.target.closest('[data-subnew]');
+    if(sn){fGo('nform',null,{mode:'new',parent:+sn.dataset.subnew});return}
     var rx=e.target.closest('[data-rx]');
     if(rx){var kv=rx.dataset.rx.split('|'),pid=+kv[0],pp=fPosts[pid];
       fApi({action:'react',post_id:pid,emoji:kv[1]}).then(function(j){
         if(!j.ok){toast(j.error||'ошибка');return}
-        if(pp){pp.reacts=j.reacts;var el=document.getElementById('fp'+pid);var box=el&&el.querySelector('.rxr');if(box)box.outerHTML=rxRow(pp)}
+        if(pp){pp.reacts=j.reacts;pp.rxn=j.rxn;var el=document.getElementById('fp'+pid);var box=el&&el.querySelector('.rxw');if(box)box.outerHTML=rxRow(pp)}
       }).catch(fail);return}
     var pg=e.target.closest('[data-pg]');
     if(pg&&!pg.disabled){s.off=Math.max(0,+pg.dataset.pg);fRender(0);$('fBody').scrollTop=0;return}
