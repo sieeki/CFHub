@@ -493,6 +493,25 @@ body.adm .wrap{padding-bottom:110px}
 .madm{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px 10px;border-top:.5px solid var(--sep)}
 .madm button{border:0;background:var(--seg);color:var(--sub);font:inherit;font-size:12px;font-weight:600;padding:5px 9px;border-radius:9px}
 .madm button:active{opacity:.6}
+.pf-acts{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 16px;justify-content:center}
+.pf-acts button{border:0;background:var(--seg);color:var(--blue);font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:11px}
+.pf-sub{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 16px;justify-content:center}
+.pf-sub[hidden]{display:none}
+.pf-sub button{border:0;background:var(--card);color:var(--text);font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;letter-spacing:.4px;text-transform:uppercase;border:1px solid color-mix(in srgb,var(--a,#888) 50%,transparent);color:var(--a,var(--text))}
+.pf-sub button.off{color:var(--green);border-color:transparent;text-transform:none;letter-spacing:0}
+.pf-sub .cs{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid transparent}
+.pf-sub .cols{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pf-box{position:relative}
+.pf-gear{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:2px;border:0;height:34px;padding:0 10px 0 9px;border-radius:99px;background:rgba(0,0,0,.45);color:#c77dff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pf-gear svg{width:17px;height:17px}
+.pf-gear .pf-car{width:10px;height:10px;margin-left:2px;opacity:.9}
+.pf-menu{margin:4px 14px 0 auto;width:230px;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pf-menu[hidden]{display:none}
+.pf-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:15px;padding:13px 14px;text-align:left;border-bottom:.5px solid var(--sep)}
+.pf-menu button:last-child{border-bottom:0}
+.pf-menu button span{color:var(--sub);font-size:18px}
+.pf-menu button:active{background:var(--seg)}
+.pf-gear{width:auto!important;min-width:0!important;left:auto!important;margin:0!important;max-width:none!important}
 </style>
 </head>
 <body>
@@ -526,7 +545,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build feb7c9f</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 7709e5f</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1065,6 +1084,7 @@ body.adm .wrap{padding-bottom:110px}
     return '<span class="adm-b k-'+(d.k||'x')+'" style="--a:'+d.a+';--b:'+d.b+'"><svg viewBox="0 0 24 24">'+ic+'</svg><em>'+esc(d.l)+'</em></span>';
   }
   function bdgFor(c){
+    if(c.badge_key&&!c.is_bot)return bdgHTML(bdgData(c.badge_key,c.badge_text,c.badge_color));
     if(c.is_bot)return bdgHTML({k:'bot',l:'БОТ',a:'#8e8cff',b:'#5e5ce6',i:'chat'});
     if(c.is_admin)return bdgHTML(bdgData(c.badge_key||'admin',c.badge_text,c.badge_color));
     if(c.is_mod)return bdgHTML(MODB);
@@ -1414,6 +1434,7 @@ body.adm .wrap{padding-bottom:110px}
   var fAuthors={};
   function roleCol(a){
     if(!a)return '';
+    if(a.name_color)return a.name_color;
     if(a.is_bot)return '#8e8cff';
     if(a.is_admin){return bdgData(a.badge_key||'admin',a.badge_text,a.badge_color).a}
     if(a.is_mod)return '#30d158';
@@ -1421,11 +1442,61 @@ body.adm .wrap{padding-bottom:110px}
   }
   function fNm(a){var c=roleCol(a);return '<span class="gn"'+(c?' style="--g:'+c+'"':'')+'>'+esc(a.name||'Пользователь')+'</span>'}
   function fmtDay(ts){return ts?new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'—'}
+  var pfUser=null;
+  function pfActs(a){
+    pfUser=a;
+    var COLS2=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
+    var GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
+    var CARET='<svg class="pf-car" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>';
+    var h='<button class="pf-gear" id="pfGear" aria-label="Настройки">'+GEAR+CARET+'</button>';
+    h+='<div class="pf-menu" id="pfMenu" hidden>';
+    h+='<button data-pa="mute">Ограничить<span>›</span></button>';
+    if(fMe.admin){
+      h+='<button data-pa="mod">'+(a.is_mod?'Снять модерку':'Выдать модерку')+'</button>';
+      h+='<button data-pa="badge">Бейдж<span>›</span></button>';
+      h+='<button data-pa="color">Цвет ника<span>›</span></button>';
+    }
+    h+='</div>';
+    h+='<div class="pf-sub" id="pfMute" hidden><button data-pm="minutes:15">15 мин</button><button data-pm="minutes:60">1 ч</button><button data-pm="minutes:1440">24 ч</button><button data-pm="minutes:10080">7 дн</button><button data-pm="forever">Навсегда</button><button data-pm="off" class="off">Снять</button></div>';
+    if(fMe.admin){
+      h+='<div class="pf-sub" id="pfBadge" hidden>'+BADGES.map(function(b){return '<button data-pb="'+b.k+'" style="--a:'+b.a+';--b:'+b.b+'">'+esc(b.l)+'</button>'}).join('')+'<button data-pb="none" class="off">Без бейджа</button></div>';
+      h+='<div class="pf-sub" id="pfColor" hidden><div class="cols">'+COLS2.map(function(c){return '<button data-pc="'+c+'" class="cs" style="background:'+c+'"></button>'}).join('')+'<button data-pc="none" class="cs" style="background:linear-gradient(135deg,#888,#444)"></button></div></div>';
+    }
+    return h;
+  }
+  function pfCall(body){body.initData=tg.initData;return lockCall(body)}
+  $('pfBox').addEventListener('click',function(e){
+    var t=e.target,a=pfUser;if(!a)return;
+    var pa=t.closest('[data-pa]'),pm=t.closest('[data-pm]'),pb=t.closest('[data-pb]'),pc=t.closest('[data-pc]');
+    var gb=t.closest('#pfGear');
+    if(gb){$('pfMenu').hidden=!$('pfMenu').hidden;return}
+    if(pa){
+      var k=pa.dataset.pa;
+      if(k==='mute'){$('pfMute').hidden=!$('pfMute').hidden;return}
+      if(k==='badge'){$('pfBadge').hidden=!$('pfBadge').hidden;return}
+      if(k==='color'){$('pfColor').hidden=!$('pfColor').hidden;return}
+      if(k==='mod'){pfCall({action:'mod_set',tg_id:a.id,on:!a.is_mod}).then(function(j){if(j.error){toast(j.error);return}a.is_mod=!!j.mod;toast(j.mod?'Выдана модерка':'Модерка снята');openProfile(a)}).catch(fail);return}
+    }
+    if(pm){
+      var v=pm.dataset.pm.split(':'),mode=v[0],mins=+v[1]||0;
+      pfCall({action:'mute_set',tg_id:a.id,mode:mode,minutes:mins}).then(function(j){if(j.error){toast(j.error);return}toast('Ограничение обновлено');$('pfMute').hidden=true}).catch(fail);return;
+    }
+    if(pb){
+      var key=pb.dataset.pb==='none'?'':pb.dataset.pb;
+      pfCall({action:'user_badge',tg_id:a.id,key:key}).then(function(j){if(j.error){toast(j.error);return}a.badge_key=key;toast('Бейдж сохранён');openProfile(a)}).catch(fail);return;
+    }
+    if(pc){
+      var col=pc.dataset.pc==='none'?'':pc.dataset.pc;
+      pfCall({action:'name_color',tg_id:a.id,color:col}).then(function(j){if(j.error){toast(j.error);return}a.name_color=col;toast('Цвет сохранён');openProfile(a)}).catch(fail);return;
+    }
+  });
   function openProfile(a){
     var c=roleCol(a)||'#0a84ff';
-    $('pfBox').innerHTML='<div class="pf-hero" style="--g:'+c+'"><div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
+    var pfAct=((fMe.admin||fMe.mod)&&a.id>0&&a.id!==fMe.id)?pfActs(a):'',pfIx=pfAct.indexOf('<div class="pf-menu"'),pfGear=pfIx>=0?pfAct.slice(0,pfIx):'',pfRest=pfIx>=0?pfAct.slice(pfIx):'';
+    $('pfBox').innerHTML='<div class="pf-hero" style="--g:'+c+'">'+pfGear+'<div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
       +'<div class="pf-info"><div><span>Регистрация</span><b>'+fmtDay(a.first_seen)+'</b></div><div><span>Активность</span><b>'+(a.last_seen?ago2(a.last_seen):'—')+'</b></div></div>'
-      +'<div class="pf-stats"><div><b>'+(a.posts||0)+'</b><span>сообщений</span></div></div>';
+      +'<div class="pf-stats"><div><b>'+(a.posts||0)+'</b><span>сообщений</span></div></div>'
+      +pfRest;
     $('pf').classList.add('on');
   }
   function fPostHTML(p){
