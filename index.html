@@ -449,6 +449,15 @@ body.adm .wrap{padding-bottom:110px}
 .adm-b svg path[fill="none"]{stroke:currentColor}
 .adm-b em{font-style:normal}
 @media (prefers-reduced-motion:reduce){.adm-b::after,.adm-b svg{animation:none!important}}
+.fr-bar{max-height:0;opacity:0;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .3s}
+.fr-bar.show{max-height:320px;opacity:1}
+.fr-tb{max-height:0;opacity:0;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .3s;padding-top:0;padding-bottom:0}
+.fr-tb.show{max-height:160px;opacity:1;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.cbx{position:relative;margin:8px 0}
+.cbx pre{margin:0;padding:34px 12px 12px;background:var(--seg);border-radius:12px;overflow-x:auto;white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.45}
+.cpy{position:absolute;top:6px;right:6px;z-index:1;border:0;background:var(--card);color:var(--blue);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px}
+.fed pre,.rt pre{margin:8px 0;padding:10px 12px;background:var(--seg);border-radius:12px;overflow-x:auto;white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.fr-bar,.fr-tb{transition:none}}
 </style>
 </head>
 <body>
@@ -482,7 +491,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 3003574</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ef4764a</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -633,11 +642,11 @@ body.adm .wrap{padding-bottom:110px}
 <div class="fr" id="fr">
   <div class="fr-top"><button id="fBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="fTitle">Форум</b><button id="fAct" aria-label="Действие" style="visibility:hidden"></button></div>
   <div class="fr-body" id="fBody"></div>
-  <div class="fr-bar" id="fBar" style="display:none">
+  <div class="fr-bar" id="fBar">
     <button class="btn" id="fReply" style="margin:0">Ответить</button>
     <div class="flk" id="fLocked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Тема закрыта</span></div>
   </div>
-  <div class="fr-tb" id="fTb" style="display:none">
+  <div class="fr-tb" id="fTb">
     <div class="tb-col" id="tbCol">
       <button data-col="#ff453a" style="background:#ff453a"></button><button data-col="#ff9f0a" style="background:#ff9f0a"></button><button data-col="#30d158" style="background:#30d158"></button><button data-col="#0a84ff" style="background:#0a84ff"></button><button data-col="#bf5af2" style="background:#bf5af2"></button><button data-col="#8e8e93" style="background:#8e8e93"></button>
     </div>
@@ -650,7 +659,7 @@ body.adm .wrap{padding-bottom:110px}
       <button data-c="insertUnorderedList" data-q="insertUnorderedList" aria-label="Список"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
       <button data-c="insertOrderedList" data-q="insertOrderedList" aria-label="Нумерация">1.</button>
       <button data-c="quote" aria-label="Цитата"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17c0-4 1-7 4-9M14 17c0-4 1-7 4-9"/></svg></button>
-      <button data-c="color" aria-label="Цвет текста"><span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff453a,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff453a);display:block"></span></button><i class="tb-sep"></i>
+      <button data-c="code" aria-label="Блок кода"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button><button data-c="color" aria-label="Цвет текста"><span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff453a,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff453a);display:block"></span></button><i class="tb-sep"></i>
       <button data-c="link" aria-label="Ссылка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.700l1-1"/></svg></button>
       <button data-c="image" aria-label="Фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><i class="tb-sep"></i>
       <button data-c="undo" aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
@@ -1229,7 +1238,7 @@ body.adm .wrap{padding-bottom:110px}
   /* чистка HTML на странице (сервер чистит так же, это вторая линия защиты) */
   function cleanDom(html){
     var doc=new DOMParser().parseFromString('<body>'+html,'text/html');
-    var OK={P:1,BR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,DEL:1,H2:1,H3:1,BLOCKQUOTE:1,UL:1,OL:1,LI:1,DIV:1,SPAN:1,A:1,IMG:1,HR:1,FONT:1};
+    var OK={PRE:1,CODE:1,P:1,BR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,DEL:1,H2:1,H3:1,BLOCKQUOTE:1,UL:1,OL:1,LI:1,DIV:1,SPAN:1,A:1,IMG:1,HR:1,FONT:1};
     var DROP={SCRIPT:1,STYLE:1,IFRAME:1,OBJECT:1,EMBED:1,SVG:1,MATH:1,TEMPLATE:1,TEXTAREA:1,SELECT:1,BUTTON:1,FORM:1,NOSCRIPT:1};
     (function walk(n){
       [].slice.call(n.childNodes).forEach(function(c){
@@ -1281,12 +1290,13 @@ body.adm .wrap{padding-bottom:110px}
     var cur=Math.floor(off/page)+1;
     return '<div class="fpg"><button data-pg="'+(off-page)+'"'+(cur<=1?' disabled':'')+'>‹</button><span>Стр. '+cur+' из '+pages+'</span><button data-pg="'+(off+page)+'"'+(cur>=pages?' disabled':'')+'>›</button></div>';
   }
+  function wrapCode(h){return h.replace(/<pre>/g,'<div class="cbx"><button class="cpy" type="button">Копировать</button><pre>').replace(/<\/pre>/g,'</pre></div>')}
   function fPostHTML(p){
     var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';
     if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
     return '<div class="fp"><div class="fph">'+fAv(a)+'<div class="fpn"><div class="nm">'+esc(a.name)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
       +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
-      +'<div class="fpt rt">'+q+cleanDom(p.body)+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
+      +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
       +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(p.liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes||'Нравится')+'</span></button><button data-a="quote:'+p.id+'">Цитировать</button>'
       +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
       +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div></div>';
@@ -1318,10 +1328,10 @@ body.adm .wrap{padding-bottom:110px}
   }
   function fBarSync(){
     var s=fStack[fStack.length-1],bar=$('fBar');
-    $('fTb').style.display=s.v==='compose'?'block':'none';
-    if(s.v!=='thread'||!s.loaded){bar.style.display='none';return}
+    $('fTb').classList.toggle('show',s.v==='compose');
+    if(s.v!=='thread'||!s.loaded){bar.classList.remove('show');return}
     var lock=s.locked&&!(fMe.admin||fMe.mod);
-    bar.style.display='block';$('fReply').style.display=lock?'none':'block';$('fLocked').style.display=lock?'flex':'none';
+    bar.classList.add('show');$('fReply').style.display=lock?'none':'block';$('fLocked').style.display=lock?'flex':'none';
   }
   function fRender(dir){
     var s=fStack[fStack.length-1],tok=++fTok,b=$('fBody'),title='Форум',act='',pill=false;
@@ -1418,6 +1428,7 @@ body.adm .wrap{padding-bottom:110px}
       var q='';try{q=(document.queryCommandValue('formatBlock')||'').toLowerCase()}catch(e3){}
       ex('formatBlock',q==='blockquote'?'p':'blockquote');
     }
+    else if(c==='code'){var cd='';try{cd=(document.queryCommandValue('formatBlock')||'').toLowerCase()}catch(e4){}ex('formatBlock',cd==='pre'?'p':'pre')}
     else if(c==='color')$('tbCol').classList.toggle('on');
     else if(c==='link'){$('lkUrl').value='https://';$('lk').classList.add('on')}
     else if(c==='image')$('fFile').click();
@@ -1452,6 +1463,13 @@ body.adm .wrap{padding-bottom:110px}
     }).catch(fail);
   });
 
+  $('fBody').addEventListener('paste',function(e){
+    if(e.target.id!=='fEd')return;
+    e.preventDefault();
+    var html=e.clipboardData.getData('text/html'),txt=e.clipboardData.getData('text/plain');
+    if(html){document.execCommand('insertHTML',false,cleanDom(html))}
+    else{document.execCommand('insertText',false,txt)}
+  });
   /* --- отправка --- */
   function fSubmit(){
     var s=fStack[fStack.length-1],ed=edEl();if(!ed||s.v!=='compose')return;
@@ -1566,6 +1584,14 @@ body.adm .wrap{padding-bottom:110px}
     },350);
   });
   $('fBody').addEventListener('click',function(e){
+    var cp=e.target.closest('.cpy');
+    if(cp){
+      var pre=cp.parentNode.querySelector('pre'),txt=pre?pre.textContent:'';
+      var done=function(){toast('Скопировано');cp.textContent='Готово ✓';setTimeout(function(){cp.textContent='Копировать'},1500)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){})}
+      else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e5){}ta.remove()}
+      return;
+    }
     var s=fStack[fStack.length-1];
     if(e.target.closest('[data-retry]')){fRender(0);return}
     var pg=e.target.closest('[data-pg]');
