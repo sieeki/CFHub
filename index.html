@@ -464,6 +464,23 @@ body.adm .wrap{padding-bottom:110px}
 .cbx pre{background:#1c1c1e;color:#e6e6e6;border-radius:0 0 12px 12px;padding:10px 12px 12px}
 .cbx code{font-family:inherit}
 .hl-kw{color:#ff7ab2}.hl-st{color:#b5f29a}.hl-cm{color:#7f8c8d;font-style:italic}.hl-nm{color:#ffb86b}.hl-fn{color:#6aa9ff}.hl-tg{color:#ff7ab2}
+.gn{color:var(--g,inherit);text-shadow:0 0 12px color-mix(in srgb,var(--g,transparent) 60%,transparent);font-weight:600}
+.fprof{cursor:pointer}
+.pf-box{width:100%;max-width:370px;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pg .35s cubic-bezier(.2,.8,.2,1)}
+.pf-hero{position:relative;padding:26px 20px 20px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--g) 55%,#000) 0%,#000 75%)}
+.pf-av{display:flex;justify-content:center}
+.pf-av .av{width:84px;height:84px;font-size:32px;border:3px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pf-nm{font-size:22px;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.pf-nm .gn{font-size:22px}
+.pf-bd{margin-top:10px;display:flex;justify-content:center}
+.pf-info{margin:14px;background:rgba(255,255,255,.05);border-radius:18px;padding:4px 16px}
+.pf-info div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:.5px solid rgba(255,255,255,.08);font-size:15px}
+.pf-info div:last-child{border-bottom:0}
+.pf-info span{color:var(--sub)}
+.pf-stats{display:flex;justify-content:center;padding:6px 14px 18px}
+.pf-stats div{text-align:center;min-width:120px}
+.pf-stats b{display:block;font-size:24px}
+.pf-stats span{color:var(--sub);font-size:13px}
 </style>
 </head>
 <body>
@@ -497,7 +514,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 8d4ed3e</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build f620f9e</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -681,6 +698,7 @@ body.adm .wrap{padding-bottom:110px}
   <button id="lkOk" style="margin-top:14px;background:var(--blue);color:#fff">Вставить</button>
   <button id="lkX" style="background:var(--seg);color:var(--blue)">Отмена</button>
 </div></div>
+<div class="gj" id="pf"><div class="pf-box" id="pfBox"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1286,9 +1304,9 @@ body.adm .wrap{padding-bottom:110px}
       +'</div><div class="fc"><b>'+n.threads+'</b>тем</div></div>';
   }
   function fThRow(t){
-    var a=t.author||{name:'—'},l=t.last||a;
+    var a=t.author||{name:'—'},l=t.last||a;if(a.id!=null)fAuthors[a.id]=a;
     return '<div class="row fthr" data-go="thread:'+t.id+'">'+fAv(a)+'<div class="fm"><b>'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</b>'
-      +'<small>'+esc(a.name)+' · '+ago2(t.created_at)+' · посл. '+esc(l.name)+', '+ago2(t.last_at)+'</small></div>'
+      +'<small><span class="gn"'+(roleCol(a)?' style="--g:'+roleCol(a)+'"':'')+'>'+esc(a.name)+'</span> · '+ago2(t.created_at)+' · посл. '+esc(l.name)+', '+ago2(t.last_at)+'</small></div>'
       +'<div class="fc"><b>'+t.replies+'</b>ответов<br><em>'+t.views+' просм.</em></div></div>';
   }
   function fPager(total,off,page){
@@ -1357,10 +1375,27 @@ body.adm .wrap{padding-bottom:110px}
       return '<div class="cbx"><div class="cbh"><span class="cbl">'+lbl+'</span><button class="cpy" type="button">Копировать</button></div><pre><code>'+hlCode(code,lang)+'</code></pre></div>';
     });
   }
+  var fAuthors={};
+  function roleCol(a){
+    if(!a)return '';
+    if(a.is_bot)return '#8e8cff';
+    if(a.is_admin){return bdgData(a.badge_key||'admin',a.badge_text,a.badge_color).a}
+    if(a.is_mod)return '#30d158';
+    return '';
+  }
+  function fNm(a){var c=roleCol(a);return '<span class="gn"'+(c?' style="--g:'+c+'"':'')+'>'+esc(a.name||'Пользователь')+'</span>'}
+  function fmtDay(ts){return ts?new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'—'}
+  function openProfile(a){
+    var c=roleCol(a)||'#0a84ff';
+    $('pfBox').innerHTML='<div class="pf-hero" style="--g:'+c+'"><div class="pf-av">'+fAv(a)+'</div><div class="pf-nm">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="pf-bd">'+bdgFor(a)+'</div></div>'
+      +'<div class="pf-info"><div><span>Регистрация</span><b>'+fmtDay(a.first_seen)+'</b></div><div><span>Активность</span><b>'+(a.last_seen?ago2(a.last_seen):'—')+'</b></div></div>'
+      +'<div class="pf-stats"><div><b>'+(a.posts||0)+'</b><span>сообщений</span></div></div>';
+    $('pf').classList.add('on');
+  }
   function fPostHTML(p){
-    var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';
+    var a=p.author||{},mine=a.id===fMe.id,staff=fMe.admin||fMe.mod,q='';if(a.id!=null)fAuthors[a.id]=a;
     if(p.quote)q='<div class="rq"><b>'+esc(p.quote.name||'Цитата')+'</b><span>'+esc(p.quote.text)+'</span></div>';
-    return '<div class="fp"><div class="fph">'+fAv(a)+'<div class="fpn"><div class="nm">'+esc(a.name)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
+    return '<div class="fp"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+'<small>Сообщений: '+(a.posts||0)+'</small></div></div>'
       +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
       +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
       +'<div class="fpf"><button data-a="like:'+p.id+'" class="'+(p.liked?'on':'')+'">'+F_THUMB+'<span>'+(p.likes||'Нравится')+'</span></button><button data-a="quote:'+p.id+'">Цитировать</button>'
@@ -1536,6 +1571,7 @@ body.adm .wrap{padding-bottom:110px}
     if(html){document.execCommand('insertHTML',false,cleanDom(html))}
     else{document.execCommand('insertText',false,txt)}
   });
+  $('pf').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
   /* --- отправка --- */
   function fSubmit(){
     var s=fStack[fStack.length-1],ed=edEl();if(!ed||s.v!=='compose')return;
@@ -1650,6 +1686,8 @@ body.adm .wrap{padding-bottom:110px}
     },350);
   });
   $('fBody').addEventListener('click',function(e){
+    var pr=e.target.closest('.fprof');
+    if(pr){var au=fAuthors[pr.dataset.prof];if(au)openProfile(au);return}
     var cp=e.target.closest('.cpy');
     if(cp){
       var pre=cp.closest('.cbx').querySelector('pre'),txt=pre?pre.textContent:'';
