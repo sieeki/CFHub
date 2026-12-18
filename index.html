@@ -729,6 +729,32 @@ body.adm .wrap{padding-bottom:110px}
 .pf-bgrow{display:flex;gap:8px;margin-bottom:16px}
 .pf-bgrow .pf-save{flex:1;margin:0!important}
 .pf-ghost{background:var(--seg)!important;color:var(--text)!important}
+.rec{margin:12px 0;background:var(--card);border-radius:18px;padding:14px;border:.5px solid color-mix(in srgb,var(--sep) 60%,transparent)}
+.rec-h{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.rec-crit{font-size:15px;line-height:1.45;white-space:pre-wrap;margin-bottom:12px}
+.rec-q{margin-bottom:12px}
+.rec-ql{font-size:14px;font-weight:600;margin-bottom:6px}
+.rec-in{width:100%;min-height:64px;border:0;border-radius:12px;background:var(--seg);color:var(--text);font:inherit;font-size:15px;padding:10px;box-sizing:border-box;resize:none;outline:none;-webkit-user-select:text;user-select:text}
+.rec-o{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--seg);margin-bottom:6px;font-size:15px}
+.rec-o input{accent-color:var(--blue)}
+.rec-go{width:100%;margin-top:4px}
+.rec-st{font-size:14px;color:var(--sub);margin-top:6px}
+.rec-app{background:var(--seg);border-radius:14px;padding:12px;margin-bottom:10px}
+.rec-ah{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
+.rec-ah span{font-size:12px;color:var(--sub)}
+.rec-ans{margin-bottom:8px}
+.rec-ans span{display:block;font-size:12px;color:var(--sub)}
+.rec-ans b{font-size:15px;font-weight:500;white-space:pre-wrap;word-break:break-word}
+.rec-acts{display:flex;gap:8px;margin-top:8px}
+.rec-acts .btn{flex:1;margin:0}
+.rec-ok{background:var(--green)!important}
+.rec-no{background:var(--red)!important}
+.qrow{background:var(--seg);border-radius:14px;padding:10px;margin-bottom:10px}
+.qrow .qq{margin:0}
+.qr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.qr2 .sel{flex:1;min-width:120px}
+.qreq{font-size:13px;color:var(--sub);display:flex;gap:4px;align-items:center}
+.qdel{border:0;background:none;color:var(--red);font:inherit;font-size:14px;padding:6px}
 </style>
 </head>
 <body>
@@ -763,7 +789,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 59df58d</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 8f33734</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1933,7 +1959,7 @@ body.adm .wrap{padding-bottom:110px}
     if(dir){b.classList.remove('fin-r','fin-l');void b.offsetWidth;b.classList.add(dir>0?'fin-r':'fin-l');b.scrollTop=0}
     fBarSync();
     if(s.v==='compose'){b.innerHTML=fComposeHTML(s);edInit(s);return}
-    if(s.v==='nform'){b.innerHTML=nodeFormHTML(s);return}
+    if(s.v==='nform'){b.innerHTML=nodeFormHTML(s);recEdInit(s);return}
     b.innerHTML='<div class="fempty">Загрузка…</div>';
     var rb=s.v==='home'?{action:'home'}:(s.v==='node'?{action:'threads',node_id:s.id,offset:s.off||0}:{action:'thread',id:s.id,offset:s.off||0,last:s.last?1:0,view:s.view?1:0});
     var ckey=JSON.stringify(rb),hit=fCacheGet(ckey);
@@ -1948,7 +1974,8 @@ body.adm .wrap{padding-bottom:110px}
         s.node=j.node;s.off=j.offset;
         $('fAct').style.visibility='visible';
         b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'+(fMe.admin?'<div class="fchips"><button data-nedit="1">Изменить раздел</button></div>':'')
-          +kidsHTML(j.node.id)+(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>')+fPager(j.total,j.offset,j.page);
+          +recHTML(j)+kidsHTML(j.node.id)+(j.node.apps_for?'':(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>'))+fPager(j.total,j.offset,j.page);
+        if(j.node.apps_for)recApps(j.node.id);
       }else{
         var t=j.thread;s.off=j.offset;s.view=0;s.last=0;s.loaded=true;s.locked=t.locked;s.pinned=t.pinned;s.node=t.node;
         fPosts={};j.items.forEach(function(p){fPosts[p.id]=p});
@@ -2161,6 +2188,85 @@ body.adm .wrap{padding-bottom:110px}
     if(e.target.closest('#miniGo')){var a=miniA;closeMini();if(a)openProfile(a);return}
     if(e.target.id==='miniBg'||e.target.id==='mini')closeMini();
   });
+  /* ===== наборы с анкетой ===== */
+  var REC_ST={new:'на рассмотрении',accepted:'принята',rejected:'отклонена'};
+  function recHTML(j){
+    var n=j.node;
+    if(n.apps_for)return '<div class="rec"><div class="rec-h">Заявки</div><div id="recApps"><div class="fempty">Загрузка…</div></div></div>';
+    if(!n.recruit)return '';
+    var c=n.recruit_cfg||{},qs=c.questions||[],my=j.my||null;
+    var h='<div class="rec"><div class="rec-h">Набор</div>';
+    if(c.criteria)h+='<div class="rec-crit">'+esc(c.criteria)+'</div>';
+    if(my)h+='<div class="rec-st">Ваша заявка: <b>'+(REC_ST[my.status]||esc(my.status))+'</b></div>';
+    else if(c.open===false)h+='<div class="rec-st">Набор закрыт</div>';
+    else{
+      h+=qs.map(function(q){
+        var lab='<div class="rec-ql">'+esc(q.q)+(q.req?' *':'')+'</div>';
+        if(q.type==='choice')return '<div class="rec-q">'+lab+(q.opts||[]).map(function(o){return '<label class="rec-o"><input type="radio" name="rq'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div>';
+        return '<div class="rec-q">'+lab+'<textarea class="rec-in" data-qid="'+q.id+'" maxlength="1000"></textarea></div>';
+      }).join('');
+      h+='<button class="btn rec-go" data-recsend="'+n.id+'" type="button">Отправить заявку</button>';
+    }
+    return h+'</div>';
+  }
+  function recSend(nid){
+    var s=fStack[fStack.length-1],qs=(s.node&&s.node.recruit_cfg&&s.node.recruit_cfg.questions)||[],ans={};
+    for(var i=0;i<qs.length;i++){
+      var q=qs[i],v='';
+      if(q.type==='choice'){var r=document.querySelector('input[name="rq'+q.id+'"]:checked');v=r?r.value:''}
+      else{var t=document.querySelector('textarea[data-qid="'+q.id+'"]');v=t?t.value.trim():''}
+      if(q.req&&!v){toast('Ответьте на вопрос: '+q.q);return}
+      ans[q.id]=v;
+    }
+    fApi({action:'rec_apply',node_id:nid,answers:ans}).then(function(j){
+      if(!j.ok){toast(j.error||'Не получилось');return}
+      toast('Заявка отправлена');fRender(0);
+    }).catch(fail);
+  }
+  function recApps(nid){
+    fApi({action:'rec_apps',node_id:nid}).then(function(j){
+      var box=$('recApps');if(!box)return;
+      if(!j.ok){box.innerHTML='<div class="fempty">'+esc(j.error||'Не получилось загрузить')+'</div>';return}
+      if(!j.items.length){box.innerHTML='<div class="fempty">Заявок пока нет</div>';return}
+      var qmap={};(j.questions||[]).forEach(function(q){qmap[q.id]=q.q});
+      box.innerHTML=j.items.map(function(a){
+        var ans=Object.keys(a.answers||{}).map(function(k){return '<div class="rec-ans"><span>'+esc(qmap[k]||'Вопрос')+'</span><b>'+esc(a.answers[k]||'—')+'</b></div>'}).join('');
+        var act=a.status==='new'?'<div class="rec-acts"><button class="btn rec-ok" data-recdec="'+a.id+'|accepted" type="button">Принять</button><button class="btn rec-no" data-recdec="'+a.id+'|rejected" type="button">Отклонить</button></div>':'<div class="rec-st">'+(REC_ST[a.status]||esc(a.status))+'</div>';
+        return '<div class="rec-app"><div class="rec-ah">'+fNm(a.author)+'<span>'+ago2(a.created_at)+'</span></div>'+ans+act+'</div>';
+      }).join('');
+    }).catch(function(){var box=$('recApps');if(box)box.innerHTML='<div class="fempty">Нет связи</div>'});
+  }
+  function qRow(q){
+    q=q||{};
+    return '<div class="qrow" data-qrow data-id="'+esc(q.id||'')+'"><input class="in qq" maxlength="200" placeholder="Вопрос" value="'+esc(q.q||'')+'"><div class="qr2"><select class="sel qt"><option value="text"'+(q.type!=='choice'?' selected':'')+'>Текст</option><option value="choice"'+(q.type==='choice'?' selected':'')+'>Варианты (опрос)</option></select><label class="qreq"><input type="checkbox" class="qrq"'+(q.req?' checked':'')+'> обязательно</label><button type="button" class="qdel" data-qdel="1">Удалить</button></div><input class="in qo" maxlength="400" placeholder="Варианты через запятую" value="'+esc((q.opts||[]).join(', '))+'" style="display:'+(q.type==='choice'?'block':'none')+';margin-top:8px"></div>';
+  }
+  function qsRead(){
+    var out=[];
+    document.querySelectorAll('#nfQs [data-qrow]').forEach(function(r,i){
+      var q=r.querySelector('.qq').value.trim();if(!q)return;
+      var type=r.querySelector('.qt').value;
+      var opts=type==='choice'?r.querySelector('.qo').value.split(',').map(function(x){return x.trim()}).filter(Boolean):[];
+      out.push({id:r.dataset.id||('q'+Date.now().toString(36)+i),q:q,type:type,opts:opts,req:r.querySelector('.qrq').checked});
+    });
+    return out;
+  }
+  function recEdInit(s){
+    var box=$('nfQs');if(!box)return;
+    var qs=(s.node&&s.node.recruit_cfg&&s.node.recruit_cfg.questions)||[];
+    box.innerHTML=qs.map(qRow).join('');
+  }
+  $('fBody').addEventListener('click',function(e){
+    var rs=e.target.closest('[data-recsend]');if(rs){recSend(+rs.dataset.recsend);return}
+    var rd=e.target.closest('[data-recdec]');
+    if(rd){var kv=rd.dataset.recdec.split('|'),st=fStack[fStack.length-1];
+      fApi({action:'rec_decide',id:+kv[0],status:kv[1]}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}toast('Готово');recApps(st.node.id)}).catch(fail);return}
+    if(e.target.closest('[data-qadd]')){$('nfQs').insertAdjacentHTML('beforeend',qRow({type:'text'}));return}
+    var qd=e.target.closest('[data-qdel]');if(qd){qd.closest('[data-qrow]').remove();return}
+  });
+  $('fBody').addEventListener('change',function(e){
+    if(e.target.id==='nfRec'){$('nfRecBox').style.display=e.target.checked?'block':'none';return}
+    if(e.target.classList.contains('qt')){e.target.closest('[data-qrow]').querySelector('.qo').style.display=e.target.value==='choice'?'block':'none'}
+  });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
   function nodeFormHTML(s){
@@ -2176,6 +2282,8 @@ body.adm .wrap{padding-bottom:110px}
     h+='<div class="lab">Цвет</div><div class="cols">'+COLS.map(function(c){return '<button type="button" class="cs'+(c===col?' on':'')+'" data-cv="'+c+'" style="background:'+c+'"></button>'}).join('')+'</div>';
     h+='<div class="lab">Иконка</div><div class="icg">'+Object.keys(FIC).map(function(k){return '<button type="button" class="ic'+(k===ico?' on':'')+'" data-ic="'+k+'" title="'+k+'">'+SVG0+FIC[k]+'</svg></button>'}).join('')+'</div>';
     h+='<input type="hidden" id="nfColor" value="'+col+'"><input type="hidden" id="nfIcon" value="'+ico+'">';
+    var rc=n.recruit_cfg||{},isR=!!n.recruit;
+    h+='<div class="lab">Набор с анкетой</div><div class="card"><label class="sw"><span>Набор (заявки на роль)</span><input type="checkbox" id="nfRec"'+(isR?' checked':'')+'><i></i></label><div id="nfRecBox" style="display:'+(isR?'block':'none')+';margin-top:10px"><textarea class="in" id="nfCrit" maxlength="2000" placeholder="Критерии: кто нужен и что требуется" style="min-height:70px">'+esc(rc.criteria||'')+'</textarea><div id="nfQs" style="margin-top:10px"></div><button type="button" class="btn sec" data-qadd="1" style="margin-top:6px">＋ Вопрос</button></div></div>';
     if(s.mode==='edit')h+='<button class="btn" id="ndDel" style="background:var(--seg);color:var(--red);box-shadow:none;margin-top:16px">Удалить раздел</button>';
     return h;
   }
@@ -2190,7 +2298,7 @@ body.adm .wrap{padding-bottom:110px}
       var sel=$('nfCat').value,cat=(sel==='__new__'?$('nfCatNew').value:sel).trim(),title=$('nfTitle').value.trim();
       if(cat.length<2){toast('Укажи категорию');return}
       if(title.length<2){toast('Название раздела слишком короткое');return}
-      body={action:'node_save',id:s.mode==='edit'?s.node.id:0,parent:s.parent||null,cat:cat,title:title,descr:$('nfDescr').value.trim(),color:$('nfColor').value,icon:$('nfIcon').value,staff_only:$('nfStaff').checked,private:$('nfPriv').checked};
+      body={action:'node_save',id:s.mode==='edit'?s.node.id:0,parent:s.parent||null,cat:cat,title:title,descr:$('nfDescr').value.trim(),color:$('nfColor').value,icon:$('nfIcon').value,staff_only:$('nfStaff').checked,private:$('nfPriv').checked};body.recruit=$('nfRec').checked;body.recruit_cfg={criteria:$('nfCrit').value.trim(),questions:qsRead(),open:!(s.node&&s.node.recruit_cfg&&s.node.recruit_cfg.open===false)};
     }
     btn.disabled=true;
     fApi(body).then(function(j){
