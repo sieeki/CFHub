@@ -722,6 +722,9 @@ body.adm .wrap{padding-bottom:110px}
 .pf-wm>.pf-wb{flex:1 1 auto;width:auto;min-width:0}
 .pf-wm2 span{white-space:nowrap}
 .pf-wm2{width:100%}
+.pf-wh{padding-right:0!important;flex-wrap:nowrap!important}
+.pf-wh button{position:static!important;margin-left:auto!important;padding:2px 6px!important;color:var(--sub)!important}
+.pf-wtime{color:var(--sub);font-size:12px;white-space:nowrap;font-weight:400}
 </style>
 </head>
 <body>
@@ -756,7 +759,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 38867fd</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 474c05f</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1785,7 +1788,7 @@ body.adm .wrap{padding-bottom:110px}
       var wl=d.wall||[];
       h+=wl.length?wl.map(function(w){
         var can=self||staff||(w.author&&w.author.id===fMe.id);
-        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh">'+fNm(w.author)+bdgFor(w.author)+'</div><div class="pf-wm2"><span>'+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
+        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh">'+fNm(w.author)+'<span class="pf-wtime">· '+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
       }).join(''):'<div class="pf-empty">На стене пока пусто</div>';
       B.innerHTML=h;
     }else if(t==='act'){
