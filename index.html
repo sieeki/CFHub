@@ -725,6 +725,10 @@ body.adm .wrap{padding-bottom:110px}
 .pf-wh{padding-right:0!important;flex-wrap:nowrap!important}
 .pf-wh button{position:static!important;margin-left:auto!important;padding:2px 6px!important;color:var(--sub)!important}
 .pf-wtime{color:var(--sub);font-size:12px;white-space:nowrap;font-weight:400}
+.pf-hero.hasbg{background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),var(--bgimg)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.pf-bgrow{display:flex;gap:8px;margin-bottom:16px}
+.pf-bgrow .pf-save{flex:1;margin:0!important}
+.pf-ghost{background:var(--seg)!important;color:var(--text)!important}
 </style>
 </head>
 <body>
@@ -759,7 +763,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ced8574</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build a1ba4da</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1786,6 +1790,7 @@ body.adm .wrap{padding-bottom:110px}
       pfCur.data=j;
       $('pfMsg').textContent=j.messages;$('pfRx').textContent=j.reactions;
       pfRenderTab();
+      applyBg((j.user&&j.user.bg)||'');
     };
     if(hit)apply(hit);
     fApi({action:'profile',id:a.id}).then(function(j){
@@ -1820,11 +1825,39 @@ body.adm .wrap{padding-bottom:110px}
       var bio;
       if(pfIsSelf(a))bio='<div class="pf-sec">О себе</div><textarea id="bioIn" maxlength="300" placeholder="Расскажи о себе">'+esc(a.bio||'')+'</textarea><button class="pf-save" data-bsave="1">Сохранить</button>';
       else bio=a.bio?'<div class="pf-sec">О себе</div><div class="pf-bio">'+esc(a.bio)+'</div>':'';
-      B.innerHTML=bio+info;
+      var bgb=pfIsSelf(a)?'<div class="pf-sec">Фон профиля</div><div class="pf-bgrow"><button class="pf-save" data-bgpick="1" type="button">Фото или гифка</button><button class="pf-save pf-ghost" data-bgclear="1" type="button">Убрать</button></div><input type="file" id="bgFile" accept="image/*" hidden>':'';
+      B.innerHTML=bio+bgb+info;
     }
   }
+  function applyBg(path){
+    var h=document.querySelector('#pfBox .pf-hero');if(!h)return;
+    if(path){h.classList.add('hasbg');h.style.setProperty('--bgimg','url("'+CFG.url+'/storage/v1/object/public/forum/'+path+'")')}
+    else{h.classList.remove('hasbg');h.style.removeProperty('--bgimg')}
+  }
+  function bgUpload(f){
+    return fApi({action:'upload_url',name:f.name}).then(function(j){
+      if(!j.signedUrl)throw new Error(j.error||'не получилось начать загрузку');
+      var fd=new FormData();fd.append('cacheControl','3600');fd.append('',f);
+      return fetch(j.signedUrl,{method:'PUT',body:fd}).then(function(r){
+        if(!r.ok)throw new Error('не загрузилось ('+r.status+')');
+        return j.path;
+      });
+    });
+  }
+  $('pfBox').addEventListener('change',function(e){
+    if(e.target.id!=='bgFile')return;
+    var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+    if(f.size>8*1024*1024){toast('Файл больше 8 МБ');return}
+    toast('Загружаю…');
+    bgUpload(f).then(function(path){return fApi({action:'bg_set',path:path})}).then(function(j){
+      if(!j.ok){toast(j.error||'ошибка');return}
+      if(pfCur.a)pfCur.a.bg=j.path;applyBg(j.path);toast('Фон сохранён');
+    }).catch(function(err){toast(String(err.message||err))});
+  });
   $('pfBox').addEventListener('click',function(e){
     var a=pfCur.a;if(!a)return;var t=e.target;
+    if(t.closest('[data-bgpick]')){$('bgFile').click();return}
+    if(t.closest('[data-bgclear]')){fApi({action:'bg_clear'}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}pfCur.a.bg='';applyBg('');toast('Фон убран')}).catch(fail);return}
     if(t.closest('[data-wsend]')){var v=(($('wallIn')||{}).value||'').trim();if(!v)return;fApi({action:'wall_post',to:a.id,text:v}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}pfLoad()}).catch(fail);return}
     var wd=t.closest('[data-wdel]');
     if(wd){fApi({action:'wall_del',id:+wd.dataset.wdel}).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}pfLoad()}).catch(fail);return}
@@ -1841,7 +1874,7 @@ body.adm .wrap{padding-bottom:110px}
     var chips=(p.reacts||[]).map(function(r){return '<button class="rx'+(r.me?' on':'')+'" data-rx="'+p.id+'|'+r.e+'">'+r.e+'<b>'+r.n+'</b></button>'}).join('');
     var rn=p.rxn||{names:[],total:0};
     var names=rn.names&&rn.names.length?'<div class="rxn">'+esc(rn.names.join(', '))+(rn.total>rn.names.length?' и '+(rn.total-rn.names.length)+' других':'')+'</div>':'';
-    return '<div class="rxw" data-pid="'+p.id+'"><div class="rxr">'+chips+'<button class="rxadd" data-rxp="'+p.id+'" aria-label="Реакция">'+RXSMILE+'</button></div>'+names+'</div>';
+    return '<div class="rxw" data-pid="'+p.id+'"><div class="rxr">'+chips+'</div>'+names+'</div>';
   }
   function rxPop(pid){
     return '<div class="rxpop">'+RX.map(function(e){return '<button class="rx" data-rx="'+pid+'|'+e+'">'+e+'</button>'}).join('')+'</div>';
@@ -1852,7 +1885,7 @@ body.adm .wrap{padding-bottom:110px}
     return '<div class="fp" id="fp'+p.id+'"><div class="fph"><span class="fprof" data-prof="'+a.id+'">'+fAv(a)+'</span><div class="fpn"><div class="nm fprof" data-prof="'+a.id+'">'+fNm(a)+(a.is_premium?PREM:'')+'</div><div class="fps">'+bdgFor(a)+(a.posts?'<small>Сообщений: '+a.posts+'</small>':'')+'</div></div>'
       +'<div class="fpm"><b>#'+p.num+'</b><br>'+ago2(p.created_at)+'</div></div>'
       +'<div class="fpt rt">'+q+wrapCode(cleanDom(p.body))+(p.edited?'<div class="ed" style="margin-top:6px">изменено</div>':'')+'</div>'
-      +rxRow(p)+'<div class="fpf"><button data-a="quote:'+p.id+'">Цитировать</button>'
+      +rxRow(p)+'<div class="fpf"><button class="rxadd" data-rxp="'+p.id+'" aria-label="Реакция">'+RXSMILE+'</button><button data-a="quote:'+p.id+'">Цитировать</button>'
       +(mine?'<button data-a="edit:'+p.id+'">Изменить</button>':'')
       +((mine||staff)?'<button data-a="delp:'+p.id+'" style="color:var(--red)">Удалить</button>':'')+'</div>'+modBar(p,a,mine)+'</div>';
   }
@@ -2219,7 +2252,7 @@ body.adm .wrap{padding-bottom:110px}
     var s=fStack[fStack.length-1];
     if(e.target.closest('[data-retry]')){fRender(0);return}
     var ra=e.target.closest('[data-rxp]');
-    if(ra){var rw=ra.closest('.rxw'),ex=rw&&rw.querySelector('.rxpop');if(ex){ex.remove()}else if(rw){rw.insertAdjacentHTML('beforeend',rxPop(+ra.dataset.rxp))}return}
+    if(ra){var fpE=ra.closest('.fp'),bar=ra.closest('.fpf'),ex=fpE&&fpE.querySelector('.rxpop');if(ex){ex.remove()}else if(bar){bar.insertAdjacentHTML('afterend',rxPop(+ra.dataset.rxp))}return}
     var sn=e.target.closest('[data-subnew]');
     if(sn){fGo('nform',null,{mode:'new',parent:+sn.dataset.subnew});return}
     var rx=e.target.closest('[data-rx]');
