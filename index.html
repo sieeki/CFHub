@@ -759,7 +759,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 474c05f</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ced8574</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1548,6 +1548,16 @@ body.adm .wrap{padding-bottom:110px}
   var F_LOCK=SVG0.replace('<svg','<svg class="fic"')+'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
   var F_THUMB=SVG0+'<path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 012 2.3l-1 6A2 2 0 0118 19H7"/></svg>';
   var F_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  var fCacheMem={};
+  function fCacheGet(k){
+    if(fCacheMem[k])return fCacheMem[k];
+    try{var v=localStorage.getItem('fc:'+k);if(v){var o=JSON.parse(v);fCacheMem[k]=o;return o}}catch(e){}
+    return null;
+  }
+  function fCacheSet(k,v){
+    fCacheMem[k]=v;
+    try{if(k.indexOf('"action":"home"')>=0||k.indexOf('"action":"threads"')>=0)localStorage.setItem('fc:'+k,JSON.stringify(v))}catch(e){}
+  }
   function fApi(body){
     body.initData=tg.initData;
     return fetch(CFG.url+'/functions/v1/forum',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
@@ -1769,14 +1779,22 @@ body.adm .wrap{padding-bottom:110px}
     pfLoad();
   }
   function pfLoad(){
-    var a=pfCur.a;
-    fApi({action:'profile',id:a.id}).then(function(j){
+    var a=pfCur.a,key='profile:'+a.id,hit=fCacheMem[key]||null;
+    var apply=function(j){
       if(!j.ok){$('pfBody').innerHTML='<div class="pf-empty">'+esc(j.error||'Не получилось загрузить')+'</div>';return}
       if(j.user){a.bio=j.user.bio||'';a.first_seen=j.user.first_seen;a.last_seen=j.user.last_seen}
       pfCur.data=j;
       $('pfMsg').textContent=j.messages;$('pfRx').textContent=j.reactions;
       pfRenderTab();
-    }).catch(function(){$('pfBody').innerHTML='<div class="pf-empty">Нет связи</div>'});
+    };
+    if(hit)apply(hit);
+    fApi({action:'profile',id:a.id}).then(function(j){
+      if(!j.ok){if(!hit)apply(j);return}
+      fCacheMem[key]=j;
+      if(hit&&JSON.stringify(hit)===JSON.stringify(j))return;
+      if(pfCur.a!==a)return;
+      apply(j);
+    }).catch(function(){if(!hit)$('pfBody').innerHTML='<div class="pf-empty">Нет связи</div>'});
   }
   function pfItem(title,sub,at){return '<div class="pf-it"><div class="pf-it-t">'+esc(title)+'</div>'+(sub?'<div class="pf-it-s">'+esc(String(sub).slice(0,140))+'</div>':'')+'<div class="pf-it-d">'+ago2(at)+'</div></div>'}
   function pfRenderTab(){
@@ -1884,8 +1902,9 @@ body.adm .wrap{padding-bottom:110px}
     if(s.v==='compose'){b.innerHTML=fComposeHTML(s);edInit(s);return}
     if(s.v==='nform'){b.innerHTML=nodeFormHTML(s);return}
     b.innerHTML='<div class="fempty">Загрузка…</div>';
-    var req=s.v==='home'?fApi({action:'home'}):(s.v==='node'?fApi({action:'threads',node_id:s.id,offset:s.off||0}):fApi({action:'thread',id:s.id,offset:s.off||0,last:s.last?1:0,view:s.view?1:0}));
-    req.then(function(j){
+    var rb=s.v==='home'?{action:'home'}:(s.v==='node'?{action:'threads',node_id:s.id,offset:s.off||0}:{action:'thread',id:s.id,offset:s.off||0,last:s.last?1:0,view:s.view?1:0});
+    var ckey=JSON.stringify(rb),hit=fCacheGet(ckey);
+    var paint=function(j){
       if(tok!==fTok)return;
       if(!j.ok){b.innerHTML=fErr(j.error||'Не получилось загрузить');return}
       fMe=j.me||fMe;
@@ -1907,7 +1926,15 @@ body.adm .wrap{padding-bottom:110px}
           +(staff?'<div class="fchips"><button data-a="pin">'+(t.pinned?'Открепить':'Закрепить')+'</button><button data-a="lock">'+(t.locked?'Открыть тему':'Закрыть тему')+'</button><button data-a="delt" style="color:var(--red)">Удалить тему</button></div>':'')
           +j.items.map(fPostHTML).join('')+fPager(j.total,j.offset,j.page);
       }
-    }).catch(function(){if(tok===fTok)b.innerHTML=fErr('Нет связи')});
+    };
+    if(hit)paint(hit);
+    fApi(rb).then(function(j){
+      if(!j.ok){if(!hit&&tok===fTok)paint(j);return}
+      fCacheSet(ckey,j);
+      if(hit&&JSON.stringify(hit)===JSON.stringify(j))return;
+      if(tok!==fTok)return;
+      paint(j);
+    }).catch(function(){if(tok===fTok&&!hit)b.innerHTML=fErr('Нет связи')});
   }
   function fGo(v,id,extra){
     var f={v:v,id:id};for(var k in extra)f[k]=extra[k];
@@ -1924,6 +1951,9 @@ body.adm .wrap{padding-bottom:110px}
       if(fHasDraft())ask('Отменить ввод? Текст не сохранится.',go);else go();
     }else closeForum();
   }
+  setTimeout(function(){
+    try{fApi({action:'home'}).then(function(j){if(j&&j.ok)fCacheSet('{"action":"home"}',j)}).catch(function(){})}catch(e){}
+  },400);
   function openForum(){fStack=[{v:'home'}];fRender(0);$('fr').classList.add('on');frOpen=true;if(tg&&tg.BackButton)tg.BackButton.show()}
   function closeForum(){
     var a=document.activeElement;if(a&&a.blur)a.blur();
