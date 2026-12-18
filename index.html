@@ -795,6 +795,38 @@ body.adm .wrap{padding-bottom:110px}
 .rec-tag em{width:7px;height:7px;border-radius:50%;background:#30d158;display:inline-block;box-shadow:0 0 8px #30d158;animation:recDot 1.1s ease-in-out infinite}
 @keyframes recDot{0%,100%{opacity:1}50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.rec-live *,.rec-live:before,.rec-ico,.rec-ico:before,.rec-tag em,.rec-row .fi,.rec-live .rec-go:after{animation:none!important}.rec-mqt{animation:none!important;white-space:normal}}
+.rec-live{background:var(--card)!important;box-shadow:none!important;border:.5px solid color-mix(in srgb,#30d158 40%,transparent)!important;padding:16px!important}
+.rec-live:before{display:none!important}
+.rec-ico{animation:none!important;box-shadow:none!important;background:color-mix(in srgb,#30d158 14%,transparent)!important;color:#30d158!important}
+.rec-ico:before{display:none!important}
+.rec-h{font-size:17px!important;font-weight:700!important;letter-spacing:0!important;color:var(--text)!important}
+.rec-sub{color:var(--sub)!important;font-size:13.5px!important}
+.rec-live .rec-ql{color:var(--text)!important;font-weight:600!important}
+.rec-live .rec-o,.rec-live .rec-in{background:var(--seg)!important;border:0!important}
+.rec-live .rec-o:has(input:checked){background:color-mix(in srgb,#30d158 18%,transparent)!important;border:0!important}
+.rec-live .rec-go{background:#30d158!important;color:#04150a!important;box-shadow:none!important;font-weight:700!important}
+.rec-live .rec-go:after{display:none!important}
+.rec-row .fi{animation:none!important}
+.rec-tag em{animation:none!important;box-shadow:none!important}
+.rec-tag{font-weight:600!important}
+.mini-go+.mini-go{margin-top:8px}
+.rv-wrap{margin:14px 0;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+.rv-card{background:var(--card);border-radius:18px;overflow:hidden}
+.rv-head{border-bottom:.5px solid var(--sep)}
+.rv-head .fm b{font-size:16px;font-weight:600}
+.rv-head .fm span{font-size:13px}
+.rv-dot{width:8px;height:8px;border-radius:50%;background:#30d158;flex:none;margin-left:auto;animation:rvBlink 1.6s ease-in-out infinite}
+@keyframes rvBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.rv-crit{padding:12px 16px 14px;font-size:14px;line-height:1.5;color:var(--sub);white-space:pre-wrap;word-break:break-word}
+.rv-form{margin-top:18px}
+.rv-q{margin-bottom:16px}
+.rv-ql{font-size:14px;font-weight:600;margin:0 2px 8px;color:var(--text)}
+.rv-in{display:block;width:100%;min-height:72px;margin:0!important;box-sizing:border-box;resize:none}
+.rv-o{padding:12px 14px;margin:0 0 6px;border:0;border-radius:12px;background:var(--card);gap:10px;font-size:15px}
+.rv-o input{accent-color:#30d158;width:18px;height:18px;margin:0;flex:none}
+.rv-go{display:block;width:100%;margin:8px 0 0!important;box-sizing:border-box}
+.rv-st{margin-top:12px;font-size:14px;color:var(--sub);padding:0 4px}
+.rv-st b{color:var(--text);font-weight:600}
 </style>
 </head>
 <body>
@@ -829,7 +861,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 1f0aa57</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build caf2f0f</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1550,7 +1582,7 @@ body.adm .wrap{padding-bottom:110px}
   $('muX').addEventListener('click',function(){$('mu').classList.remove('on')});
   $('uList').addEventListener('click',function(e){
     var r=e.target.closest('.row[data-u]');if(!r||+r.dataset.u===cmMe)return;
-    openMute(+r.dataset.u,r.dataset.n);
+    openMini({id:+r.dataset.u,name:r.dataset.n,username:'',photo_url:'',is_premium:false,is_admin:false,is_mod:false,badge_key:'',badge_text:'',badge_color:'',name_color:'',first_seen:null,last_seen:null,posts:0,bio:''});
   });
   function loadCm(stick){
     if(swiping)return;
@@ -2214,7 +2246,7 @@ body.adm .wrap{padding-bottom:110px}
       +'<div class="mini-stats" id="miniStats"><div><b>–</b><span>сообщений</span></div><div><b>–</b><span>реакций</span></div></div>'
       +'<div class="mini-bio" id="miniBio"></div>'
       +'<div class="mini-reg">Регистрация: '+fmtDay(a.first_seen)+'</div>'
-      +'<button class="btn mini-go" id="miniGo" type="button">Открыть профиль</button>';
+      +'<button class="btn mini-go" id="miniGo" type="button">Открыть профиль</button>'+((fMe.admin||fMe.mod)&&a.id!==fMe.id?'<button class="btn sec mini-go" id="miniMod" type="button" style="margin-top:8px">Модерация и ограничения</button>':'');
     $('mini').classList.add('on');
     fApi({action:'profile',id:a.id}).then(function(j){
       if(!j.ok||miniA!==a)return;
@@ -2226,6 +2258,7 @@ body.adm .wrap{padding-bottom:110px}
   }
   function closeMini(){$('mini').classList.remove('on')}
   $('mini').addEventListener('click',function(e){
+    if(e.target.closest('#miniMod')){var m2=miniA;closeMini();if(m2)openMute(m2.id,m2.name);return}
     if(e.target.closest('#miniGo')){var a=miniA;closeMini();if(a)openProfile(a);return}
     if(e.target.id==='miniBg'||e.target.id==='mini')closeMini();
   });
@@ -2236,23 +2269,18 @@ body.adm .wrap{padding-bottom:110px}
     if(n.apps_for)return '<div class="rec rec-apps"><div class="rec-h">Заявки</div><div id="recApps"><div class="fempty">Загрузка…</div></div></div>';
     if(!n.recruit)return '';
     var c=n.recruit_cfg||{},qs=c.questions||[],my=j.my||null,open=c.open!==false;
-    var crit=(c.criteria||'Идёт набор').replace(/\s+/g,' ');
-    var sep='&nbsp;&nbsp;✦&nbsp;&nbsp;';
-    var line=esc(crit)+sep+esc(crit)+sep;
-    var h='<div class="rec rec-live'+(open?'':' rec-closed')+'">';
-    h+='<div class="rec-top"><span class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>';
-    h+='<div><div class="rec-h">'+(open?'Набор открыт':'Набор закрыт')+'</div><div class="rec-sub">'+(open?'Заполни анкету и отправь заявку':'Новые заявки не принимаются')+'</div></div></div>';
-    h+='<div class="rec-mq"><div class="rec-mqt"><span>'+line+'</span><span>'+line+'</span></div></div>';
-    if(my)h+='<div class="rec-st">Ваша заявка: <b>'+(REC_ST[my.status]||esc(my.status))+'</b></div>';
-    else if(!open)h+='<div class="rec-st">Набор закрыт</div>';
-    else{
-      h+=qs.map(function(q){
-        var lab='<div class="rec-ql">'+esc(q.q)+(q.req?' <span class="rec-req">*</span>':'')+'</div>';
-        if(q.type==='choice')return '<div class="rec-q">'+lab+(q.opts||[]).map(function(o){return '<label class="rec-o"><input type="radio" name="rq'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div>';
-        return '<div class="rec-q">'+lab+'<textarea class="rec-in" data-qid="'+q.id+'" maxlength="1000"></textarea></div>';
-      }).join('');
-      h+='<button class="btn rec-go" data-recsend="'+n.id+'" type="button"><span>Отправить заявку</span></button>';
-    }
+    var h='<div class="rv-wrap"><div class="rv-card">';
+    h+='<div class="row rv-head"><span class="fi" style="background:#30d158"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div class="fm"><b>'+(open?'Набор открыт':'Набор закрыт')+'</b><span>'+(open?'Заполни анкету и отправь заявку':'Новые заявки не принимаются')+'</span></div>'+(open?'<i class="rv-dot"></i>':'')+'</div>';
+    if(c.criteria)h+='<div class="rv-crit">'+esc(c.criteria)+'</div>';
+    h+='</div>';
+    if(my)h+='<div class="rv-st">Ваша заявка: <b>'+(REC_ST[my.status]||esc(my.status))+'</b></div>';
+    else if(open){
+      h+='<div class="rv-form">'+qs.map(function(q){
+        var lab='<div class="rv-ql">'+esc(q.q)+(q.req?' *':'')+'</div>';
+        if(q.type==='choice')return '<div class="rv-q">'+lab+(q.opts||[]).map(function(o){return '<label class="row rv-o"><input type="radio" name="rq'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div>';
+        return '<div class="rv-q">'+lab+'<textarea class="in rv-in" data-qid="'+q.id+'" maxlength="1000"></textarea></div>';
+      }).join('')+'<button class="btn rv-go" data-recsend="'+n.id+'" type="button">Отправить заявку</button></div>';
+    } else h+='<div class="rv-st">Набор закрыт</div>';
     return h+'</div>';
   }
   function recSend(nid){
@@ -2275,10 +2303,11 @@ body.adm .wrap{padding-bottom:110px}
       if(!j.ok){box.innerHTML='<div class="fempty">'+esc(j.error||'Не получилось загрузить')+'</div>';return}
       if(!j.items.length){box.innerHTML='<div class="fempty">Заявок пока нет</div>';return}
       var qmap={};(j.questions||[]).forEach(function(q){qmap[q.id]=q.q});
+      j.items.forEach(function(x){if(x.author&&x.author.id!=null)fAuthors[x.author.id]=x.author});
       box.innerHTML=j.items.map(function(a){
         var ans=Object.keys(a.answers||{}).map(function(k){return '<div class="rec-ans"><span>'+esc(qmap[k]||'Вопрос')+'</span><b>'+esc(a.answers[k]||'—')+'</b></div>'}).join('');
         var act=a.status==='new'?'<div class="rec-acts"><button class="btn rec-ok" data-recdec="'+a.id+'|accepted" type="button">Принять</button><button class="btn rec-no" data-recdec="'+a.id+'|rejected" type="button">Отклонить</button></div>':'<div class="rec-st">'+(REC_ST[a.status]||esc(a.status))+'</div>';
-        return '<div class="rec-app"><div class="rec-ah">'+fNm(a.author)+'<span>'+ago2(a.created_at)+'</span></div>'+ans+act+'</div>';
+        return '<div class="rec-app"><div class="rec-ah"><span class="fprof" data-prof="'+(a.author?a.author.id:'')+'">'+fNm(a.author)+'</span>'+'<span>'+ago2(a.created_at)+'</span></div>'+ans+act+'</div>';
       }).join('');
     }).catch(function(){var box=$('recApps');if(box)box.innerHTML='<div class="fempty">Нет связи</div>'});
   }
