@@ -709,6 +709,19 @@ body.adm .wrap{padding-bottom:110px}
 .mini-reg{font-size:13px;color:var(--sub);margin:8px 0 14px}
 .mini-go{width:100%;text-align:center;padding:12px;border-radius:12px;margin:0!important}
 .mini-go:active{transform:scale(.97)}
+.pf-box,#pf .pf-box{background:var(--bg)!important}
+.pf-top2{background:var(--bg)!important;border-bottom:.5px solid var(--sep)!important;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px!important}
+.pf-top2 button{width:40px!important;height:40px!important;border:0!important;background:none!important;color:var(--blue)!important;font-size:30px!important;line-height:1!important;padding:0 0 4px!important;box-shadow:none!important}
+.pf-wb{position:relative;min-width:0;flex:1}
+.pf-wh{flex-wrap:nowrap!important;padding-right:28px;min-width:0}
+.pf-wh button{position:absolute!important;right:0;top:-2px;margin:0!important;padding:4px 6px!important}
+.pf-wt{margin-top:6px}
+.pf-wm2{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub);margin-top:4px}
+.pf-wm2 button{margin-left:auto;border:0;background:none;color:var(--sub);font-size:14px;padding:2px 6px}
+.pf-wm{display:flex;align-items:flex-start;gap:10px}
+.pf-wm>.pf-wb{flex:1 1 auto;width:auto;min-width:0}
+.pf-wm2 span{white-space:nowrap}
+.pf-wm2{width:100%}
 </style>
 </head>
 <body>
@@ -743,7 +756,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build d1aa052</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 38867fd</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1772,7 +1785,7 @@ body.adm .wrap{padding-bottom:110px}
       var wl=d.wall||[];
       h+=wl.length?wl.map(function(w){
         var can=self||staff||(w.author&&w.author.id===fMe.id);
-        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh">'+fNm(w.author)+bdgFor(w.author)+'<span>'+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
+        return '<div class="pf-wm">'+fAv(w.author)+'<div class="pf-wb"><div class="pf-wh">'+fNm(w.author)+bdgFor(w.author)+'</div><div class="pf-wm2"><span>'+ago2(w.created_at)+'</span>'+(can?'<button data-wdel="'+w.id+'" aria-label="Удалить">✕</button>':'')+'</div><div class="pf-wt">'+esc(w.text)+'</div></div></div>';
       }).join(''):'<div class="pf-empty">На стене пока пусто</div>';
       B.innerHTML=h;
     }else if(t==='act'){
