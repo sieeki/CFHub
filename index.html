@@ -763,7 +763,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build a1ba4da</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 59df58d</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1984,9 +1984,16 @@ body.adm .wrap{padding-bottom:110px}
       if(fHasDraft())ask('Отменить ввод? Текст не сохранится.',go);else go();
     }else closeForum();
   }
-  setTimeout(function(){
-    try{fApi({action:'home'}).then(function(j){if(j&&j.ok)fCacheSet('{"action":"home"}',j)}).catch(function(){})}catch(e){}
-  },400);
+  (function(){
+    var K='{"action":"home"}';
+    var c=fCacheGet(K);
+    if(c&&c.ok)$('frCnt').textContent=c.total+' тем';
+    setTimeout(function(){
+      try{fApi({action:'home'}).then(function(j){
+        if(j&&j.ok){fCacheSet(K,j);$('frCnt').textContent=j.total+' тем'}
+      }).catch(function(){})}catch(e){}
+    },400);
+  })();
   function openForum(){fStack=[{v:'home'}];fRender(0);$('fr').classList.add('on');frOpen=true;if(tg&&tg.BackButton)tg.BackButton.show()}
   function closeForum(){
     var a=document.activeElement;if(a&&a.blur)a.blur();
