@@ -827,6 +827,13 @@ body.adm .wrap{padding-bottom:110px}
 .rv-go{display:block;width:100%;margin:8px 0 0!important;box-sizing:border-box}
 .rv-st{margin-top:12px;font-size:14px;color:var(--sub);padding:0 4px}
 .rv-st b{color:var(--text);font-weight:600}
+.modc{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.modh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.modh span{color:var(--sub);font-size:12px}
+.modt{margin-top:8px;font-size:14px;line-height:1.4;word-break:break-word}
+.modm{margin-top:6px;font-size:13px;color:var(--sub);line-height:1.4}
+.modb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.modb .btn{margin:0;flex:1;padding:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -861,7 +868,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build caf2f0f</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 79620a4</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1059,6 +1066,7 @@ body.adm .wrap{padding-bottom:110px}
     </div></div>
   <div class="adm-grp"><button class="adm-gh" type="button"><span>Форум</span><i class="adm-cv"></i></button>
     <div class="adm-gb"><button class="adm-it" id="admForum">Разделы и категории</button></div></div>
+  <div class="adm-grp"><button class="adm-gh" type="button"><span>Модерация</span><i class="adm-cv"></i></button><div class="adm-gb"><button class="adm-it" data-modp="reports">Жалобы</button><button class="adm-it" data-modp="log">Журнал действий</button><button class="adm-it" data-modp="trash">Корзина</button></div></div>
   <div class="adm-grp"><button class="adm-gh" type="button"><span>Бейджи</span><i class="adm-cv"></i></button>
     <div class="adm-gb">
       <button class="adm-it" id="amBadges">Каталог бейджей</button>
@@ -2341,6 +2349,70 @@ body.adm .wrap{padding-bottom:110px}
   $('fBody').addEventListener('change',function(e){
     if(e.target.id==='nfRec'){$('nfRecBox').style.display=e.target.checked?'block':'none';return}
     if(e.target.classList.contains('qt')){e.target.closest('[data-qrow]').querySelector('.qo').style.display=e.target.value==='choice'?'block':'none'}
+  });
+  /* ===== модерация: жалобы, журнал, корзина ===== */
+  var MOD_LBL={post_delete:'Удалено сообщение',thread_delete:'Удалена тема',pin:'Закреплена тема',unpin:'Откреплена тема',lock:'Закрыта тема',unlock:'Открыта тема',author_change:'Смена автора',date_change:'Смена даты',warn:'Предупреждение',mute:'Ограничение',unmute:'Снятие ограничения',mod_on:'Выдана модерка',mod_off:'Снята модерка',report_resolve:'Жалоба решена',report_dismiss:'Жалоба отклонена',restore:'Восстановлено'};
+  function modCall(body){
+    body.initData=tg.initData;
+    return fetch(CFG.url+'/functions/v1/modtools',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function modOpen(kind){
+    var T={reports:'Жалобы',log:'Журнал действий',trash:'Корзина'};
+    amClose();apCur=null;
+    $('apTitle').textContent=T[kind];
+    $('apBody').innerHTML='<div class="fempty">Загрузка…</div>';
+    $('ap').classList.add('on');
+    modLoad(kind);
+  }
+  function modLoad(kind){
+    var act=kind==='reports'?'reports':(kind==='log'?'log':'trash');
+    modCall({action:act}).then(function(j){
+      var B=$('apBody');
+      if(!j.ok){B.innerHTML='<div class="fempty">'+esc(j.error||'Не получилось загрузить')+'</div>';return}
+      if(!j.items.length){B.innerHTML='<div class="fempty">Пусто</div>';return}
+      if(kind==='reports'){
+        B.innerHTML=j.items.map(function(r){
+          return '<div class="modc"><div class="modh">'+fNm(r.author||{name:'—'})+'<span>'+ago2(r.created_at)+'</span></div>'
+            +'<div class="modt">'+esc(r.excerpt)+'</div>'
+            +'<div class="modm">Жалоба от '+esc(r.reporter.name)+': '+esc(r.reason)+'</div>'
+            +'<div class="modb">'+(r.gone?'':'<button class="btn rec-no" data-mdel="'+r.post_id+'|'+r.id+'" type="button">Удалить сообщение</button>')+'<button class="btn sec" data-mdis="'+r.id+'" type="button">Отклонить</button></div></div>';
+        }).join('');
+      }else if(kind==='log'){
+        B.innerHTML=j.items.map(function(x){
+          var d=x.details||{};
+          var txt=d.title||d.excerpt||(d.reason?'Причина: '+d.reason:'')||(d.from!=null?'с '+d.from+' на '+d.to:'');
+          return '<div class="modc"><div class="modh"><b>'+esc(MOD_LBL[x.action]||x.action)+'</b><span>'+ago2(x.at)+'</span></div>'
+            +'<div class="modm">'+(x.actor?esc(x.actor.name):'система')+(x.target_id?' · №'+x.target_id:'')+'</div>'
+            +(txt?'<div class="modt">'+esc(String(txt))+'</div>':'')+'</div>';
+        }).join('');
+      }else{
+        B.innerHTML=j.items.map(function(x){
+          return '<div class="modc"><div class="modh"><b>'+(x.kind==='thread'?'Тема':'Сообщение')+'</b><span>'+ago2(x.deleted_at)+'</span></div>'
+            +'<div class="modt">'+esc(x.excerpt||'—')+'</div>'
+            +'<div class="modb"><button class="btn sec" data-mrest="'+x.id+'" type="button">Восстановить</button></div></div>';
+        }).join('');
+      }
+    }).catch(function(){$('apBody').innerHTML='<div class="fempty">Нет связи</div>'});
+  }
+  [].forEach.call(document.querySelectorAll('#am [data-modp]'),function(b){
+    b.addEventListener('click',function(){modOpen(b.dataset.modp)});
+  });
+  $('apBody').addEventListener('click',function(e){
+    var d=e.target.closest('[data-mdel]');
+    if(d){
+      var kv=d.dataset.mdel.split('|');
+      ask('Удалить сообщение?',function(){
+        fApi({action:'del_post',id:+kv[0]}).then(function(j){
+          if(j.error){toast(j.error);return}
+          modCall({action:'report_resolve',id:+kv[1]}).then(function(){toast('Удалено');modLoad('reports')});
+        }).catch(fail);
+      });
+      return;
+    }
+    var di=e.target.closest('[data-mdis]');
+    if(di){modCall({action:'report_dismiss',id:+di.dataset.mdis}).then(function(j){if(j.error){toast(j.error);return}toast('Отклонено');modLoad('reports')}).catch(fail);return}
+    var rs=e.target.closest('[data-mrest]');
+    if(rs){modCall({action:'restore',id:+rs.dataset.mrest}).then(function(j){if(j.error){toast(j.error);return}toast('Восстановлено');modLoad('trash')}).catch(fail);return}
   });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
