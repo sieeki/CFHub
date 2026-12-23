@@ -834,6 +834,32 @@ body.adm .wrap{padding-bottom:110px}
 .modm{margin-top:6px;font-size:13px;color:var(--sub);line-height:1.4}
 .modb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .modb .btn{margin:0;flex:1;padding:10px;font-size:14px}
+.pxc{display:inline-block;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700;margin-right:6px;vertical-align:middle}
+.pxs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.pxo{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;background:var(--card);color:var(--text);opacity:.5;transition:opacity .2s,transform .2s}
+.pxo.on{opacity:1;transform:scale(1.05);box-shadow:0 0 0 2px var(--text)}
+.ax-hero{border-radius:22px;padding:18px;background:linear-gradient(140deg,#123a66,#24184a);color:#fff;animation:axIn .45s both}
+.ax-hero>div>b{display:block;font-size:20px}.ax-hero>div>span{font-size:13px;opacity:.65}
+.ax-st{display:flex;gap:8px;margin-top:14px}.ax-st div{flex:1;background:rgba(255,255,255,.09);border-radius:14px;padding:10px}.ax-st b{display:block;font-size:20px}.ax-st span{font-size:12px;opacity:.65}
+.ax-s{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--sub);margin:20px 4px 10px}
+.ax-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ax-t{border:0;border-radius:18px;background:var(--card);color:var(--text);font:inherit;text-align:left;padding:14px;display:flex;flex-direction:column;gap:3px;animation:axIn .45s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .18s}
+.ax-t.wide{grid-column:1/-1}.ax-t:active{transform:scale(.95)}
+.ax-t:nth-child(2){animation-delay:50ms}.ax-t:nth-child(3){animation-delay:100ms}.ax-t:nth-child(4){animation-delay:150ms}.ax-t:nth-child(5){animation-delay:200ms}
+.ax-t b{font-size:15px}.ax-t small{font-size:12px;color:var(--sub)}
+.ax-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.ax-i svg{width:21px;height:21px}
+@keyframes axIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+#apBody>div{animation:axIn .35s both}
+.ax-list{display:flex;flex-direction:column;gap:8px}.ax-list .in,.ax-list .btn{margin:0!important;width:100%!important;box-sizing:border-box!important}
+.pxr{border:0;border-radius:16px;background:var(--card);color:var(--text);font:inherit;text-align:left;padding:13px 14px;animation:axIn .35s both}
+.pxr small{display:block;margin-top:7px;color:var(--sub);font-size:12px}
+.pxpv{text-align:center;padding:20px;background:var(--card);border-radius:18px}.pxpv .pxc{font-size:17px;margin:0;padding:6px 16px}
+.pxcols{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}.pxcols button,.pxcols input{width:34px;height:34px;border:0;border-radius:50%;padding:0}
+.pxcols input{width:52px;border-radius:12px;background:var(--card)}
+.pxk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:11px 14px;font-size:14px}
+.pxk.cat{font-weight:700}.pxk.sub{margin-left:20px}
+@media (prefers-reduced-motion:reduce){.ax-hero,.ax-t,.pxr,#apBody>div{animation:none}}
 </style>
 </head>
 <body>
@@ -868,7 +894,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 79620a4</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build ab68de9</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1056,22 +1082,8 @@ body.adm .wrap{padding-bottom:110px}
 <div class="gj" id="ai"><div class="gj-box"><h2 id="aiT" style="margin:0 0 12px"></h2><input class="in" id="aiI" autocapitalize="off"><button id="aiOk" style="margin-top:14px;background:var(--blue);color:#fff">Готово</button><button id="aiX" style="background:var(--seg);color:var(--blue)">Отмена</button></div></div>
 <div class="gj" id="pf"><div class="pf-box" id="pfBox"></div></div>
 <div class="am" id="am"><div class="am-in">
-  <div class="am-top"><b>Админ</b><button id="amX">Готово</button></div>
-  <div class="adm-grp open"><button class="adm-gh" type="button"><span>Управление</span><i class="adm-cv"></i></button>
-    <div class="adm-gb">
-      <button class="adm-it" data-panel="admin">Статус сертификата</button>
-      <button class="adm-it" data-panel="admin2">Каталог файлов</button>
-      <button class="adm-it" data-panel="admin3">Люди и боты</button>
-      <button class="adm-it" data-panel="admin4">Канал: посты и розыгрыши</button>
-    </div></div>
-  <div class="adm-grp"><button class="adm-gh" type="button"><span>Форум</span><i class="adm-cv"></i></button>
-    <div class="adm-gb"><button class="adm-it" id="admForum">Разделы и категории</button></div></div>
-  <div class="adm-grp"><button class="adm-gh" type="button"><span>Модерация</span><i class="adm-cv"></i></button><div class="adm-gb"><button class="adm-it" data-modp="reports">Жалобы</button><button class="adm-it" data-modp="log">Журнал действий</button><button class="adm-it" data-modp="trash">Корзина</button></div></div>
-  <div class="adm-grp"><button class="adm-gh" type="button"><span>Бейджи</span><i class="adm-cv"></i></button>
-    <div class="adm-gb">
-      <button class="adm-it" id="amBadges">Каталог бейджей</button>
-      <button class="adm-it" id="amRights">Права на бейджи</button>
-    </div></div>
+<div class="am-top"><b>Админ</b><button id="amX">Готово</button></div>
+<div class="ax-hero"><div><b>Центр управления</b><span>dijitrail files</span></div><div class="ax-st"><div><b id="axTh">–</b><span>тем</span></div><div><b id="axNd">–</b><span>разделов</span></div><div><b id="axPx">–</b><span>префиксов</span></div></div></div><div class="ax-s">Форум</div><div class="ax-g"><button type="button" class="ax-t wide" id="amPrefix" style="--c:#bf5af2"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg></span><b>Префиксы</b><small>Цвета и разделы</small></button><button type="button" class="ax-t" id="admForum" style="--c:#0a84ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Разделы</b><small>Категории</small></button><button type="button" class="ax-t" data-modp="reports" style="--c:#ff453a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><b>Жалобы</b><small>Очередь</small></button><button type="button" class="ax-t" data-modp="log" style="--c:#8e8e93"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span><b>Журнал</b><small>Действия</small></button><button type="button" class="ax-t" data-modp="trash" style="--c:#ff9f0a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><b>Корзина</b><small>Восстановить</small></button></div><div class="ax-s">Приложение</div><div class="ax-g"><button type="button" class="ax-t" data-panel="admin" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Сертификат</b><small>Статус</small></button><button type="button" class="ax-t" data-panel="admin2" style="--c:#64d2ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><b>Каталог</b><small>Файлы IPA</small></button><button type="button" class="ax-t" data-panel="admin3" style="--c:#5e5ce6"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></span><b>Люди и боты</b><small>Участники</small></button><button type="button" class="ax-t" data-panel="admin4" style="--c:#ff375f"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg></span><b>Канал</b><small>Посты, розыгрыши</small></button></div><div class="ax-s">Бейджи</div><div class="ax-g"><button type="button" class="ax-t" id="amBadges" style="--c:#ffd60a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Каталог</b><small>Создать бейдж</small></button><button type="button" class="ax-t" id="amRights" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>Права</b><small>Кто выдаёт</small></button></div>
 </div></div>
 <div class="am" id="ap"><div class="am-in">
   <div class="am-top"><button id="apBack" type="button">‹ Админ</button><b id="apTitle"></b><span style="width:60px"></span></div>
@@ -1709,7 +1721,7 @@ body.adm .wrap{padding-bottom:110px}
     });
   }
   function fAv(u){u=u||{};return avatar({tg_id:u.id||0,name:u.name,username:u.username,photo_url:u.photo_url})}
-  function fPfx(p){return p?'<i class="pfx" style="--c:'+(PFX[p]||'#8e8e93')+'">'+esc(p)+'</i>':''}
+  function fPfxOld(p){return p?'<i class="pfx" style="--c:'+(PFX[p]||'#8e8e93')+'">'+esc(p)+'</i>':''}
   function fCrumbs(a){return '<div class="fcr">'+a.map(function(x,i){return (i?'<span>›</span>':'')+(x.go?'<a data-go="'+x.go+'">'+esc(x.t)+'</a>':'<span>'+esc(x.t)+'</span>')}).join('')+'</div>'}
   function fNodeRow(n){
     var recOpen=n.recruit&&n.recruit_cfg&&n.recruit_cfg.open!==false;
@@ -2010,7 +2022,7 @@ body.adm .wrap{padding-bottom:110px}
     var h='';
     if(s.mode==='new'){
       var staff=fMe.admin||fMe.mod;
-      h+='<select class="sel" id="fnPre" style="margin-top:4px"><option value="">Без префикса</option><option>Вопрос</option><option>Обсуждение</option><option>Идея</option><option>Ошибка</option>'+(staff?'<option>Важно</option>':'')+'</select><input class="in" id="fnT" maxlength="100" placeholder="Заголовок темы">';
+      h+=pxChips(s.node)+'<select hidden id="fnPreOld" style="margin-top:4px"><option value="">Без префикса</option><option>Вопрос</option><option>Обсуждение</option><option>Идея</option><option>Ошибка</option>'+(staff?'<option>Важно</option>':'')+'</select><input class="in" id="fnT" maxlength="100" placeholder="Заголовок темы">';
     }
     if(s.mode==='reply'&&s.quote)h+='<div class="rq" style="margin:4px 0 0"><b>'+esc(s.quote.name||'Цитата')+'</b><span>'+esc(s.quote.text)+'</span></div>';
     return h+'<div class="fed rt" id="fEd" contenteditable="true" data-ph="Текст сообщения…"></div>';
@@ -2198,7 +2210,7 @@ body.adm .wrap{padding-bottom:110px}
     if(s.mode==='new'){
       var title=$('fnT').value.trim();
       if(title.length<3){toast('Заголовок слишком короткий');return}
-      req=fApi({action:'new_thread',node_id:s.node,title:title,prefix:$('fnPre').value,body:html});
+      req=fApi({action:'new_thread',node_id:s.node,title:title,prefix:'',body:html}).then(pxApply($('fnPre').value));
     }else if(s.mode==='reply')req=fApi({action:'reply',thread_id:s.thread,quote_id:s.quote?s.quote.id:0,body:html});
     else req=fApi({action:'edit_post',id:s.post,body:html});
     btn.disabled=true;
@@ -2413,6 +2425,77 @@ body.adm .wrap{padding-bottom:110px}
     if(di){modCall({action:'report_dismiss',id:+di.dataset.mdis}).then(function(j){if(j.error){toast(j.error);return}toast('Отклонено');modLoad('reports')}).catch(fail);return}
     var rs=e.target.closest('[data-mrest]');
     if(rs){modCall({action:'restore',id:+rs.dataset.mrest}).then(function(j){if(j.error){toast(j.error);return}toast('Восстановлено');modLoad('trash')}).catch(fail);return}
+  });
+  /* ===== префиксы ===== */
+  var PXL=[{name:'Вопрос',color:'#0a84ff'},{name:'Обсуждение',color:'#8e8e93'},{name:'Идея',color:'#bf5af2'},{name:'Ошибка',color:'#ff9f0a'},{name:'Важно',color:'#ff453a',staff_only:true}];
+  try{var pxs=JSON.parse(localStorage.getItem('pxl'));if(pxs)PXL=pxs}catch(e){}
+  function pxCall(b){b.initData=tg.initData;return fetch(CFG.url+'/functions/v1/prefixes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+  function pxLoad(){return pxCall({action:'list'}).then(function(j){if(j.ok){PXL=j.items;try{localStorage.setItem('pxl',JSON.stringify(PXL))}catch(e){}}return j})}
+  setTimeout(function(){pxLoad().catch(function(){})},200);
+  function pxStyle(c){var n=parseInt(c.slice(1),16),l=(n>>16)*.299+(n>>8&255)*.587+(n&255)*.114;return 'background:'+c+';color:'+(l>160?'#111':'#fff')}
+  function fPfx(name){if(!name)return '';var x=PXL.filter(function(p){return p.name===name})[0];return '<span class="pxc" style="'+pxStyle(x?x.color:'#8e8e93')+'">'+esc(name)+'</span>'}
+  function pxFor(id){
+    var n=fHome.filter(function(x){return x.id===id})[0]||{},st=fMe.admin||fMe.mod;
+    return PXL.filter(function(p){var ns=p.nodes||[],cs=p.cats||[];if(p.staff_only&&!st)return false;return (!ns.length&&!cs.length)||ns.indexOf(id)>=0||ns.indexOf(n.parent)>=0||cs.indexOf(n.cat)>=0});
+  }
+  function pxChips(id){
+    return '<input type="hidden" id="fnPre" value=""><div class="pxs"><button type="button" class="pxo on" data-pxv="">Без префикса</button>'+pxFor(id).map(function(p){return '<button type="button" class="pxo" data-pxv="'+esc(p.name)+'" style="'+pxStyle(p.color)+'">'+esc(p.name)+'</button>'}).join('')+'</div>';
+  }
+  function pxApply(v){return function(j){if(!v||!j.ok)return j;return pxCall({action:'apply',thread_id:j.id,prefix:v}).then(function(r){if(!r.ok)toast(r.error||'Префикс не поставлен');return j}).catch(function(){toast('Префикс не поставлен');return j})}}
+  $('fBody').addEventListener('click',function(e){var b=e.target.closest('[data-pxv]');if(!b)return;$('fnPre').value=b.dataset.pxv;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)})});
+
+  var pxEd=null,PXC=['#ff453a','#ff9f0a','#ffd60a','#30d158','#64d2ff','#0a84ff','#5e5ce6','#bf5af2','#ff375f','#8e8e93'];
+  function axStats(){
+    var h=fCacheGet('{"action":"home"}');
+    if(h){$('axTh').textContent=h.total;$('axNd').textContent=h.items.length}
+    $('axPx').textContent=PXL.length;
+  }
+  $('amTile').addEventListener('click',axStats);
+  function pxPage(){
+    amClose();apCur=null;$('apTitle').textContent='Префиксы';$('ap').classList.add('on');
+    pxList();pxLoad().then(function(j){if(!j.ok)toast(j.error||'ошибка');else if(!pxEd)pxList()}).catch(function(){toast('Нет связи с prefixes')});
+  }
+  function pxList(){
+    pxEd=null;
+    $('apBody').innerHTML='<div class="ax-list"><button class="btn" data-pxnew="1" type="button">＋ Новый префикс</button>'+PXL.map(function(p,i){
+      var w=(p.cats||[]).concat((p.nodes||[]).map(function(id){var n=fHome.filter(function(x){return x.id===id})[0];return n?n.title:'№'+id}));
+      return '<button type="button" class="pxr" data-pxi="'+i+'" style="animation-delay:'+i*40+'ms"><span class="pxc" style="'+pxStyle(p.color)+'">'+esc(p.name)+'</span><small>'+esc(w.length?w.join(', '):'Во всех разделах')+(p.staff_only?' · только команда':'')+'</small></button>';
+    }).join('')+'</div>';
+  }
+  function pxForm(p){
+    pxEd={id:p.id||0,name:p.name||'',color:p.color||'#0a84ff',staff_only:!!p.staff_only,cats:(p.cats||[]).slice(),nodes:(p.nodes||[]).slice()};
+    var cats=[];fHome.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
+    function ck(t,v,on,l){return '<label class="pxk'+l+'"><input type="checkbox" data-'+t+'="'+esc(v)+'"'+(on?' checked':'')+'><span>'+esc(t==='pxcat'?v:(fHome.filter(function(n){return n.id===v})[0]||{}).title)+'</span></label>'}
+    $('apBody').innerHTML='<div class="ax-list"><div class="pxpv"><span class="pxc" id="pxPv"></span></div><input class="in" id="pxName" maxlength="24" placeholder="Текст префикса" value="'+esc(pxEd.name)+'">'
+      +'<div class="pxcols">'+PXC.map(function(c){return '<button type="button" data-pxc="'+c+'" style="background:'+c+'"></button>'}).join('')+'<input type="color" id="pxAny" value="'+pxEd.color+'" aria-label="Любой цвет"></div>'
+      +'<label class="pxk"><input type="checkbox" id="pxStaff"'+(pxEd.staff_only?' checked':'')+'><span>Только админы и модеры</span></label>'
+      +'<div class="ax-s">Где доступен (ничего не отмечено — везде)</div>'
+      +cats.map(function(c){return ck('pxcat',c,pxEd.cats.indexOf(c)>=0,' cat')+fHome.filter(function(n){return n.cat===c}).map(function(n){return ck('pxnode',n.id,pxEd.nodes.indexOf(n.id)>=0,' sub')}).join('')}).join('')
+      +'<button class="btn" data-pxsave="1" type="button">Сохранить</button>'+(pxEd.id?'<button class="btn sec" data-pxdel="1" type="button" style="color:var(--red)">Удалить</button>':'')+'<button class="btn sec" data-pxback="1" type="button">Отмена</button></div>';
+    pxPrev();
+  }
+  function pxPrev(){var v=$('pxPv');v.textContent=$('pxName').value.trim()||'Префикс';v.style.cssText=pxStyle(pxEd.color)}
+  function pxDone(j){if(!j.ok){toast(j.error||'ошибка');return}pxLoad().then(function(){toast('Готово');pxList()})}
+  $('amPrefix').addEventListener('click',function(){
+    if(!fHome.length){var h=fCacheGet('{"action":"home"}');if(h)fHome=h.items}
+    pxPage();
+  });
+  $('apBody').addEventListener('input',function(e){
+    if(e.target.id==='pxName')pxPrev();
+    if(e.target.id==='pxAny'){pxEd.color=e.target.value;pxPrev()}
+  });
+  $('apBody').addEventListener('click',function(e){
+    function q(a){return e.target.closest('['+a+']')}
+    var x;
+    if(q('data-pxnew'))pxForm({});
+    else if(x=q('data-pxi'))pxForm(PXL[+x.dataset.pxi]);
+    else if(x=q('data-pxc')){pxEd.color=x.dataset.pxc;$('pxAny').value=pxEd.color;pxPrev()}
+    else if(q('data-pxback'))pxList();
+    else if(q('data-pxdel'))ask('Удалить префикс и убрать его из тем?',function(){pxCall({action:'del',id:pxEd.id}).then(pxDone).catch(fail)});
+    else if(q('data-pxsave')){
+      var all=function(a){return [].map.call(document.querySelectorAll('#apBody ['+a+']:checked'),function(c){return c.getAttribute(a)})};
+      pxCall({action:'save',id:pxEd.id,name:$('pxName').value.trim(),color:pxEd.color,staff_only:$('pxStaff').checked,cats:all('data-pxcat'),nodes:all('data-pxnode').map(Number)}).then(pxDone).catch(fail);
+    }
   });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
