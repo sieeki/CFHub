@@ -884,6 +884,53 @@ body.adm .wrap{padding-bottom:110px}
 .ffoot{display:flex;margin:22px 0 8px;padding:14px 0;border-radius:18px;background:var(--card);text-align:center;font-size:12px;color:var(--sub)}
 .ffoot div{flex:1}.ffoot b{display:block;font-size:19px;color:var(--text)}
 .ax-list textarea.in,.ax-list input.in{margin:0!important;width:100%!important;box-sizing:border-box!important}
+
+/* ===== форум в стиле тёмной темы: плоский список, разделители, синие счётчики ===== */
+#fBody,.fr-top{background:#15181d!important;color:#e6eaf0}
+.fr-top{border-bottom:1px solid #262c35}
+#fBody .row,#fBody .group,#fBody .fcat{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+#fBody .fthr{display:flex;align-items:flex-start;gap:12px;padding:14px 14px;border-bottom:1px solid #262c35;animation:none}
+#fBody .fthr .fm{flex:1;min-width:0}
+#fBody .fthr .fm>b{font-size:16px;font-weight:600;line-height:1.3;color:#e6eaf0;display:block}
+#fBody .fmr{font-size:13px;color:#8a94a6;margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
+#fBody .fmr i{font-style:normal}
+#fBody .fmr2{margin-top:2px}
+#fBody .fc{flex:none;text-align:right;font-size:12px;color:#8a94a6;min-width:64px}
+#fBody .fc b{display:inline-block;background:#3d5a80;color:#fff;font-size:14px;font-weight:700;padding:3px 9px;border-radius:7px;margin-bottom:4px}
+#fBody .fc em{display:block;font-style:normal}
+#fBody .pxc{font-size:12px;padding:2px 8px;border-radius:6px;margin:0 6px 0 0}
+#fBody .fthr .fav,#fBody .fthr .av{width:44px;height:44px;flex:none}
+#fBody .fcat{padding:18px 14px 6px;font-size:13px;color:#8a94a6;font-weight:600;letter-spacing:.3px}
+#fBody .group{margin:0}
+#fBody .fnode{padding:14px;border-bottom:1px solid #262c35}
+#fBody .fp{background:transparent!important;border-bottom:1px solid #262c35;border-radius:0!important;padding:16px 14px!important;margin:0!important;animation:none}
+#fBody .fpt{font-size:16px;line-height:1.6;color:#dfe5ee}
+#fBody .fpt p{margin:0 0 10px}
+#fBody .fph{display:flex;align-items:center;gap:10px}
+#fBody .fpn .nm{font-weight:700;font-size:16px;color:#e6eaf0}
+#fBody .fps,#fBody .fpm{color:#8a94a6;font-size:12px}
+#fBody .fpm{margin-left:auto;text-align:right}
+#fBody .fpf{display:flex;gap:18px;margin-top:12px;padding-top:0;border:0;background:none}
+#fBody .fpf button{background:none;border:0;color:#8a94a6;font:inherit;font-size:14px;padding:4px 0;box-shadow:none}
+#fBody .fpf button.on{color:#4a9eff}
+#fBody .rxw{margin-top:10px}
+#fBody .rx{background:#232a33;color:#e6eaf0}
+#fBody .rx.on{background:#27446b}
+#fBody .rxn{color:#8a94a6}
+#fBody .rq{background:#1d232c;border-left:3px solid #3d5a80;border-radius:6px;padding:8px 10px;color:#9aa5b5;font-size:14px;margin-bottom:10px}
+#fBody .fth{font-size:18px;font-weight:700;color:#e6eaf0;padding:14px 16px 4px;line-height:1.3}
+#fBody .fmeta{color:#8a94a6;font-size:13px;padding:0 16px 10px}
+#fBody .btn{border-radius:10px}
+#fBody .btn.sec,#fBody .fchips button{background:#232a33;color:#4a9eff;box-shadow:none}
+#fBody .fempty{color:#8a94a6}
+#fBody input.in,#fBody textarea.in{background:#1d232c;color:#e6eaf0;border:1px solid #2a323d}
+.trust{background:var(--card);border-radius:16px;margin:10px 0;overflow:hidden}
+.trust-h{padding:12px 14px;font-weight:700;border-bottom:1px solid #262c35}
+.trust-r{display:flex;flex-direction:column;padding:11px 14px;border-bottom:1px solid #262c35;color:#4a9eff;text-decoration:none}
+.trust-r:last-child{border-bottom:0}.trust-r b{font-size:15px;font-weight:600}.trust-r span{color:#8a94a6;font-size:12.5px;margin-top:2px}
+.fsortbar{display:flex;justify-content:flex-end;padding:10px 14px}.fsel{width:auto!important;margin:0!important}
+.newbar{width:calc(100% - 28px);margin:8px 14px;border:0;background:#1d2a3a;color:#4a9eff;font:inherit;font-size:14px;padding:12px;border-radius:12px}
+.subb{border:0;background:#232a33;color:#8a94a6;font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;margin:4px 16px 4px}.subb.on{color:#f5c542}
 </style>
 </head>
 <body>
@@ -918,7 +965,7 @@ body.adm .wrap{padding-bottom:110px}
   <div class="cap">Каталог</div>
   <div class="group" id="apps"></div>
 
-  <div class="foot">Статус обновляется автоматически<br><span class="bld">build 1024143</span></div>
+  <div class="foot">Статус обновляется автоматически<br><span class="bld">build cf0fa8f</span></div>
 </div>
 <div id="lock" class="on">
   <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
@@ -1107,7 +1154,7 @@ body.adm .wrap{padding-bottom:110px}
 <div class="gj" id="pf"><div class="pf-box" id="pfBox"></div></div>
 <div class="am" id="am"><div class="am-in">
 <div class="am-top"><b>Админ</b><button id="amX">Готово</button></div>
-<div class="ax-hero"><div><b>Центр управления</b><span>dijitrail files</span></div><div class="ax-st"><div><b id="axTh">–</b><span>тем</span></div><div><b id="axNd">–</b><span>разделов</span></div><div><b id="axPx">–</b><span>префиксов</span></div></div></div><div class="ax-s">Форум</div><div class="ax-g"><button type="button" class="ax-t wide" id="amPrefix" style="--c:#bf5af2"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg></span><b>Префиксы</b><small>Цвета и разделы</small></button><button type="button" class="ax-t" id="admForum" style="--c:#0a84ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Разделы</b><small>Категории</small></button><button type="button" class="ax-t" data-modp="reports" style="--c:#ff453a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><b>Жалобы</b><small>Очередь</small></button><button type="button" class="ax-t" data-modp="log" style="--c:#8e8e93"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span><b>Журнал</b><small>Действия</small></button><button type="button" class="ax-t" data-modp="trash" style="--c:#ff9f0a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><b>Корзина</b><small>Восстановить</small></button></div><div class="ax-s">Инструменты</div><div class="ax-g"><button type="button" class="ax-t" data-acp="stats" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><b>Статистика</b><small>Активность</small></button><button type="button" class="ax-t" data-acp="threads" style="--c:#0a84ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Темы</b><small>Перенос, закреп</small></button><button type="button" class="ax-t" data-acp="order" style="--c:#ff9f0a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4 8M8 4l4 4M17 20V4m0 16l-3-3m3 3l3-3"/></svg></span><b>Порядок</b><small>Сортировка разделов</small></button><button type="button" class="ax-t" data-acp="notices" style="--c:#ff375f"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 5V5l-8 5zM19 9v6"/></svg></span><b>Объявления</b><small>Баннер форума</small></button></div><div class="ax-s">Дисциплина и правила</div><div class="ax-g"><button type="button" class="ax-t" data-acp="mutes" style="--c:#ff453a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span><b>Ограничения</b><small>Кто в муте</small></button><button type="button" class="ax-t" data-acp="warns" style="--c:#ffd60a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><b>Предупреждения</b><small>История</small></button><button type="button" class="ax-t" data-acp="rules" style="--c:#64d2ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></span><b>Правила</b><small>Текст для всех</small></button></div><div class="ax-s">Приложение</div><div class="ax-g"><button type="button" class="ax-t" data-panel="admin" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Сертификат</b><small>Статус</small></button><button type="button" class="ax-t" data-panel="admin2" style="--c:#64d2ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><b>Каталог</b><small>Файлы IPA</small></button><button type="button" class="ax-t" data-panel="admin3" style="--c:#5e5ce6"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></span><b>Люди и боты</b><small>Участники</small></button><button type="button" class="ax-t" data-panel="admin4" style="--c:#ff375f"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg></span><b>Канал</b><small>Посты, розыгрыши</small></button></div><div class="ax-s">Бейджи</div><div class="ax-g"><button type="button" class="ax-t" id="amBadges" style="--c:#ffd60a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Каталог</b><small>Создать бейдж</small></button><button type="button" class="ax-t" id="amRights" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>Права</b><small>Кто выдаёт</small></button></div>
+<div class="ax-hero"><div><b>Центр управления</b><span>dijitrail files</span></div><div class="ax-st"><div><b id="axTh">–</b><span>тем</span></div><div><b id="axNd">–</b><span>разделов</span></div><div><b id="axPx">–</b><span>префиксов</span></div></div></div><div class="ax-s">Форум</div><div class="ax-g"><button type="button" class="ax-t wide" id="amPrefix" style="--c:#bf5af2"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg></span><b>Префиксы</b><small>Цвета и разделы</small></button><button type="button" class="ax-t" id="admForum" style="--c:#0a84ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Разделы</b><small>Категории</small></button><button type="button" class="ax-t" data-modp="reports" style="--c:#ff453a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><b>Жалобы</b><small>Очередь</small></button><button type="button" class="ax-t" data-modp="log" style="--c:#8e8e93"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span><b>Журнал</b><small>Действия</small></button><button type="button" class="ax-t" data-modp="trash" style="--c:#ff9f0a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><b>Корзина</b><small>Восстановить</small></button></div><div class="ax-s">Инструменты</div><div class="ax-g"><button type="button" class="ax-t" data-acp="stats" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><b>Статистика</b><small>Активность</small></button><button type="button" class="ax-t" data-acp="threads" style="--c:#0a84ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Темы</b><small>Перенос, закреп</small></button><button type="button" class="ax-t" data-acp="order" style="--c:#ff9f0a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4 8M8 4l4 4M17 20V4m0 16l-3-3m3 3l3-3"/></svg></span><b>Порядок</b><small>Сортировка разделов</small></button><button type="button" class="ax-t" data-acp="notices" style="--c:#ff375f"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 5V5l-8 5zM19 9v6"/></svg></span><b>Объявления</b><small>Баннер форума</small></button></div><div class="ax-s">Дисциплина и правила</div><div class="ax-g"><button type="button" class="ax-t" data-acp="trusted" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Доверенные</b><small>Ссылки наверху</small></button><button type="button" class="ax-t" data-acp="mutes" style="--c:#ff453a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span><b>Ограничения</b><small>Кто в муте</small></button><button type="button" class="ax-t" data-acp="warns" style="--c:#ffd60a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><b>Предупреждения</b><small>История</small></button><button type="button" class="ax-t" data-acp="rules" style="--c:#64d2ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></span><b>Правила</b><small>Текст для всех</small></button></div><div class="ax-s">Приложение</div><div class="ax-g"><button type="button" class="ax-t" data-panel="admin" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Сертификат</b><small>Статус</small></button><button type="button" class="ax-t" data-panel="admin2" style="--c:#64d2ff"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><b>Каталог</b><small>Файлы IPA</small></button><button type="button" class="ax-t" data-panel="admin3" style="--c:#5e5ce6"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></span><b>Люди и боты</b><small>Участники</small></button><button type="button" class="ax-t" data-panel="admin4" style="--c:#ff375f"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg></span><b>Канал</b><small>Посты, розыгрыши</small></button></div><div class="ax-s">Бейджи</div><div class="ax-g"><button type="button" class="ax-t" id="amBadges" style="--c:#ffd60a"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Каталог</b><small>Создать бейдж</small></button><button type="button" class="ax-t" id="amRights" style="--c:#30d158"><span class="ax-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>Права</b><small>Кто выдаёт</small></button></div>
 </div></div>
 <div class="am" id="ap"><div class="am-in">
   <div class="am-top"><button id="apBack" type="button">‹ Админ</button><b id="apTitle"></b><span style="width:60px"></span></div>
@@ -1140,7 +1187,7 @@ body.adm .wrap{padding-bottom:110px}
   var CFG={url:'https://ntevrldereffavfiftpo.supabase.co',key:'sb_publishable_mjjnui0-nGtCzssihW-y4w_YS4lK-ny'};
   var tg=window.Telegram&&Telegram.WebApp;
   if(tg){
-    tg.ready();tg.expand();
+    tg.ready();tg.expand();try{tg.requestFullscreen&&tg.requestFullscreen()}catch(e){}try{tg.setHeaderColor&&tg.setHeaderColor('#15181d');tg.setBackgroundColor&&tg.setBackgroundColor('#15181d')}catch(e){}
     try{tg.disableVerticalSwipes()}catch(e){}
     if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;
   }
@@ -1756,7 +1803,7 @@ body.adm .wrap{padding-bottom:110px}
   function fThRow(t){
     var a=t.author||{name:'—'},l=t.last||a;if(a.id!=null)fAuthors[a.id]=a;
     return '<div class="row fthr" data-go="thread:'+t.id+'">'+fAv(a)+'<div class="fm"><b>'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</b>'
-      +'<div class="fmr"><span class="gn"'+(roleCol(a)?' style="--g:'+roleCol(a)+'"':'')+'>'+esc(a.name)+'</span><i>·</i><span>'+ago2(t.created_at)+'</span></div>'+'<div class="fmr fmr2">посл. <span class="gn"'+(roleCol(l)?' style="--g:'+roleCol(l)+'"':'')+'>'+esc(l.name)+'</span><i>·</i><span>'+ago2(t.last_at)+'</span></div></div>'
+      +'<div class="fmr"><span class="gn"'+(roleCol(a)?' style="--g:'+roleCol(a)+'"':'')+'>'+esc(a.name)+'</span><i>·</i><span>'+ago2(t.created_at)+'</span></div>'+'<div class="fmr fmr2">ответил(а) <span class="gn"'+(roleCol(l)?' style="--g:'+roleCol(l)+'"':'')+'>'+esc(l.name)+'</span><i>·</i><span>'+ago2(t.last_at)+'</span></div></div>'
       +'<div class="fc"><b>'+t.replies+'</b>ответов<br><em>'+t.views+' просм.</em></div></div>';
   }
   function fPager(total,off,page){
@@ -2091,7 +2138,7 @@ body.adm .wrap{padding-bottom:110px}
         s.node=j.node;s.off=j.offset;
         $('fAct').style.visibility='visible';
         b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:j.node.title}])+'<div class="fnodeh"><b>'+esc(j.node.title)+'</b><span>'+esc(j.node.descr)+'</span></div>'+(fMe.admin?'<div class="fchips"><button data-nedit="1">Изменить раздел</button></div>':'')
-          +recHTML(j)+kidsHTML(j.node.id)+(j.node.apps_for?'':(j.items.length?'<div class="group">'+j.items.map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>'))+fPager(j.total,j.offset,j.page);
+          +recHTML(j)+kidsHTML(j.node.id)+(j.node.apps_for?'':(j.items.length?sortBar()+newBar(j)+'<div class="group">'+sortItems(j.items).map(fThRow).join('')+'</div>':'<div class="fempty">В этом разделе пока нет тем</div>'))+fPager(j.total,j.offset,j.page);
         if(j.node.apps_for)recApps(j.node.id);
       }else{
         var t=j.thread;s.off=j.offset;s.view=0;s.last=0;s.loaded=true;s.locked=t.locked;s.pinned=t.pinned;s.node=t.node;
@@ -2099,7 +2146,7 @@ body.adm .wrap{padding-bottom:110px}
         fBarSync();
         var staff=fMe.admin||fMe.mod;
         b.innerHTML=fCrumbs([{t:'Форум',go:'home'},{t:t.node.title,go:'node:'+t.node.id},{t:'Тема'}])
-          +'<h2 class="fth">'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</h2><div class="fmeta">Просмотров: '+t.views+' · Ответов: '+t.replies+'</div>'
+          +'<h2 class="fth">'+(t.pinned?F_PIN:'')+(t.locked?F_LOCK:'')+fPfx(t.prefix)+esc(t.title)+'</h2>'+subBtn(t.id)+'<div class="fmeta">Просмотров: '+t.views+' · Ответов: '+t.replies+'</div>'
           +(staff?'<div class="fchips"><button data-a="pin">'+(t.pinned?'Открепить':'Закрепить')+'</button><button data-a="lock">'+(t.locked?'Открыть тему':'Закрыть тему')+'</button><button data-a="delt" style="color:var(--red)">Удалить тему</button></div>':'')
           +j.items.map(fPostHTML).join('')+fPager(j.total,j.offset,j.page);
       }
@@ -2530,7 +2577,7 @@ body.adm .wrap{padding-bottom:110px}
     var k=NKIND[n.kind]||NKIND.info,link=/^https:\/\//.test(n.link||'')?'<a class="ntc-l" href="'+esc(n.link)+'" target="_blank" rel="noopener">Открыть ›</a>':'';
     return '<div class="ntc'+(n.kind==='bad'?' hot':'')+'" style="--c:'+k[0]+'"><span class="ntc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+k[1]+'</svg></span><div class="ntc-b"><b>'+esc(n.title||k[2])+'</b><p>'+esc(n.text)+'</p>'+link+(adm?'<button class="ntc-l" type="button" data-ac="ntdel|'+n.id+'">Убрать</button>':'')+'</div>'+(adm?'':'<button class="ntc-x" type="button" data-ntx="'+n.id+'" aria-label="Скрыть">✕</button>')+'</div>';
   }
-  function noticeHTML(){return NOTES.filter(function(n){return NHID.indexOf(n.id)<0}).map(function(n){return ntCard(n)}).join('')+'<button class="rulesb" type="button" data-rules="1">Правила форума<span>›</span></button>'}
+  function noticeHTML(){return trustHTML()+NOTES.filter(function(n){return NHID.indexOf(n.id)<0}).map(function(n){return ntCard(n)}).join('')+'<button class="rulesb" type="button" data-rules="1">Правила форума<span>›</span></button>'}
   function footHTML(){
     var m=0,t=0;fHome.forEach(function(n){m+=n.msgs||0;t+=n.threads||0});
     return '<div class="ffoot"><div><b>'+t+'</b>тем</div><div><b>'+m+'</b>сообщений</div><div><b>'+fHome.length+'</b>разделов</div></div>';
@@ -2550,9 +2597,10 @@ body.adm .wrap{padding-bottom:110px}
     $('apTitle').textContent={stats:'Статистика',threads:'Темы',order:'Порядок',notices:'Объявления',mutes:'Ограничения',warns:'Предупреждения',rules:'Правила'}[k];
     $('apBody').innerHTML='<div class="fempty">Загрузка…</div>';acpLoad();
   }
+  function trustedAct(b){trustedCall(b).then(function(j){if(!j.ok){toast(j.error||'ошибка');return}toast('Готово');trustLoad().then(function(){acpLoad()})}).catch(fail)}
   function acpLoad(q){
     var k=acpK;
-    acpCall({action:k==='notices'?'notices':k,q:q||''}).then(function(j){
+    (k==='trusted'?trustedCall({action:'list'}):acpCall({action:k==='notices'?'notices':k,q:q||''})).then(function(j){
       if(k!==acpK)return;
       if(!j.ok){$('apBody').innerHTML='<div class="fempty">'+esc(j.error||'ошибка')+'</div>';return}
       acpD=j;acpDraw(q);
@@ -2571,6 +2619,8 @@ body.adm .wrap{padding-bottom:110px}
       }).join('');
     }else if(acpK==='order'){
       h=j.nodes.map(function(n,i){return '<div class="modc modh"><span><b style="display:block">'+esc(n.title)+'</b>'+esc(n.cat)+'</span><button class="acu" type="button" data-ac="up|'+i+'">↑</button></div>'}).join('');
+    }else if(acpK==='trusted'){
+      h='<input class="in" id="tN" maxlength="60" placeholder="Название"><input class="in" id="tU" maxlength="300" placeholder="https://…"><input class="in" id="tO" maxlength="120" placeholder="Подпись (необязательно)">'+acpBtn('tadd','Добавить')+j.items.map(function(t){return '<div class="modc"><div class="modh"><b>'+esc(t.name)+'</b></div><div class="modm">'+esc(t.url)+'</div><div class="modb">'+acpBtn('tdelx|'+t.id,'Убрать')+'</div></div>'}).join('');
     }else if(acpK==='mutes'){
       h=j.items.map(function(m){return '<div class="modc"><div class="modh"><b>'+esc(m.name)+'</b><span>'+(m.forever?'навсегда':'до '+new Date(m.until).toLocaleString('ru-RU'))+'</span></div><div class="modb">'+acpBtn('unmute|'+m.tg_id,'Снять ограничение')+'</div></div>'}).join('')||'<div class="fempty">Никто не ограничен</div>';
     }else if(acpK==='warns'){
@@ -2594,12 +2644,50 @@ body.adm .wrap{padding-bottom:110px}
     else if(v[0]==='tdel')ask('Удалить тему? Она попадёт в корзину.',function(){acpSend({action:'tdel',id:+v[1]})});
     else if(v[0]==='up'){var i=+v[1],a=acpD.nodes;if(!i)return;a.splice(i-1,0,a.splice(i,1)[0]);acpDraw();acpCall({action:'reorder',ids:a.map(function(n){return n.id})}).then(function(j){if(!j.ok)toast(j.error)}).catch(fail)}
     else if(v[0]==='ntadd')acpSend({action:'ntadd',text:$('ntT').value,title:$('ntH').value,kind:$('ntK').value,link:$('ntL').value.trim()});
+    else if(v[0]==='tadd')trustedAct({action:'add',name:$('tN').value,url:$('tU').value,note:$('tO').value});
+    else if(v[0]==='tdelx')trustedAct({action:'del',id:+v[1]});
     else if(v[0]==='unmute')acpSend({action:'unmute',id:+v[1]});
     else if(v[0]==='wdel')acpSend({action:'wdel',id:+v[1]});
     else if(v[0]==='rlsave')acpSend({action:'rlsave',text:$('rlT').value});
     else if(v[0]==='ntdel')acpSend({action:'ntdel',id:+v[1]});
   });
 
+  /* ===== доверенные сервисы, сортировка, новое, подписка ===== */
+  var TRUST=[];
+  function trustedCall(b){b.initData=tg.initData;return fetch(CFG.url+'/functions/v1/trusted',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+  function trustLoad(){return trustedCall({action:'list'}).then(function(j){if(j.ok)TRUST=j.items;return j}).catch(function(){})}
+  setTimeout(trustLoad,250);
+  function trustHTML(){
+    if(!TRUST.length)return '';
+    return '<div class="trust"><div class="trust-h">Доверенные сервисы</div>'+TRUST.map(function(t){return '<a class="trust-r" href="'+esc(t.url)+'" target="_blank" rel="noopener"><b>'+esc(t.name)+'</b>'+(t.note?'<span>'+esc(t.note)+'</span>':'')+'</a>'}).join('')+'</div>';
+  }
+  var fSort=localStorage.getItem('fsort')||'upd';
+  function sortItems(a){
+    var c=a.slice();
+    if(fSort==='rep')c.sort(function(x,y){return y.replies-x.replies});
+    else if(fSort==='views')c.sort(function(x,y){return y.views-x.views});
+    else c.sort(function(x,y){return Date.parse(y.last_at)-Date.parse(x.last_at)});
+    return c;
+  }
+  function sortBar(){return '<div class="fsortbar"><select class="sel fsel" id="fSortSel"><option value="upd"'+(fSort==='upd'?' selected':'')+'>По обновлению</option><option value="rep"'+(fSort==='rep'?' selected':'')+'>По ответам</option><option value="views"'+(fSort==='views'?' selected':'')+'>По просмотрам</option></select></div>'}
+  function seenMap(){try{return JSON.parse(localStorage.getItem('fseen'))||{}}catch(e){return {}}}
+  function markSeen(nodeId){var m=seenMap();m[nodeId]=Date.now();try{localStorage.setItem('fseen',JSON.stringify(m))}catch(e){}}
+  function newBar(j){
+    var m=seenMap(),id=j.node.id;
+    if(!m[id]){markSeen(id);return ''}
+    var n=j.items.filter(function(t){return Date.parse(t.last_at)>m[id]}).length;
+    return n?'<button class="newbar" type="button" data-newbar="'+id+'">Показать '+n+' обновлённ'+(n===1?'ую дискуссию':'ых дискуссий')+'</button>':'';
+  }
+  function subBtn(id){var on=localStorage.getItem('fsub:'+id)==='1';return '<button class="subb'+(on?' on':'')+'" type="button" data-sub="'+id+'">'+(on?'★ Вы подписаны':'☆ Подписаться')+'</button>'}
+  $('fBody').addEventListener('click',function(e){
+    var sb=e.target.closest('[data-sub]');
+    if(sb){var k='fsub:'+sb.dataset.sub,on=localStorage.getItem(k)==='1';localStorage.setItem(k,on?'0':'1');sb.classList.toggle('on',!on);sb.textContent=!on?'★ Вы подписаны':'☆ Подписаться';toast(!on?'Подписка включена':'Подписка снята');return}
+    var nb=e.target.closest('[data-newbar]');
+    if(nb){markSeen(+nb.dataset.newbar);fRender(0);return}
+  });
+  $('fBody').addEventListener('change',function(e){
+    if(e.target.id==='fSortSel'){fSort=e.target.value;localStorage.setItem('fsort',fSort);fRender(0)}
+  });
   /* --- разделы и категории (админ) --- */
   var COLS=['#ff9f0a','#ff453a','#ff375f','#30d158','#0a84ff','#64d2ff','#5e5ce6','#bf5af2','#8e8e93','#ffd60a'];
   function nodeFormHTML(s){
